@@ -1,17 +1,17 @@
 ---
 name: hidden-camera-scanner
-display_name: 反偷拍扫描 · 摄像头与可疑设备探测
+display_name: 酒店反偷拍与可疑设备探测
 display_name_en: Hidden Camera & Suspicious Device Scanner
 description: '局域网/蓝牙反偷拍排查专家。用于扫描当前网络环境、发现疑似隐藏摄像头、监控 NVR 与不明追踪器（AirTag / SmartTag / Tile 等），并生成可读的安全风险报告。触发场景：用户在酒店 / 租房 / 民宿 / 会议室 / 更衣室等场所担心被偷拍；说「帮我看看有没有摄像头 / 扫描一下网络里有没有监控设备 / 检测附近有没有 AirTag 追踪器 / 做个反偷拍检查 / 生成安防风险报告」；或要求调用 arp-scan / nmap / bleak 等工具做设备发现。五阶段法：① Wi-Fi/局域网扫描（arp-scan、nmap，识别 MAC/厂商/开放端口，重点标记海康威视、大华等监控厂商及 RTSP/ONVIF 端口）② 蓝牙扫描（bleak，识别 Apple Find My、Samsung SmartTag、Tile、Google FMDN 追踪器，结合地址轮换分析）③ 手机检查与取证引导（先确认需求与授权，再分「安全体检 / 证据固定」两分支给可执行步骤）④ 人工排查（手电镜面/通风口/床向位置）⑤ 生成风险报告。⚠️ 仅扫描你有权限的网络；不登录他人设备、不利用漏洞、不访问摄像头视频流；nmap 等会发送主动探测包，运行前须确认范围并获得授权。'
 description_zh: "反偷拍与可疑设备排查专家：扫描局域网与蓝牙，发现隐藏摄像头、监控 NVR 及不明追踪器（AirTag/SmartTag/Tile 等），生成普通人能看懂的风险报告。含 Wi-Fi 环境勘察、手机安全体检与取证引导；仅用于你有权限的网络，全程合规、不越权、不访问视频流。"
 description_en: "Anti-hidden-camera & suspicious-device scanner: scans Wi-Fi/LAN and Bluetooth to detect covert cameras, surveillance NVRs and unknown trackers (AirTag/SmartTag/Tile etc.), and produces a plain-language risk report. Includes Wi-Fi survey, phone security check and forensics guidance. Compliance-only: scans networks you are authorized to access."
-version: 1.2.1
+version: 1.4.0
 author: SamjoeYang - 上海不丁网络科技有限公司
 license: MIT
 agent_created: true
 ---
 
-# 反偷拍扫描 · 摄像头与可疑设备探测
+# 酒店反偷拍与可疑设备探测
 
 把「AI 90 秒揪出偷拍摄像头」这类五阶段排查方案沉淀为可复用的专家流程：调用既有安全工具扫描网络与蓝牙、定位可疑设备、生成普通人能看懂的风险报告。
 
@@ -24,6 +24,7 @@ agent_created: true
 | 怀疑被装了 AirTag 等追踪器 | **仅阶段②**（蓝牙扫描） |
 | 发来一份扫描结果问「这正常吗 / 哪个可疑」 | **解读 + 报告**（套 references 的判定口径） |
 | 要一份给普通人看的风险报告 | **阶段⑤**（generate_report.py 汇总） |
+| 已经发现了可疑摄像头 / 追踪器，想知道接下来怎么办 | **处置流程**（references/incident_response.md：证据固定 → 联系管理方 → 报警 → 维权） |
 | 担心自己手机被装监控 / 被跟踪 / 要安全自查 | **阶段③ 分支 A**（手机安全体检引导） |
 | 想从手机里固定侵权 / 维权证据（留存或诉讼） | **阶段③ 分支 B**（取证证据固定引导，需先过授权闸门） |
 | 既想查手机又想取证 | **阶段③ 分支 C**（先 A 后 B） |
@@ -83,17 +84,34 @@ python3 wifi_scan.py --subnet 192.168.1.0/24 --out wifi.json
 ./wifi_scan.sh                             # nmap 版后备（Windows 需 Git Bash）
 ```
 
+**阶段①c：服务发现——让设备「自报家门」（新增）**
+脚本：`scripts/svc_discover.py`（纯 Python 标准库，免依赖、免 root）
+- **SSDP**：向 UPnP 组播地址发一条标准 M-SEARCH，捞取设备自我宣告；抓取宣告的描述 XML（UPnP 标准流程），提取设备名与类型，命中摄像头特征（Hikvision / IPC / NetworkVideoTransmitter / RTSP 等）即标记；
+- **mDNS**：向 Bonjour 组播查询摄像头/视频相关服务类型（`_rtsp._tcp`、`_axis-video._tcp`、`_onvif-device._tcp`、`_hap._tcp` 等），设备应答即登记（含端口）；
+- **RTSP OPTIONS 确认**：对候选 IP 的 554/8554 发一条 RTSP OPTIONS（性质同端口探测的主动探测），读取响应 Server 头——把「端口开放」升级为「**确认是 RTSP 视频服务**」，响应头含厂商特征（hikvision/dahua/axis/goke/anyka 等）时升级为高风险；
+- ⚠️ RTSP 确认属主动探测，运行前确认授权；`--ips` 可直接喂阶段①b 发现的可疑设备 IP；`--no-rtsp` 可退回纯被动发现；
+- 局限：组播可能被酒店网络策略拦截，「无响应 ≠ 无设备」，须与阶段①b 端口扫描互相印证。
+
+```bash
+cd <技能目录>/scripts
+python3 svc_discover.py --ips 192.168.1.23,192.168.1.45 --out svc.json
+python3 svc_discover.py --no-rtsp          # 纯被动模式（不做 RTSP 主动确认）
+```
+
 ### 阶段② 蓝牙扫描
 脚本：`scripts/bt_scan.py`（依赖 `pip install bleak`）
 - 多轮监听（默认 5 轮 × 30s，轮间 120s，呼应原文「10 分钟内每隔 2 分钟监听 30 秒」）；`--rounds 1 --listen 30` 为快速模式；
 - 基于已核实的广播签名识别追踪器：Apple Find My(`0x004C`+payload `0x12`)、Samsung SmartTag(服务 `0xFD5A`)、Tile(服务 `0xFEED/0xFEEC/0xFE84` 或厂商 `0x02E5`)、Google FMDN(`0xFEAA` frame `0x40/0x41`)、Chipolo(`0x0133`)、DULT(`0xFCB2`)；
 - 结合广播数据做**地址轮换分析**（同一签名换 MAC 出现 → 高度可疑）；
-- 输出 JSON + 摘要。macOS 需给宿主 App（终端/WorkBuddy）授予蓝牙权限——**若进程无报错即被中止（退出码 134/SIGABRT）= 权限被拒**：授权后需重启宿主 App 再跑（完整排障表见 references/platforms.md 第 3 节）。
+- 输出 JSON + 摘要。macOS 需给宿主 App（终端/WorkBuddy）授予蓝牙权限——**若进程无报错即被中止（退出码 134/SIGABRT）= 权限被拒**：授权后需重启宿主 App 再跑（完整排障表见 references/platforms.md 第 3 节）；
+- **未识别设备清单（1.4.0 新增）**：未命中追踪器签名的设备单独输出 `unrecognized_devices`（厂商 ID 解析 / RSSI / 出现轮次）；「未知厂商 + 强信号(≥-70dBm) + 多轮出现」标记 `noteworthy`——部分 Wi-Fi 摄像头配对模式下也广播 BLE，值得关注；
+- **接近度定位（1.4.0 新增）**：`--locate <地址或名称片段>` 对单一目标持续监听，实时播报 RSSI 与「走近 ↑ / 远离 ↓ / 稳定 →」趋势，用于把可疑追踪器定位到具体物品/位置（做法：缓慢走动，信号陡增处细查）。
 
 ```bash
 cd <技能目录>/scripts
 python3 bt_scan.py --out bt.json                 # 完整 10 分钟模式
-python3 bt_scan.py --rounds 1 --listen 30        # 快速检查
+python3 bt_scan.py --rounds 1 --listen 30        # 快速检查，从输出挑定位目标
+python3 bt_scan.py --locate "aa:bb:cc:0d:1a" --locate-time 60 --out locate.json
 ```
 
 ### 阶段③ 手机检查与取证引导流程（先确认需求，再给步骤）
@@ -130,14 +148,23 @@ python3 bt_scan.py --rounds 1 --listen 30        # 快速检查
 
 ### 阶段⑤ 生成风险报告
 脚本：`scripts/generate_report.py`
-- 汇总 `survey.json` + `wifi.json` + `bt.json` + 可选人工排查结果，输出分级（高/中/低/未检出）markdown 报告；
-- 报告首段为「〇、Wi-Fi 环境勘察」，先交代周边网络环境与当前连接，再列局域网设备与蓝牙发现；
+- 汇总 `survey.json` + `wifi.json` + `svc.json`（阶段①c）+ `bt.json` + 可选人工排查结果，输出分级（高/中/低/未检出）markdown 报告；
+- 报告首段为「〇、Wi-Fi 环境勘察」，先交代周边网络环境与当前连接，再列局域网设备、服务发现（一之二）、蓝牙发现；
 - 可疑项给出「是什么 / 为什么可疑 / 建议动作」。
 
 ```bash
 cd <技能目录>/scripts
-python3 generate_report.py --survey survey.json --wifi wifi.json --bt bt.json --manual manual.json --out report.md
+python3 generate_report.py --survey survey.json --wifi wifi.json --svc svc.json --bt bt.json --manual manual.json --out report.md
 ```
+
+### 发现可疑设备后的处置（接到阶段⑤之后）
+- 报告总体结论为**高风险**、或用户确认发现实物时，按 @references/incident_response.md 引导处置：
+  1. **三个「不要」**：不触碰/断电/拆卸设备、不打草惊蛇、先排除自己/同伴设备；
+  2. **证据固定**：全景照 + 设备特写 + 扫描 JSON/报告存档（可加 SHA256 校验和）+ 时间锚点；
+  3. **联系管理方**：要求书面情况说明、调历史入住记录、换房/退房（全程留书面记录）；
+  4. **报警**（110）：私密场所发现指向床/卫浴的摄像头、被跟踪、管理方推诿时；附法律依据参考（治安管理处罚法 §42、刑法 §284、民法典 §1032/1033、个人信息保护法）；
+  5. **后续维权**：平台投诉、证据保全公证、民事索赔、检查影像是否外流；
+- 所有处置动作以**用户本人决定**为准，Agent 不代替用户联系酒店或报警。
 
 ## 四、专家原则
 
@@ -167,9 +194,11 @@ python3 generate_report.py --survey survey.json --wifi wifi.json --bt bt.json --
 - @references/vendors_ports.md：监控厂商关键字、可疑端口表与含义、蓝牙追踪器广播签名（均附来源），及判定规则。
 - @references/manual_checklist.md：手电人工排查清单、MVT 手机检查步骤与注意事项、授权与安全自检清单、扫描局限说明。
 - @references/phone_check.md：阶段③ 引导分流的执行手册——授权闸门、分支 A 手机安全体检步骤、分支 B 取证证据固定步骤（保全/获取/哈希/出证）、跨平台说明。
+- @references/incident_response.md：发现可疑设备后的处置流程——证据固定、联系管理方、报警（附法律依据参考）、后续维权与自保。
 - `scripts/platform_check.sh`：环境体检——识别平台、检查依赖、输出能力矩阵与安装/替代指引；`--install` 在操作者确认后安装缺失依赖并自动复检（每次会话先跑）。
 - `scripts/wifi_survey.py`：**阶段①a 前置**——Wi-Fi 环境勘察（枚举周边 AP：数量/SSID/信号/信道/加密，标出当前连接，识别隐藏 SSID/开放网络/同名多 BSSID），纯系统命令行，免依赖。
 - `scripts/wifi_scan.py`：**阶段①b 主用**——纯 Python 局域网扫描（并发 ping + ARP + netaddr OUI 厂商识别 + 并发 TCP 端口探测），免 nmap/免 root/免 bash，macOS / Windows / Linux / Termux 通用。
+- `scripts/svc_discover.py`：**阶段①c 服务发现（1.4.0 新增）**——SSDP M-SEARCH + 设备描述抓取 + mDNS 摄像头服务查询 + RTSP OPTIONS 确认，让设备「自报家门」，把端口开放升级为服务确认；纯标准库，免依赖免 root，`--no-rtsp` 可退回纯被动。
 - `scripts/wifi_scan.sh`：阶段①b 后备——nmap 版（效率更高，Windows 需 Git Bash），无 nmap 自动回退 ping+ARP+`/dev/tcp`。
-- `scripts/bt_scan.py`：BLE 追踪器识别 + 地址轮换分析（bleak；Termux/iOS 不可用时会明确报错并给替代）。
-- `scripts/generate_report.py`：多源汇总 → 分级风险报告（纯 Python，全平台）。
+- `scripts/bt_scan.py`：BLE 追踪器识别 + 地址轮换分析 + 未识别设备清单 + `--locate` 接近度定位（1.4.0 新增）（bleak；Termux/iOS 不可用时会明确报错并给替代）。
+- `scripts/generate_report.py`：多源汇总（含阶段①c 服务发现）→ 分级风险报告（纯 Python，全平台）。

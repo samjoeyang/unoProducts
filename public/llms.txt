@@ -30,7 +30,7 @@
 - [微信附件整理（合规版）](https://products.zhenzhidaole.com/skills/wechat-attachment-organizer/SKILL.md)：整理 PC 端微信聊天附件，按类型/客户分类去重，可导入资料库全文检索。
 - [文档审校](https://products.zhenzhidaole.com/skills/doc-proofreader/SKILL.md)：通读中文文档挑错别字、时间矛盾、数字口径、缺失条件并给修改建议。
 - [研究依据核对](https://products.zhenzhidaole.com/skills/research-evidence-check/SKILL.md)：逐条核对结论↔依据对应、统计与定义口径一致。
-- [反偷拍扫描](https://products.zhenzhidaole.com/skills/hidden-camera-scanner/SKILL.md)：酒店/租房/会议室反偷拍排查五阶段法与分级风险报告。
+- [酒店反偷拍与可疑设备探测](https://products.zhenzhidaole.com/skills/hidden-camera-scanner/SKILL.md)：酒店/租房/会议室反偷拍排查五阶段法（局域网扫描 + SSDP/mDNS 服务发现 + RTSP 确认、蓝牙追踪器识别与接近定位、人工排查）与分级风险报告。
 - [诉讼费用计算器](https://products.zhenzhidaole.com/skills/litigation-fee-calculator/SKILL.md)：测算法院诉讼费、律师费、保全/公证/鉴定等全部维权成本。
 
 ### 知识产权维权 Skills（IPSwordmaster）

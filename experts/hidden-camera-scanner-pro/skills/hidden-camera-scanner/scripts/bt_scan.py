@@ -18,9 +18,16 @@ Tile、Google FMDN、Chipolo 等），并结合地址轮换分析可疑信号（
   python3 bt_scan.py [--rounds 5] [--listen 30] [--interval 120] [--out result.json]
     默认：5 轮 × 30s，轮间 120s（呼应「10 分钟内每隔 2 分钟监听 30 秒」）
     快速模式：--rounds 1 --listen 30
+  python3 bt_scan.py --locate <MAC或名称片段> [--locate-time 60]
+    接近度定位：对单一设备持续监听，实时显示 RSSI 与「走近/远离」趋势，
+    用于把可疑追踪器定位到具体物品/位置（类似 AirGuard 的 approach 模式）。
+    目标匹配：地址或名称包含所给片段（不区分大小写），可用 --rounds 0 先扫一遍再挑目标。
   python3 bt_scan.py --help
 
 输出：JSON（stdout，--out 时同时写文件）；人类可读摘要（stderr）。
+      未命中任何追踪器签名的设备会单独输出 unrecognized_devices 清单
+      （含厂商 ID 解析 / RSSI / 出现轮次）——部分 Wi-Fi 摄像头配对模式下也会
+      广播 BLE，未知厂商 + 强信号 + 多轮出现值得关注。
 
 签名来源（公开资料，已核实）：
   - Apple AirTag 逆向：adamcatley.com/AirTag（0x004C + payload type 0x12）
@@ -85,6 +92,8 @@ KNOWN_CIC_NAME = {
 
 devices = {}          # addr -> record
 sig_addresses = {}    # correlation_key -> set(addr)
+locate_samples = {}   # addr -> [rssi, ...]（--locate 模式的实时采样）
+LOCATE_TARGET = ""    # --locate 目标片段（地址/名称子串，不区分大小写）
 
 
 def classify(adv) -> list:
@@ -139,7 +148,8 @@ def corr_key(adv) -> str:
     return "|".join(parts)
 
 
-def on_advert(device, adv):
+def _update_record(device, adv):
+    """公共的记录累积（普通扫描与定位模式共用）。"""
     addr = device.address
     rssi = getattr(adv, "rssi", None)
     tags = classify(adv)
@@ -166,16 +176,92 @@ def on_advert(device, adv):
     if key:
         sig_addresses.setdefault(key, set()).add(addr)
         rec["corr_key"] = key
+    return rec, rssi
 
 
-async def run_round(listen_s: int):
-    scanner = BleakScanner(detection_callback=on_advert)
+def on_advert(device, adv):
+    _update_record(device, adv)
+
+
+# ---------- 接近度定位（--locate） ----------
+
+def trend_of(samples):
+    """最近 3 个样本均值 vs 之前 3 个样本均值。RSSI 越大（越接近 0）= 距离越近。
+    返回 'approaching' / 'receding' / 'stable' / None（样本不足）。"""
+    if len(samples) < 4:
+        return None
+    recent = samples[-3:]
+    prev = samples[-6:-3]
+    if len(prev) < 2:
+        return None
+    delta = sum(recent) / len(recent) - sum(prev) / len(prev)
+    if delta >= 4:
+        return "approaching"
+    if delta <= -4:
+        return "receding"
+    return "stable"
+
+
+TREND_TEXT = {
+    "approaching": "↑ 信号变强 = 正在接近（往这个方向走）",
+    "receding": "↓ 信号变弱 = 正在远离（换方向）",
+    "stable": "→ 信号平稳（距离大致不变，原地细找）",
+}
+
+
+def on_locate(device, adv):
+    rec, rssi = _update_record(device, adv)
+    if rssi is None:
+        return
+    addr = device.address
+    name = rec["name"] or (adv.local_name or "")
+    # 目标过滤：地址或名称包含片段
+    target = LOCATE_TARGET.lower()
+    if target not in addr.lower() and target not in name.lower():
+        return
+    locate_samples.setdefault(addr, []).append(rssi)
+    samples = locate_samples[addr]
+    tr = trend_of(samples)
+    arrow = TREND_TEXT.get(tr, "（采样中…）") if tr else "（采样中…）"
+    print(f"  [{time.strftime('%H:%M:%S')}] {name or '（无名）'} {addr}  "
+          f"RSSI {rssi} dBm  {arrow}（样本 {len(samples)}）", file=sys.stderr)
+
+
+async def locate_main(args):
+    """接近度定位：对单一目标持续监听并实时播报 RSSI 趋势。"""
+    print(f"▶ 定位模式：监听 {args.locate_time}s，目标「{args.locate}」"
+          f"（匹配地址或名称片段）。请缓慢走动，观察信号强弱变化。", file=sys.stderr)
+    print("  提示：RSSI 数值越大（如 -50）越近，越小（如 -85）越远；"
+          "对着可疑物品逐个排查，信号陡增的即为目标载体。", file=sys.stderr)
+    scanner = BleakScanner(detection_callback=on_locate)
+    await scanner.start()
+    await asyncio.sleep(args.locate_time)
+    await scanner.stop()
+
+    if not locate_samples:
+        print("\n⚠️ 未捕获到匹配目标。先跑一遍普通扫描（--rounds 1 --listen 30），"
+              "从输出里复制设备地址或名称片段再定位。", file=sys.stderr)
+        seen = [d for d in devices.values()]
+        if seen:
+            print("本轮见到的设备：", file=sys.stderr)
+            for d in seen:
+                print(f"  {d['address']}  名称[{d['name'] or '无'}]  RSSI {d['rssi_min']}~{d['rssi_max']}",
+                      file=sys.stderr)
+
+
+async def run_round(listen_s: int, callback=None):
+    scanner = BleakScanner(detection_callback=callback or on_advert)
     await scanner.start()
     await asyncio.sleep(listen_s)
     await scanner.stop()
 
 
 async def main_async(args):
+    if args.locate:
+        global LOCATE_TARGET
+        LOCATE_TARGET = args.locate
+        await locate_main(args)
+        return
     for r in range(1, args.rounds + 1):
         print(f"▶ 第 {r}/{args.rounds} 轮监听 {args.listen}s ...", file=sys.stderr)
         await run_round(args.listen)
@@ -194,35 +280,53 @@ def summarize():
                 if a in devices:
                     devices[a]["tags"].add("rotating-address")
 
+    out_devices = []
+    unrecognized = []
+    for d in devices.values():
+        rec = {
+            "address": d["address"],
+            "name": d["name"],
+            "company_ids": d["company_ids"],
+            "service_uuids": d["service_uuids"],
+            "service_data_keys": d["service_data_keys"],
+            "tags": sorted(d["tags"]),
+            "rssi_min": d["rssi_min"],
+            "rssi_max": d["rssi_max"],
+            "detections": d["detections"],
+        }
+        if d["address"] in locate_samples:
+            rec["rssi_samples"] = locate_samples[d["address"]]
+        out_devices.append(rec)
+        # 未识别设备：未命中任何追踪器签名
+        core = [t for t in d["tags"] if t != "rotating-address"]
+        if not core:
+            strong = d["rssi_max"] is not None and d["rssi_max"] >= -70
+            rec["noteworthy"] = bool(d["detections"] >= 2 and strong)
+            unrecognized.append(rec)
+    unrecognized.sort(key=lambda r: (not r["noteworthy"], -(r["rssi_max"] or -999)))
+
     out = {
         "scan_type": "bluetooth",
         "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "device_count": len(devices),
+        "device_count": len(out_devices),
         "tracker_count": sum(1 for d in devices.values() if d["tags"] - {"rotating-address"}),
         "rotating_suspect_count": sum(1 for d in devices.values() if "rotating-address" in d["tags"]),
-        "devices": [
-            {
-                "address": d["address"],
-                "name": d["name"],
-                "company_ids": d["company_ids"],
-                "service_uuids": d["service_uuids"],
-                "service_data_keys": d["service_data_keys"],
-                "tags": sorted(d["tags"]),
-                "rssi_min": d["rssi_min"],
-                "rssi_max": d["rssi_max"],
-                "detections": d["detections"],
-            }
-            for d in devices.values()
-        ],
+        "unrecognized_count": len(unrecognized),
+        "unrecognized_noteworthy_count": sum(1 for r in unrecognized if r["noteworthy"]),
+        "devices": out_devices,
+        "unrecognized_devices": unrecognized,
     }
     return out
 
 
 def main():
-    ap = argparse.ArgumentParser(description="BLE 追踪器扫描（反偷拍阶段②）")
+    ap = argparse.ArgumentParser(description="BLE 追踪器扫描 + 接近度定位（反偷拍阶段②）")
     ap.add_argument("--rounds", type=int, default=5, help="扫描轮数（默认 5）")
     ap.add_argument("--listen", type=int, default=30, help="每轮监听秒数（默认 30）")
     ap.add_argument("--interval", type=int, default=120, help="轮间隔秒数（默认 120）")
+    ap.add_argument("--locate", type=str, default="", metavar="目标",
+                    help="接近度定位模式：传入设备地址或名称片段，持续监听并实时播报走近/远离")
+    ap.add_argument("--locate-time", type=int, default=60, help="定位监听秒数（默认 60）")
     ap.add_argument("--out", type=str, default="", help="JSON 输出文件路径")
     args = ap.parse_args()
 
@@ -243,7 +347,8 @@ def main():
     e = sys.stderr
     print("\n=== 蓝牙扫描摘要 ===", file=e)
     print(f"发现设备 {out['device_count']} 台；命中追踪器签名 {out['tracker_count']} 台；"
-          f"地址轮换可疑 {out['rotating_suspect_count']} 台", file=e)
+          f"地址轮换可疑 {out['rotating_suspect_count']} 台；"
+          f"未识别设备 {out['unrecognized_count']} 台（其中值得关注 {out['unrecognized_noteworthy_count']} 台）", file=e)
     suspects = [d for d in out["devices"] if d["tags"]]
     if not suspects:
         print("未发现命中追踪器签名的设备（不代表安全：仅限蓝牙可发现范围）。", file=e)
@@ -252,6 +357,15 @@ def main():
               f"RSSI {d['rssi_min']}~{d['rssi_max']}dBm", file=e)
         for t in d["tags"]:
             print(f"    - {t}", file=e)
+    # 未识别但值得关注的设备（未知厂商 + 强信号 + 多轮出现）
+    noteworthy = [r for r in out["unrecognized_devices"] if r["noteworthy"]]
+    if noteworthy:
+        print("⚠️ 以下未识别 BLE 设备值得关注（强信号且多次出现；部分 Wi-Fi 摄像头配对模式"
+              "也会广播 BLE，可用 --locate 接近定位确认其位置）：", file=e)
+        for r in noteworthy:
+            cids = ",".join(r["company_ids"]) or "无厂商数据"
+            print(f"  {r['address']}  名称[{r['name'] or '无'}]  厂商[{cids}]  "
+                  f"RSSI {r['rssi_min']}~{r['rssi_max']}dBm  出现 {r['detections']} 次", file=e)
     print("提示：识别为启发式，需多轮扫描 + 人工确认；发现疑似追踪器请按报告建议处置。", file=e)
 
 

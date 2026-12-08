@@ -28,7 +28,7 @@ Agent 型（单个 AI 专家）
 将专家包目录放到专家目录下：
 
 ```
-/Users/samjoeyang/.workbuddy/plugins/marketplaces/my-experts/plugins/hidden-camera-scanner/
+/Users/samjoeyang/.workbuddy/plugins/marketplaces/my-experts/plugins/hidden-camera-scanner-pro/
 ```
 
 然后运行注册命令使其可见：
@@ -40,5 +40,5 @@ python3 scripts/register_expert.py <expert-dir>
 ## 打包分享
 
 ```bash
-zip -r hidden-camera-scanner.zip hidden-camera-scanner/
+zip -r hidden-camera-scanner-pro.zip hidden-camera-scanner-pro/
 ```

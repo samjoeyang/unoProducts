@@ -150,6 +150,59 @@ def risk_survey(survey):
     return level, findings
 
 
+def risk_svc(svc):
+    """服务发现（阶段①c：SSDP/mDNS/RTSP 确认）：返回 (level, findings)。同 IP 同来源合并去重。"""
+    if not svc:
+        return "unknown", []
+    findings = []
+    level = "none"
+    order = {"high": 3, "mid": 2, "low": 1}
+    seen = {}
+
+    def add(kind, ip, lvl, why, port=None):
+        nonlocal level
+        key = (ip, kind)
+        if key in seen:
+            if order[lvl] > order[seen[key]["level"]]:
+                seen[key].update({"level": lvl, "why": why, "port": port or seen[key].get("port")})
+            return
+        seen[key] = {"kind": kind, "ip": ip, "level": lvl, "why": why, "port": port}
+        if lvl == "high":
+            level = "high"
+        elif lvl == "mid" and level != "high":
+            level = "mid"
+        elif lvl == "low" and level == "none":
+            level = "low"
+
+    for r in svc.get("rtsp_confirmations", []) or []:
+        hints = r.get("vendor_hint") or []
+        lvl = "high" if hints else "mid"
+        why = f"RTSP 服务确认开放（Server: {r.get('server') or '未知'}）"
+        if hints:
+            why += f"，响应头含监控厂商特征 {', '.join(hints)}"
+        add("rtsp", r["ip"], lvl, why, r.get("port"))
+    for d in svc.get("ssdp_devices", []) or []:
+        if not d.get("camera_suspect"):
+            continue
+        name = (d.get("desc") or {}).get("friendly_name")
+        if d.get("weak_match"):
+            add("ssdp", d["ip"], "low",
+                f"SSDP 宣告含宽泛特征词 {', '.join(d.get('keyword_hits', []))}（可能是电视/音箱等，需复核）"
+                + (f"，设备名「{name}」" if name else ""))
+        else:
+            add("ssdp", d["ip"], "mid",
+                f"SSDP 宣告命中摄像头特征 {', '.join(d.get('keyword_hits', []))}"
+                + (f"，设备名「{name}」" if name else ""))
+    for m in svc.get("mdns_services", []) or []:
+        if m.get("camera_related"):
+            add("mdns", m["ip"], "mid",
+                f"mDNS 广播摄像头相关服务 {m.get('service') or m.get('instance', '')[:40]}"
+                + (f"（端口 {m.get('port')}）" if m.get("port") else ""))
+
+    findings = sorted(seen.values(), key=lambda f: (-order[f["level"]], f["ip"]))
+    return level, findings
+
+
 LEVEL_TEXT = {"high": "🔴 高风险", "mid": "🟠 中风险", "low": "🟡 低风险/提示",
               "none": "🟢 本轮未检出可疑", "unknown": "⚪ 未检测"}
 
@@ -159,6 +212,7 @@ def main():
     ap.add_argument("--wifi", default="")
     ap.add_argument("--bt", default="")
     ap.add_argument("--survey", default="")
+    ap.add_argument("--svc", default="", help="阶段①c 服务发现结果（svc_discover.py 输出）")
     ap.add_argument("--manual", default="")
     ap.add_argument("--out", default="")
     args = ap.parse_args()
@@ -166,22 +220,25 @@ def main():
     wifi = load(args.wifi)
     bt = load(args.bt)
     survey = load(args.survey)
+    svc = load(args.svc)
     manual = load(args.manual)
 
     w_level, w_find = risk_wifi(wifi)
     b_level, b_find = risk_bt(bt)
     s_level, s_find = risk_survey(survey)
+    v_level, v_find = risk_svc(svc)
     m_level, m_find = risk_manual(manual)
 
     order = {"high": 3, "mid": 2, "low": 1, "none": 0, "unknown": 0}
-    overall = max((w_level, b_level, s_level, m_level), key=lambda x: order[x])
+    overall = max((w_level, b_level, s_level, v_level, m_level), key=lambda x: order[x])
 
     lines = []
     lines.append("# 反偷拍安全风险报告")
     lines.append("")
     lines.append(f"- 生成时间：{time.strftime('%Y-%m-%d %H:%M:%S')}")
     lines.append(f"- Wi-Fi 环境勘察：{LEVEL_TEXT[s_level]} | 局域网扫描：{LEVEL_TEXT[w_level]} | "
-                 f"蓝牙扫描：{LEVEL_TEXT[b_level]} | 人工排查：{LEVEL_TEXT[m_level]}")
+                 f"服务发现：{LEVEL_TEXT[v_level]} | 蓝牙扫描：{LEVEL_TEXT[b_level]} | "
+                 f"人工排查：{LEVEL_TEXT[m_level]}")
     lines.append(f"**总体结论：{LEVEL_TEXT[overall]}**")
     lines.append("")
 
@@ -228,18 +285,45 @@ def main():
                 lines.append(f"- {h.get('ip')} · `{mac}` · {vendor}")
     lines.append("")
 
+    lines.append("## 一之二、服务发现（阶段①c：SSDP / mDNS / RTSP 确认）")
+    if not svc:
+        lines.append("未执行/未提供服务发现结果。建议跑 `svc_discover.py` 让联网设备「自报家门」，"
+                     "并对 554 端口做 RTSP OPTIONS 确认（`--ips` 可填阶段①发现的可疑设备 IP）。")
+    else:
+        lines.append(f"- SSDP 宣告 {svc.get('ssdp_count',0)} 条（摄像头特征命中 "
+                     f"{svc.get('ssdp_camera_suspect_count',0)}）；mDNS 摄像头相关服务 "
+                     f"{svc.get('mdns_camera_related_count',0)} 条；RTSP 确认 "
+                     f"{svc.get('rtsp_confirmed_count',0)} 个。")
+        for f in v_find:
+            if isinstance(f, dict):
+                icon = {"high": "🔴", "mid": "🟠", "low": "🟡"}[f["level"]]
+                lines.append(f"- {icon} **{f['level'] == 'high' and '高风险' or f['level'] == 'mid' and '中风险' or '提示'}** "
+                             f"{f['ip']}{f.get('port') and ':' + str(f['port']) or ''} — {f['why']}")
+        if not v_find:
+            lines.append("- 无服务级发现（组播可能被网络拦截；无响应 ≠ 无设备，请与阶段①端口扫描互相印证）。")
+    lines.append("")
+
     lines.append("## 二、蓝牙发现（阶段②）")
     if not bt:
         lines.append("未执行/未提供蓝牙扫描结果。")
     else:
         lines.append(f"- 发现 BLE 设备 {bt.get('device_count',0)} 台，"
                      f"命中追踪器签名 {bt.get('tracker_count',0)} 台，"
-                     f"地址轮换可疑 {bt.get('rotating_suspect_count',0)} 台。")
+                     f"地址轮换可疑 {bt.get('rotating_suspect_count',0)} 台，"
+                     f"未识别设备 {bt.get('unrecognized_count',0)} 台"
+                     f"（值得关注 {bt.get('unrecognized_noteworthy_count',0)} 台）。")
         for f in b_find:
             lines.append(f"- **{f['level']=='high' and '高风险' or '中风险'}** {f['address']} "
                          f"名称[{f['name']}] RSSI {f['rssi']} — {f['why']}")
         if not b_find:
             lines.append("未发现命中追踪器签名的设备。")
+        noteworthy = [r for r in bt.get("unrecognized_devices", []) if r.get("noteworthy")]
+        for r in noteworthy:
+            cids = ",".join(r.get("company_ids") or {}) or "无厂商数据"
+            lines.append(f"- 🟡 值得关注的未识别设备 {r['address']} 名称[{r.get('name') or '无'}] "
+                         f"厂商[{cids}] RSSI {r.get('rssi_min')}~{r.get('rssi_max')}dBm "
+                         f"出现 {r.get('detections')} 次 — 强信号且多轮出现（部分 Wi-Fi 摄像头配对模式"
+                         "也广播 BLE；可用 `bt_scan.py --locate` 接近定位确认其位置）")
     lines.append("")
 
     lines.append("## 三、手机取证检查（阶段③）")
@@ -262,7 +346,9 @@ def main():
     lines.append("## 五、结论与建议")
     if overall == "high":
         lines.append("发现高度可疑信号。建议：不要惊动可疑设备；先拍照记录（位置/MAC/端口/信号）；"
-                     "向场所管理方反映；涉及人身安全或确认被跟踪，保留证据并联系警方。")
+                     "向场所管理方反映；涉及人身安全或确认被跟踪，保留证据并联系警方。"
+                     "完整处置流程（证据固定 → 联系管理方 → 报警 → 维权）见技能 "
+                     "references/incident_response.md。")
     elif overall == "mid":
         lines.append("发现可疑信号但证据不足。建议复核设备用途（先排除自己/同伴的设备），"
                      "再做一轮多时段扫描与人工排查。")

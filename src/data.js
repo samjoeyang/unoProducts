@@ -56,9 +56,9 @@ export const SKILLS = [
     tags:["依据核对","论证核查","口径"]
   },
   {
-    ico:"📷", name:"反偷拍扫描", slug:"hidden-camera-scanner",
-    desc:"酒店/租房/会议室反偷拍排查五阶段法：arp-scan/nmap 扫局域网识别监控厂商与 RTSP/ONVIF 端口，bleak 识别 AirTag 等追踪器（含地址轮换分析），MVT 手机检查指引，手电人工排查清单，最终生成分级风险报告。跨平台（macOS/Windows/Linux/Android/iOS）先体检再执行，不支持的功能给替代方案；合规三不原则：不登录设备、不利用漏洞、不访问视频流。",
-    tags:["反偷拍","网络安全","蓝牙追踪","风险报告"]
+    ico:"📷", name:"酒店反偷拍与可疑设备探测", slug:"hidden-camera-scanner",
+    desc:"酒店/租房/会议室反偷拍排查五阶段法：纯 Python 扫局域网识别监控厂商与 RTSP/ONVIF 端口；SSDP/mDNS 服务发现让设备自报家门，RTSP OPTIONS 确认真伪（把端口开放升级为服务确认）；bleak 识别 AirTag 等追踪器（含地址轮换分析、未识别设备清单与接近度定位）；MVT 手机检查指引，手电人工排查清单，最终生成分级风险报告，高风险时给证据固定与维权处置指引。跨平台（macOS/Windows/Linux/Android/iOS）先体检再执行，不支持的功能给替代方案；合规三不原则：不登录设备、不利用漏洞、不访问视频流。",
+    tags:["反偷拍","网络安全","蓝牙追踪","服务发现","风险报告"]
   },
   {
     ico:"⚖️", name:"诉讼费用计算器", slug:"litigation-fee-calculator",

@@ -46,6 +46,18 @@
 
 **判定**：开放 `554/8554/3702/8000/34567/37777` 中任一即高可疑；同时厂商命中监控关键字则更高危。
 
+## 2.5 服务发现判定（阶段①c，svc_discover.py，1.4.0 新增）
+
+| 发现 | 级别 | 说明 |
+|---|---|---|
+| RTSP OPTIONS 响应 Server 头含 hikvision / dahua / axis / goke / anyka / ingenic / hi3518 / ipcam / camera 等厂商特征 | **高** | 已确认 RTSP 视频流服务 + 厂商特征，证据链完整 |
+| 任意有效 RTSP/1.0 响应（无厂商特征） | 中 | 确认存在 RTSP 视频服务，在酒店房间网段属强信号 |
+| SSDP 宣告命中强特征（hikvision / IPC / NetworkVideoTransmitter / onvif / camera / NVR） | 中 | 设备自报摄像头身份，仍可能是酒店合法安防 |
+| SSDP 宣告仅命中宽泛词（mediaserver / video / AVTransport / samsung） | 提示 | 电视 / 音箱 / 机顶盒极常见，需人工复核 |
+| mDNS `_rtsp._tcp` / `_axis-video._tcp` / `_onvif-device._tcp` / `_networkVideo._tcp` | 中 | 摄像头相关 Bonjour 服务 |
+| mDNS `_googlecast._tcp` / `_airplay._tcp` / `_hap._tcp` | 提示 | 智能家居常见（电视盒子 / 家庭配件），需复核 |
+| SSDP/mDNS 全程无响应 | — | 组播可能被网络拦截；**无响应 ≠ 无设备**，须与阶段①b 端口扫描互相印证 |
+
 ## 3. 蓝牙追踪器广播签名（已核实来源）
 
 来源汇总：Apple AirTag 逆向 (adamcatley.com)、AirTag 检测项目 (Itheras/AirFlag, nitekry/airtag-recon)、Bluetooth SIG 分配号、Network Survey 文档、VIGIL 论文 (KaraZajac)。
