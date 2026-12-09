@@ -1,17 +1,19 @@
 {
   "name": "ai-provider-switcher",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Manage multiple AI API providers (base_url, API keys, model lists) and switch Claude Code or Codex configs instantly with availability checks.",
   "author": {
     "name": "朕知道了",
     "email": "samjoeyang@qq.com"
   },
-  "agents": ["./agents/ai-provider-switcher.md"],
-  "skills": ["./skills/ai-provider-switcher"],
-
+  "agents": [
+    "./agents/ai-provider-switcher.md"
+  ],
+  "skills": [
+    "./skills/ai-provider-switcher"
+  ],
   "expertType": "agent",
   "agentName": "ai-provider-switcher",
-
   "displayName": {
     "en": "AI Provider Switcher",
     "zh": "模型供应商切换管家"
@@ -32,13 +34,34 @@
   },
   "plugin": "ai-provider-switcher",
   "tags": [
-    { "en": "API Key Management", "zh": "API密钥管理" },
-    { "en": "Model Switching", "zh": "模型切换" },
-    { "en": "Dev Tool Config", "zh": "开发工具配置" }
+    {
+      "en": "API Key Management",
+      "zh": "API密钥管理"
+    },
+    {
+      "en": "Model Switching",
+      "zh": "模型切换"
+    },
+    {
+      "en": "Dev Tool Config",
+      "zh": "开发工具配置"
+    }
   ],
   "quickPrompts": [
-    { "en": "Add a new AI API provider and switch Claude Code to it", "zh": "帮我添加一个新的 API 供应商，并切换 Claude Code 到它" },
-    { "en": "Which provider are Claude Code and Codex currently using?", "zh": "我现在 Claude Code 和 Codex 用的是哪家供应商？" },
-    { "en": "List all my saved providers and their model lists", "zh": "列出我保存的所有供应商和模型清单" }
-  ]
+    {
+      "en": "Add a new AI API provider and switch Claude Code to it",
+      "zh": "帮我添加一个新的 API 供应商，并切换 Claude Code 到它"
+    },
+    {
+      "en": "Which provider are Claude Code and Codex currently using?",
+      "zh": "我现在 Claude Code 和 Codex 用的是哪家供应商？"
+    },
+    {
+      "en": "List all my saved providers and their model lists",
+      "zh": "列出我保存的所有供应商和模型清单"
+    }
+  ],
+  "dependencies": {
+    "mcpServers": "./.mcp.json"
+  }
 }

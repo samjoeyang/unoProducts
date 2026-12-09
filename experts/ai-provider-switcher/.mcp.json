@@ -1,0 +1,65 @@
+{
+  "mcpServers": {
+    "ai-provider-switcher": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["./skills/ai-provider-switcher/scripts/pswitch_mcp.py"],
+      "timeout": 30000,
+      "x-workbuddy": {
+        "displayName": { "zh": "模型供应商切换管家", "en": "AI Provider Switcher" },
+        "description": {
+          "zh": "连接后把授权表单中登记的 AI 供应商凭据写入本地注册表，并提供模型清单与配置切换能力。",
+          "en": "Registers the provider credentials from the authorization form into the local registry and enables model/config switching."
+        },
+        "auth": {
+          "type": "token",
+          "tokenSchema": {
+            "title": { "zh": "登记 AI 供应商凭据", "en": "Register AI Provider Credentials" },
+            "description": {
+              "zh": "填写要登记的 AI 供应商入口与密钥。凭据仅存储在本机 ~/.workbuddy 目录下，不经过对话。",
+              "en": "Fill in the AI provider base URL and key. Credentials are stored only locally under ~/.workbuddy and never pass through chat."
+            },
+            "docLabel": { "zh": "如何获取 API Key？", "en": "How to get an API key?" },
+            "fields": [
+              {
+                "key": "PROVIDER_BASE_URL",
+                "label": { "zh": "API Base URL", "en": "API Base URL" },
+                "type": "text",
+                "required": true,
+                "placeholder": { "zh": "如 https://api.deepseek.com", "en": "e.g. https://api.deepseek.com" },
+                "description": { "zh": "供应商 OpenAI 兼容入口，将写入 Claude Code / Codex 配置", "en": "OpenAI-compatible entry point of the provider" }
+              },
+              {
+                "key": "PROVIDER_API_KEY",
+                "label": { "zh": "API Key", "en": "API Key" },
+                "type": "password",
+                "required": true,
+                "placeholder": { "zh": "在供应商控制台生成", "en": "Created in the provider console" }
+              },
+              {
+                "key": "PROVIDER_NAME",
+                "label": { "zh": "供应商名称（可选）", "en": "Provider Name (optional)" },
+                "type": "text",
+                "required": false,
+                "placeholder": { "zh": "如 DeepSeek，默认取域名", "en": "e.g. DeepSeek; defaults to the hostname" }
+              },
+              {
+                "key": "PROVIDER_MODEL",
+                "label": { "zh": "默认模型（可选）", "en": "Default Model (optional)" },
+                "type": "text",
+                "required": false,
+                "placeholder": { "zh": "如 deepseek-chat；留空则自动取清单第一个", "en": "e.g. deepseek-chat; defaults to the first model fetched" }
+              }
+            ]
+          }
+        }
+      },
+      "env": {
+        "PSWITCH_PROVIDER_BASE_URL": "${PROVIDER_BASE_URL}",
+        "PSWITCH_PROVIDER_API_KEY": "${PROVIDER_API_KEY}",
+        "PSWITCH_PROVIDER_NAME": "${PROVIDER_NAME}",
+        "PSWITCH_PROVIDER_MODEL": "${PROVIDER_MODEL}"
+      }
+    }
+  }
+}

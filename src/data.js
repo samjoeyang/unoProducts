@@ -75,6 +75,11 @@ export const SKILLS = [
     desc:"把一本书（默认全书，可指定单章/多章；支持 PDF/EPUB/MOBI/TXT 等）蒸馏成 8~9 分钟精读稿：素材获取 → 分块摘要 → 主线合并 → 压缩成稿 → 事实校验，附时长估算与 SRT 字幕；在工具可用时接力配音、分镜配图与视频成片，默认只交付文字稿。",
     tags:["精读","讲书","口播稿","短视频"]
   },
+  {
+    ico:"🔀", name:"AI 供应商切换管家", slug:"ai-provider-switcher",
+    desc:"统一管理多家 AI API 供应商（base_url + 模型清单）的注册表，内置 19 家主流供应商入口预设；切换前先做连通、余额与目标模型真实调用三步体检，通过后一键改写 Claude Code（settings.json）或 Codex（config.toml）配置，写前自动备份、保留其余设置，并可随时报告当前实际指向。凭据经官方授权表单登记，仅存本机，不经过对话。",
+    tags:["Claude Code","Codex","供应商切换","模型配置","API管理"]
+  },
   // —— IPSwordmaster 知识产权维权技能（13 个，归组于 skills/ipswordmaster/，slug 带分组前缀）——
   {
     ico:"🔍", name:"权利核查与监测", slug:"ipswordmaster/ip-rights-audit",

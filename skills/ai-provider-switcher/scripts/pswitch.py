@@ -20,6 +20,7 @@ pswitch.py - AI 供应商配置切换器（Claude Code / Codex）
 """
 
 import argparse
+import getpass
 import json
 import os
 import re
@@ -517,6 +518,26 @@ def emit(data, as_json):
 
 # ---------------------------------------------------------------- commands
 
+def prompt_key_interactively():
+    """密钥录入本地化：仅允许用户在本机终端隐藏输入，密钥不经过对话。
+
+    Agent 通过 Bash 工具调用时 stdin 非交互终端，直接退出并引导用户自行运行。
+    """
+    if not sys.stdin.isatty():
+        emit({"error": "缺少 --api-key 且当前非交互终端。为避免密钥经过对话，"
+                       "请让用户在本机终端直接运行本命令，按提示输入密钥（输入不回显）。"}, True)
+        sys.exit(3)
+    try:
+        key = getpass.getpass("请输入 API Key（输入不回显）: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        sys.exit(3)
+    if not key:
+        emit({"error": "未输入 API Key，已取消"}, True)
+        sys.exit(3)
+    return key
+
+
 def cmd_add(args):
     preset = PRESETS.get(args.preset) if args.preset else None
     if args.preset and not preset:
@@ -528,9 +549,11 @@ def cmd_add(args):
         args.name = preset["name"]
     if not args.api_key and preset and preset.get("default_key"):
         args.api_key = preset["default_key"]
-    if not args.name or not args.base_url or not args.api_key:
-        emit({"error": "必须提供 --name/--base-url/--api-key（或用 --preset 简化）"}, args.json)
+    if not args.name or not args.base_url:
+        emit({"error": "必须提供 --name/--base-url（或用 --preset 简化）"}, args.json)
         sys.exit(1)
+    if not args.api_key:
+        args.api_key = prompt_key_interactively()
     reg = load_registry()
     pid = sanitize_id(args.id or args.preset or args.name)
     providers = reg.setdefault("providers", {})
@@ -694,7 +717,8 @@ def main():
     sp.add_argument("--preset", help="内置供应商预设 key（见 presets 子命令），自动填 base_url/名称/入口")
     sp.add_argument("--name", help="供应商显示名（用 --preset 时可省略）")
     sp.add_argument("--base-url", help="API base URL（用 --preset 时可省略，用于拉模型清单）")
-    sp.add_argument("--api-key", help="API key（本地预设如 ollama 可省略）")
+    sp.add_argument("--api-key", help="API key。省略时在本机终端隐藏输入（不回显）；"
+                                      "建议用户不在命令行明文传入，避免密钥进入 shell 历史与对话")
     sp.add_argument("--id", help="自定义档案 id（默认由 name 生成）")
     sp.add_argument("--claude-base-url", help="Claude Code 用的 base URL（默认同 base-url）")
     sp.add_argument("--codex-base-url", help="Codex 用的 base URL（默认同 base-url）")

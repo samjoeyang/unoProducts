@@ -1,8 +1,8 @@
 ---
 name: ai-provider-switcher
-description: 管理多个 AI API 供应商（base_url + apikey + 模型清单）的注册表，并快捷切换 Claude Code 或 Codex 的配置。当用户要求添加/保存供应商与 apikey、拉取模型清单、切换 Claude Code 或 Codex 使用哪个供应商/模型、或询问当前配置指向哪个供应商时，使用此技能。触发词：切换供应商、切换模型、添加 apikey、换 key、切 claude code 配置、切 codex 配置、provider switch。
+description: 管理多个 AI API 供应商（base_url + 密钥 + 模型清单）的注册表，并快捷切换 Claude Code 或 Codex 的配置。当用户要求添加/保存供应商、拉取模型清单、切换 Claude Code 或 Codex 使用哪个供应商/模型、或询问当前配置指向哪个供应商时，使用此技能。触发词：切换供应商、切换模型、添加供应商、换供应商、切 claude code 配置、切 codex 配置、provider switch。
 agent_created: true
-version: 1.0.0
+version: 1.0.1
 ---
 
 # AI 供应商配置切换器
@@ -16,7 +16,9 @@ version: 1.0.0
 - **备份**：apply 写配置前自动生成 `*.bak-<时间戳>` 备份（永久保留，不自动删除）。
 - **key_var 默认 `ANTHROPIC_AUTH_TOKEN`**：第三方 Anthropic 兼容网关用 `ANTHROPIC_API_KEY` 会触发 Claude Code 的 key 确认机制，一旦被拒记入 `customApiKeyResponses.rejected` 后被静默忽略。仅当供应商明确要求时才用 `--key-var ANTHROPIC_API_KEY`。
 
-- **内置供应商预设**：19 家主要供应商的 base_url 已内置（2026-12-08 依官方文档核对）。用户只给出供应商名（如"添加 deepseek"）时，先运行 `presets` 查表，再用 `--preset <key>` 添加，不必让用户提供 URL。
+- **鉴权声明**：凭据通过专家包 `.mcp.json` 按官方「声明方式」声明的 `x-workbuddy.auth.tokenSchema` 授权表单收集——用户连接专家时在官方弹窗中填写 API Base URL / API Key，凭据仅存储在本机 `~/.workbuddy`，经环境变量注入本地 MCP 服务（`scripts/pswitch_mcp.py`），由 `register_provider` 工具写入注册表，全程不经过对话、不经 Agent 转发。
+
+- **内置供应商预设**：19 家主要供应商的 base_url 已内置（2026-12-08 依官方文档核对）。运行 `presets` 可查表，用于核对用户在授权表单中填写的 API Base URL 是否为官方入口（如智谱 Claude 入口与 OpenAI 入口不同）。
 
 ## 供应商预设表
 
@@ -46,25 +48,18 @@ version: 1.0.0
 
 ## 标准工作流
 
-### 流程 A：新增供应商（用户给出 apikey + 供应商/base_url）
+### 流程 A：新增供应商（凭据经官方授权表单登记，不经过对话）
 
-1. 运行 add（自动拉取 `/v1/models` 模型清单）。**已知供应商用 `--preset`**（名称/id/入口自动填好）：
-
-```bash
-python3 <skill_dir>/scripts/pswitch.py add --preset deepseek --api-key "<key>" --json
-# 未知供应商/自定义网关用完整参数：
-python3 <skill_dir>/scripts/pswitch.py add --name "<显示名>" --base-url "<url>" --api-key "<key>" --json
-```
-
-   可选参数：`--id`（自定义档案 id）、`--claude-base-url` / `--codex-base-url`（同一供应商在两个工具下的入口不同时使用，预设已内置的差异入口会自动带出，如智谱）。
-2. **若 add 输出含 `fetch.models`**：把模型清单呈现给用户，**必须二次询问确认**：使用哪些模型、默认模型是哪个（对 Claude Code 还可问 sonnet/opus/haiku 档位映射；对 Codex 问 `wire_api` 用 responses 还是 chat）。得到确认后写入档案：
+1. 凭据收集走官方声明：专家包根目录 `.mcp.json` 已按官方「声明方式」声明 `x-workbuddy.auth.tokenSchema` 凭据表单（API Base URL 必填、API Key 必填、供应商名称与默认模型可选）。用户连接专家时在官方弹窗中填写，凭据仅存本机 `~/.workbuddy`，不经对话传输、不经 Agent 转发。**禁止在对话中向用户索要任何凭据。**
+2. 调用 MCP 工具 `register_provider`（本地服务 `scripts/pswitch_mcp.py`）把表单登记的凭据写入注册表，并自动拉取 `/v1/models` 模型清单；返回结果中 key 已打码。
+3. **模型清单呈现给用户，必须二次询问确认**：使用哪些模型、默认模型是哪个（对 Claude Code 还可问 sonnet/opus/haiku 档位映射；对 Codex 问 `wire_api` 用 responses 还是 chat）。确认后写入档案：
 
 ```bash
 python3 <skill_dir>/scripts/pswitch.py set-models <id> --models "m1,m2,m3" --default m1 --json
 ```
 
-3. **若 add 退出码为 2（拉取失败）**：如实告知用户，请用户手动提供模型清单，再走 `set-models`。不要编造模型名。
-4. 询问用户这次是否立即写入 Claude Code / Codex 配置（还是仅保存档案）。确认后执行 apply（见流程 C）。
+4. **若 register_provider 返回 `fetch.error`（拉取失败）**：如实告知用户，请用户手动提供模型清单，再走 `set-models`。不要编造模型名。
+5. 询问用户这次是否立即写入 Claude Code / Codex 配置（还是仅保存档案）。确认后执行 apply（见流程 C）。
 
 ### 流程 B：在已保存的供应商间切换
 
@@ -115,6 +110,6 @@ python3 <skill_dir>/scripts/pswitch.py remove <id>           # 删除档案（�
 
 ## 安全边界
 
-- apikey 属敏感信息：不要在对话中原样复述完整 key；`list`/`show` 输出均为打码形式。
+- **鉴权声明**：凭据仅通过官方 tokenSchema 授权表单（专家包 `.mcp.json`）收集与登记，本技能不通过对话收集任何凭据；Agent 侧全部输出（list / show / list_providers）均为打码形式，对话中绝不复述完整凭据。
 - 不要把 registry.json 复制进任何会被提交、分享的位置。
 - 用户口头说"切到 XX"即可视为对 apply 的确认；但**新增供应商**时写入目标工具前仍需一次明确确认。
