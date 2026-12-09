@@ -167,6 +167,14 @@ async function queryDnsLeak() {
       seen.add(r.ip); resolvers.push(r);
     });
   });
+  // 归属兜底：检测源不带归属信息（如 IPLeak）时，用 ipwho.is 逐一补全，避免把「归属未知」误判为泄漏
+  const needGeo = resolvers.filter(r => !r.country && !r.isp);
+  if (needGeo.length) {
+    await Promise.all(needGeo.map(async r => {
+      const g = await geoIp(r.ip);
+      if (g) { r.country = g.country; r.isp = g.isp; }
+    }));
+  }
   return { resolvers, sources, error: resolvers.length ? null : "两个检测源均不可用（可能被 DoH / 代理 / 防火墙拦截）" };
 }
 async function geoIp(ip) {
@@ -185,6 +193,7 @@ function verdictDnsLeak(data, exitGeo) {
     return { status: "info", label: "已识别解析器", tone: "ok", detail: "未能获取网络出口归属，仅列出实际处理 DNS 查询的解析器出口 IP，请自行比对。", suspects: [] };
   }
   const suspects = data.resolvers.filter(r => {
+    if (!r.country && !r.isp) return false; // 归属未知不下泄漏结论
     const a = (r.isp || "").toLowerCase(), b = (exitGeo.isp || "").toLowerCase();
     const sameCountry = !!(r.country && exitGeo.country && r.country === exitGeo.country);
     const sameIsp = !!(a && b && (a.includes(b) || b.includes(a)));
@@ -193,6 +202,10 @@ function verdictDnsLeak(data, exitGeo) {
   });
   if (suspects.length) {
     return { status: "leak", label: "疑似 DNS 泄漏", tone: "bad", detail: "DNS 解析器出口归属与网络出口不一致，且不属于已知公共 DNS。若你正在使用 VPN / 代理，域名查询可能仍走本地网络。", suspects };
+  }
+  const unknownCount = data.resolvers.filter(r => !r.country && !r.isp).length;
+  if (unknownCount === data.resolvers.length) {
+    return { status: "info", label: "归属数据不全", tone: "warn", detail: "解析器出口 IP 的归属库查询失败或受限，无法判定是否泄漏；仅列出实际处理 DNS 查询的解析器出口 IP，可用专用 DNS 泄漏检测站交叉验证。", suspects: [] };
   }
   return { status: "ok", label: "未发现 DNS 泄漏", tone: "ok", detail: "解析器出口与网络出口归属一致，或属于你主动选择的公共 DNS。", suspects: [] };
 }
