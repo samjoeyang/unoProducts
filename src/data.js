@@ -5,7 +5,7 @@ export const APPS = [
   { ico:"scale", name:"司法资源工具", desc:"律师·律所·公证·司法鉴定·法律援助·人民调解·仲裁·司法所·商标分类·案由查询·诉讼费测算一站式查询。", link:"https://legaldata.zhenzhidaole.com/", status:"live", label:"已上线" },
   { ico:"compass", name:"旅途 · 旅游行程规划", desc:"多行程管理、配色切换、ZIP/JSON 备份导入导出、PDF 行程单生成。", link:"travel-planner/", status:"open", label:"可直接打开" },
   { ico:"calendar-check", name:"会议签到系统", desc:"创建会议、AI 粘贴填充表单（MIF v1）、扫码/手写签名签到、日历导出、管理口令；数据云端存储，多设备实时同步。", link:"meeting-checkin/", status:"open", label:"可直接打开" },
-  { ico:"wifi", name:"家庭网络诊断专家", desc:"浏览器端全面检测：延迟/抖动/网速/DNS/IPv6，自动定位瓶颈并给出可执行修复步骤，支持导出诊断报告。", link:"home-network-diagnosis/", status:"open", label:"可直接打开" },
+  { ico:"wifi", name:"家庭网络诊断专家", desc:"浏览器端全面检测：延迟/抖动/网速/DNS/DNS 泄漏/IPv6，自动定位瓶颈并给出可执行修复步骤，支持导出诊断报告。", link:"home-network-diagnosis/", status:"open", label:"可直接打开" },
   { ico:"table", name:"Excel 处理工具", desc:"在线读取、处理与转换 Excel 表格数据。", link:"https://excelprocessor.tools.zhenzhidaole.com/", status:"live", label:"已上线" },
   { ico:"clapperboard", name:"视频播放器", desc:"网页视频播放器，支持常用播放控制。", link:"https://player.zhenzhidaole.com/", status:"live", label:"已上线" },
   { ico:"utensils", name:"美食评价生成器", desc:"生成可分享的美食评价卡片/页面。", link:"https://share.pages.ladycao.com/", status:"live", label:"已上线" },

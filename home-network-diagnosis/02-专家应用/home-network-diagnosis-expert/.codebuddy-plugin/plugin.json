@@ -1,7 +1,7 @@
 {
   "name": "home-network-diagnosis-expert",
   "version": "1.0.0",
-  "description": "Home network diagnostic expert for broadband/WiFi/router issues: latency, jitter, speed, DNS, IPv6, bufferbloat, security posture, and tiered remediation.",
+  "description": "Home network diagnostic expert for broadband/WiFi/router issues: latency, jitter, speed, DNS resolution, DNS leak detection, IPv6, bufferbloat, security posture, and tiered remediation.",
   "author": {
     "name": "SamjoeYang",
     "email": "samjoeyang@qq.com"

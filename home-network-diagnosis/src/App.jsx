@@ -109,6 +109,94 @@ function syncAnalysis(hist) {
   return { ok: true, ratio, syncRounds, totalRounds };
 }
 
+/* ---------- DNS 泄漏检测（专用权威域随机子域法，纯前端） ----------
+ * 浏览器 JS 无法直接读系统 DNS 配置；可靠做法是查询测试方控制的权威域名，
+ * 由权威侧记录"哪个解析器来查询"，再通过 HTTPS 取回出口 IP。
+ * 数据源：BrowserLeaks（自带归属）、IPLeak（交叉验证）；归属查询：ipwho.is。
+ * 本项检测的是"浏览器 DNS 出口"，与 WebRTC 暴露真实 IP 是两个独立问题。
+ */
+const DNS_LEAK_TIMEOUT = 6000;
+const PUBLIC_DNS_RE = /google|cloudflare|quad9|opendns|cisco|adguard|nextdns|mullvad|dns4eu|control d|dnspod|tencent|alibaba|aliyun|baidu|114dns/i;
+
+function dnsRandom(len) {
+  const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
+  const bytes = new Uint8Array(len);
+  if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+  else for (let i = 0; i < len; i++) bytes[i] = Math.floor(Math.random() * 36);
+  let s = "";
+  for (let i = 0; i < len; i++) s += alphabet[bytes[i] % 36];
+  return s;
+}
+function isIpLiteral(s) {
+  if (typeof s !== "string" || !s) return false;
+  if (s.includes(":")) return /^[0-9a-fA-F:.%]+$/.test(s);
+  return /^\d{1,3}(\.\d{1,3}){3}$/.test(s) && s.split(".").every(x => +x <= 255);
+}
+async function fetchJsonTimed(url, ms) {
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), ms || DNS_LEAK_TIMEOUT);
+  try {
+    const r = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
+async function queryDnsLeak() {
+  const jobs = [
+    (async () => {
+      const data = await fetchJsonTimed("https://" + dnsRandom(12) + ".dns4.browserleaks.net/");
+      return Object.entries(data || {})
+        .filter(([ip, meta]) => isIpLiteral(ip) && Array.isArray(meta))
+        .map(([ip, meta]) => ({ ip, country: meta[0] || "", isp: meta[2] || meta[1] || "" }));
+    })(),
+    (async () => {
+      const data = await fetchJsonTimed("https://" + dnsRandom(40) + "-1.ipleak.net/dnsdetection/");
+      const pairs = Object.entries((data && data.ip) || {}).filter(([ip]) => isIpLiteral(ip));
+      pairs.sort((a, b) => (Number(b[1]) || 0) - (Number(a[1]) || 0));
+      return pairs.slice(0, 8).map(([ip]) => ({ ip, country: "", isp: "" }));
+    })()
+  ];
+  const settled = await Promise.allSettled(jobs);
+  const resolvers = [], seen = new Set(), sources = [];
+  settled.forEach((s, idx) => {
+    if (s.status !== "fulfilled" || !s.value.length) return;
+    sources.push(idx === 0 ? "BrowserLeaks" : "IPLeak");
+    s.value.forEach(r => {
+      const old = resolvers.find(x => x.ip === r.ip);
+      if (old) { if (!old.isp && r.isp) { old.isp = r.isp; old.country = r.country; } return; }
+      seen.add(r.ip); resolvers.push(r);
+    });
+  });
+  return { resolvers, sources, error: resolvers.length ? null : "两个检测源均不可用（可能被 DoH / 代理 / 防火墙拦截）" };
+}
+async function geoIp(ip) {
+  if (!ip) return null;
+  try {
+    const d = await fetchJsonTimed("https://ipwho.is/" + encodeURIComponent(ip), 5000);
+    if (!d || d.success === false) return null;
+    return { country: d.country_code || "", isp: (d.connection && d.connection.isp) || "" };
+  } catch (e) { return null; }
+}
+function verdictDnsLeak(data, exitGeo) {
+  if (!data || !data.resolvers.length) {
+    return { status: "fail", label: "检测失败", tone: "warn", detail: (data && data.error) || "未取得解析器出口", suspects: [] };
+  }
+  if (!exitGeo) {
+    return { status: "info", label: "已识别解析器", tone: "ok", detail: "未能获取网络出口归属，仅列出实际处理 DNS 查询的解析器出口 IP，请自行比对。", suspects: [] };
+  }
+  const suspects = data.resolvers.filter(r => {
+    const a = (r.isp || "").toLowerCase(), b = (exitGeo.isp || "").toLowerCase();
+    const sameCountry = !!(r.country && exitGeo.country && r.country === exitGeo.country);
+    const sameIsp = !!(a && b && (a.includes(b) || b.includes(a)));
+    const isPublic = PUBLIC_DNS_RE.test(a);
+    return !sameCountry && !sameIsp && !isPublic;
+  });
+  if (suspects.length) {
+    return { status: "leak", label: "疑似 DNS 泄漏", tone: "bad", detail: "DNS 解析器出口归属与网络出口不一致，且不属于已知公共 DNS。若你正在使用 VPN / 代理，域名查询可能仍走本地网络。", suspects };
+  }
+  return { status: "ok", label: "未发现 DNS 泄漏", tone: "ok", detail: "解析器出口与网络出口归属一致，或属于你主动选择的公共 DNS。", suspects: [] };
+}
+
 /* ---------- WebRTC / NAT ---------- */
 function stunPublic(stunUrl) {
   return new Promise(resolve => {
@@ -186,7 +274,7 @@ export default function App() {
   const stateRef = useRef({
     hist: {}, results: {}, running: false, monitor: false, monitorTimer: null,
     ipv4: null, ipv6: null, bb: null, rtc: null, local: null, sec: null,
-    dl: null, ul: null
+    dnsleak: null, dl: null, ul: null
   });
   EP.forEach(e => { if (!stateRef.current.hist[e.name]) stateRef.current.hist[e.name] = []; });
 
@@ -205,6 +293,7 @@ export default function App() {
   const [ulDisp, setUlDisp] = useState("--");
   const [dlBar, setDlBar] = useState(0);
   const [dnsHtml, setDnsHtml] = useState('<div class="muted">检测中…</div>');
+  const [dnsLeakHtml, setDnsLeakHtml] = useState('<div class="muted">检测中…（随机子域查询，识别实际 DNS 出口）</div>');
   const [ipv6Html, setIpv6Html] = useState('<div class="muted">检测中…</div>');
   const [bbHtml, setBbHtml] = useState('<div class="muted">检测中…（全面检测时自动运行：边下载边测延迟）</div>');
   const [rtcHtml, setRtcHtml] = useState('<div class="muted">检测中…（暴露的真实公网/内网 IP 与 NAT 类型）</div>');
@@ -435,6 +524,27 @@ export default function App() {
     }
   }, [log]);
 
+  /* ---------- DNS 泄漏检测 ---------- */
+  const runDnsLeak = useCallback(async () => {
+    const S = stateRef.current;
+    setDnsLeakHtml('<div class="muted">正在通过随机子域识别实际 DNS 解析器出口…</div>');
+    const data = await queryDnsLeak();
+    const exitGeo = await geoIp(S.ipv4);
+    const v = verdictDnsLeak(data, exitGeo);
+    S.dnsleak = { ...data, exitGeo, verdict: v };
+    const rows = data.resolvers.slice(0, 8).map(r =>
+      `<div class="row"><span>${r.ip}</span><b>${[r.country, r.isp].filter(Boolean).join(" · ") || "归属未知"}</b></div>`
+    ).join("");
+    const meta = data.sources.length
+      ? `<div class="muted" style="margin-top:6px">检测源：${data.sources.join(" + ")}${exitGeo ? " · 网络出口归属：" + [exitGeo.country, exitGeo.isp].filter(Boolean).join(" · ") : ""}</div>`
+      : "";
+    setDnsLeakHtml(`<div><span class="tag ${v.tone}">${v.label}</span></div>
+      ${rows ? `<div style="margin-top:8px">${rows}</div>` : ""}
+      ${meta}
+      <div class="muted" style="margin-top:6px">${v.detail} 本项检测浏览器的 DNS 出口，与 WebRTC 暴露真实 IP 是两个独立问题；结论仅供参考，敏感场景请用专用 DNS 泄漏检测站交叉验证。</div>`);
+    log(`DNS 泄漏检测：${v.label}（${data.resolvers.length} 个解析器出口）`, v.tone === "bad" ? "bad" : v.tone === "ok" ? "ok" : "warn");
+  }, [log]);
+
   /* ---------- 饱和 / Bufferbloat ---------- */
   const idleLatency = useCallback(async () => {
     const targets = ["https://www.baidu.com", "https://www.taobao.com", "https://www.qq.com"];
@@ -580,6 +690,7 @@ export default function App() {
       else if (S.bb.grade === "C") score -= 5;
     }
     if (S.sec && (!S.sec.secure || S.sec.mixed > 0)) score -= 3;
+    if (S.dnsleak && S.dnsleak.verdict.status === "leak") score -= 3;
     return { score: Math.max(0, Math.round(score)), avgAll, jitAll, lossAll };
   }, []);
 
@@ -648,6 +759,12 @@ export default function App() {
     if (S.rtc && S.rtc.leak) {
       items.push({ lv: 3, t: "WebRTC 暴露真实公网 IP", p: "浏览器经 WebRTC 暴露了你的公网 IP（" + (S.rtc.pub.join(", ")) + "）。若你期望通过代理/VPN 隐藏真实 IP，需在浏览器禁用 WebRTC 或使用防泄漏扩展。" });
     }
+    if (S.dnsleak && S.dnsleak.verdict.status === "leak") {
+      const bad = S.dnsleak.verdict.suspects.slice(0, 3).map(r => r.ip + (r.isp ? "（" + r.isp + "）" : "")).join("、");
+      items.push({ lv: 2, t: "疑似 DNS 泄漏", p: "实际处理 DNS 查询的解析器出口（" + bad + "）与网络出口归属不一致，且不属于已知公共 DNS。若你正在使用 VPN / 代理，域名查询可能仍经本地运营商，访问过的域名可被记录。修复：开启 VPN 客户端的 DNS 防泄漏 / 强制 DNS 走隧道，核对系统与 IPv6 DNS，必要时改用可信 DoH（注意 DoH 会绕过 VPN 自带解析器）。" });
+      if (verdict === "网络良好") verdict = "DNS 出口存疑";
+      level = Math.min(level, 2);
+    }
     if (items.length === 0) {
       items.push({ lv: 3, t: "各项指标正常", p: "延迟、抖动、丢包、网速均在健康范围。如仍感觉偶发卡顿，多为间歇性瞬时抖动，可开启下方「持续监控」捕捉发生时刻。" });
     }
@@ -670,6 +787,8 @@ export default function App() {
       list.push("🔒 以 HTTPS 访问本工具，并在浏览器启用 DoH（加密 DNS）以防劫持。");
     if (S.rtc && S.rtc.leak)
       list.push("🕵️ 若需隐藏真实 IP：在浏览器禁用 WebRTC 或安装防泄漏扩展。");
+    if (S.dnsleak && S.dnsleak.verdict.status === "leak")
+      list.push("🕵️ DNS 疑似泄漏：在 VPN 客户端开启 DNS 防泄漏 / 强制隧道，核对系统与 IPv6 DNS；必要时改用可信 DoH。");
     setChecklistItems(list);
 
     log(`综合评分 ${sc.score}/100，判定：${verdict}`, level === 1 ? "bad" : level === 2 ? "warn" : "ok");
@@ -693,13 +812,14 @@ export default function App() {
     await runDns();
     await runSecurity();
     await runWebRTC();
+    await runDnsLeak();
     await runLocalScan();
     await runSpeed();
     await runBufferbloat();
     analyze();
     S.running = false; setRunning(false); setRunLabel("▶ 重新检测");
     log("✅ 全面检测完成", "ok");
-  }, [log, redraw, renderLatTable, runIp, runDns, runSecurity, runWebRTC, runLocalScan, runSpeed, runBufferbloat, analyze]);
+  }, [log, redraw, renderLatTable, runIp, runDns, runSecurity, runWebRTC, runDnsLeak, runLocalScan, runSpeed, runBufferbloat, analyze]);
 
   /* ---------- 浏览器缓存清理 ---------- */
   const clearCache = useCallback(async () => {
@@ -762,6 +882,7 @@ export default function App() {
     EP.forEach(e => { const s = S.results[e.name]; if (s) txt += `${e.name}: avg ${s.avg.toFixed(0)} / min ${s.min.toFixed(0)} / max ${s.max.toFixed(0)} / jit ${s.jit.toFixed(0)} / loss ${s.loss.toFixed(0)}%\n`; });
     if (S.bb) txt += `\n-- Bufferbloat --\n空闲 ${S.bb.idle.toFixed(0)}ms / 满载 ${S.bb.loaded.toFixed(0)}ms / 增量 +${S.bb.delta.toFixed(0)}ms / 评级 ${S.bb.grade}\n`;
     if (S.rtc) txt += `\n-- WebRTC / NAT --\n公网IP ${S.rtc.pub.join(",") || "无"} / 内网IP ${S.rtc.loc.join(",") || "无"} / NAT ${S.rtc.nat}\n`;
+    if (S.dnsleak) txt += `\n-- DNS 泄漏检测 --\n结论：${S.dnsleak.verdict.label} / 检测源：${S.dnsleak.sources.join("+") || "无"} / 解析器出口：${S.dnsleak.resolvers.slice(0, 8).map(r => r.ip + (r.isp ? "(" + r.isp + ")" : "")).join("、") || "未取得"}\n`;
     if (S.local) txt += `\n-- 本地服务 --\n开放 ${S.local.open.join(",") || "无"}${S.local.danger.length ? (" / 危险 " + S.local.danger.join(",")) : ""}\n`;
     if (S.sec) txt += `\n-- 安全姿态 --\nHTTPS安全上下文 ${S.sec.secure} / 混合内容 ${S.sec.mixed} / DoH可达 ${S.sec.doh}\n`;
     txt += "\n-- 修复建议（见网页诊断区）--\n";
@@ -844,7 +965,7 @@ export default function App() {
   return (
     <div className="wrap">
       <h1><House size={22} aria-hidden="true" /> 家庭网络自检与智能诊断</h1>
-      <div className="sub">浏览器端全面检测：延迟 / 抖动 / 网速 / DNS / IPv6，并自动定位瓶颈、给出可执行的修复步骤。</div>
+      <div className="sub">浏览器端全面检测：延迟 / 抖动 / 网速 / DNS / DNS 泄漏 / IPv6，并自动定位瓶颈、给出可执行的修复步骤。</div>
 
       <div className="topbar">
         <div className="score">
@@ -895,6 +1016,11 @@ export default function App() {
         <div className="card">
           <h2><span className="dot"></span>DNS 解析</h2>
           <div id="dnsBox" dangerouslySetInnerHTML={{ __html: dnsHtml }}></div>
+        </div>
+
+        <div className="card">
+          <h2><span className="dot"></span>DNS 泄漏检测（DNS Leak Test）</h2>
+          <div id="dnsLeakBox" dangerouslySetInnerHTML={{ __html: dnsLeakHtml }}></div>
         </div>
 
         <div className="card">
