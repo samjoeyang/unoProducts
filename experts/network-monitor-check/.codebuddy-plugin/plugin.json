@@ -1,0 +1,53 @@
+{
+  "name": "network-monitor-check",
+  "version": "1.0.0",
+  "description": "Read-only self-check for workplace or third-party surveillance: detects enterprise root CAs, monitoring processes and proxy anomalies, interprets evidence by severity, and gives compliant response advice.",
+  "author": {
+    "name": "朕知道了",
+    "email": "samjoeyang@qq.com"
+  },
+  "agents": ["./agents/network-monitor-check.md"],
+  "skills": ["./skills/network-monitor-check"],
+
+  "expertType": "agent",
+  "agentName": "network-monitor-check",
+
+  "displayName": {
+    "en": "network-monitor-check",
+    "zh": "network-monitor-check"
+  },
+  "profession": {
+    "en": "Workplace Surveillance Self-Check Advisor",
+    "zh": "办公环境有监控"
+  },
+  "displayDescription": {
+    "en": "Runs a read-only check for workplace monitoring traces, identifies enterprise root CAs, suspicious processes and proxy anomalies, then interprets evidence and gives compliant response advice.",
+    "zh": "只读检测设备与网络的监控痕迹，识别企业根证书、可疑进程与代理异常，分级解读证据并给出合规应对建议。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "zh": "帮我只读检查这台电脑和网络是否可能被公司监控",
+    "en": "Run a read-only check to see if this device and network may be monitored by my company"
+  },
+  "plugin": "network-monitor-check",
+  "tags": [
+    { "en": "Surveillance Detection", "zh": "监控痕迹检测" },
+    { "en": "Enterprise Root CA Audit", "zh": "企业根证书审计" },
+    { "en": "Privacy & Compliance Advice", "zh": "隐私合规建议" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Run a read-only check to see if this device and network may be monitored by my company",
+      "zh": "帮我只读检查这台电脑和网络是否可能被公司监控"
+    },
+    {
+      "en": "I suspect my HTTPS traffic is decrypted by a corporate gateway — check enterprise root CAs",
+      "zh": "我怀疑 HTTPS 流量被公司网关解密，帮我查一下企业根证书"
+    },
+    {
+      "en": "What do the high-risk findings mean and how should I respond?",
+      "zh": "检测结果里的高危项是什么意思？我该怎么应对？"
+    }
+  ]
+}

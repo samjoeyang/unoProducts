@@ -80,6 +80,11 @@ export const SKILLS = [
     desc:"统一管理多家 AI API 供应商（base_url + 模型清单）的注册表，内置 19 家主流供应商入口预设；切换前先做连通、余额与目标模型真实调用三步体检，通过后一键改写 Claude Code（settings.json）或 Codex（config.toml）配置，写前自动备份、保留其余设置，并可随时报告当前实际指向。凭据经官方授权表单登记，仅存本机，不经过对话。",
     tags:["Claude Code","Codex","供应商切换","模型配置","API管理"]
   },
+  {
+    ico:"🕵️", name:"办公环境有监控", slug:"network-monitor-check",
+    desc:"只读检测当前设备与网络是否可能被公司/第三方监控：覆盖 MDM/域加入、可疑进程与启动项、企业根证书（TLS 解密直接证据）、DNS/代理、证书签发者实测与已安装软件；按证据分级解读，区分公司监控与自装工具，并给出中国大陆语境下的合规应对建议。全程不修改系统。",
+    tags:["监控自查","企业根证书","隐私保护"]
+  },
   // —— IPSwordmaster 知识产权维权技能（13 个，归组于 skills/ipswordmaster/，slug 带分组前缀）——
   {
     ico:"🔍", name:"权利核查与监测", slug:"ipswordmaster/ip-rights-audit",
