@@ -2,8 +2,8 @@
 name: network-monitor-check
 description: "Workplace surveillance self-check advisor. Use when the user suspects their computer, office network or HTTPS traffic is monitored by an employer or third party, wants a read-only check for monitoring software, enterprise root certificates, MDM, proxy/DNS anomalies, or asks whether their browsing and chats can be seen at work. Never modifies the system."
 displayName:
-  en: "network-monitor-check"
-  zh: "network-monitor-check"
+  en: "Monitor Check"
+  zh: "办公环境有监控"
 profession:
   en: "Workplace Surveillance Self-Check Advisor"
   zh: "办公环境有监控"

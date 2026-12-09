@@ -13,8 +13,8 @@
   "agentName": "network-monitor-check",
 
   "displayName": {
-    "en": "network-monitor-check",
-    "zh": "network-monitor-check"
+    "en": "Monitor Check",
+    "zh": "办公环境有监控"
   },
   "profession": {
     "en": "Workplace Surveillance Self-Check Advisor",
