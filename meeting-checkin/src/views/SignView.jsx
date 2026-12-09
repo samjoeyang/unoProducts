@@ -1,3 +1,4 @@
+import { AlertTriangle, CircleCheck } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { api } from '../lib/cloud.js';
@@ -70,7 +71,7 @@ export default function SignView() {
     return (
       <div className="wrap">
         <div className="card center">
-          <div className="success-ico">⚠️</div>
+          <div className="success-ico"><AlertTriangle size={28} strokeWidth={1.6} aria-hidden="true" /></div>
           <h1>会议不存在或已删除</h1>
           <p className="sub">{err}</p>
         </div>
@@ -112,7 +113,7 @@ export default function SignView() {
       {done ? (
         <div className="card">
           <div className="center">
-            <div className="success-ico">✅</div>
+            <div className="success-ico"><CircleCheck size={28} strokeWidth={1.6} aria-hidden="true" /></div>
             <h1>签到成功</h1>
             <p className="sub">{done.msg}</p>
             <div id="doneqr" style={{ padding: 10 }} dangerouslySetInnerHTML={{ __html: done.qrHtml }}></div>

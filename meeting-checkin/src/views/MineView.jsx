@@ -1,3 +1,4 @@
+import { CalendarDays, MapPin } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useGo, useBack } from '../hooks.js';
 import { loadMine, removeMine } from '../lib/storage.js';
@@ -80,8 +81,8 @@ export default function MineView() {
           <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: 16, fontWeight: 600, overflowWrap: 'anywhere' }}>{m.t}</div>
-              {m.tm ? <div className="sub">📅 {fmtDT(m.tm)}</div> : null}
-              {m.pl ? <div className="sub">📍 {m.pl}</div> : null}
+              {m.tm ? <div className="sub"><CalendarDays size={13} aria-hidden="true" /> {fmtDT(m.tm)}</div> : null}
+              {m.pl ? <div className="sub"><MapPin size={13} aria-hidden="true" /> {m.pl}</div> : null}
             </div>
             <span className="tag">{ROLE_TAG[m.role] || '云端'}</span>
           </div>

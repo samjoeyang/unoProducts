@@ -5,6 +5,12 @@
 import { useRef, useState, useEffect, useLayoutEffect, useCallback, useReducer } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  X, Pencil, Trash2, MapPin, CalendarDays, CalendarRange, Map, Ticket,
+  BedDouble, Backpack, Bell, Mail, Compass, Palette, Package, FileText,
+  Sparkles, Plane, TrainFront, GripVertical,
+  CloudSun, Droplets, Wind, Banknote, Clock, Undo2, Check, Luggage, CircleCheck
+} from 'lucide-react';
+import {
   loadTrips, saveTrips, normalizeTrip, uid, LS_THEME, LS_ACTIVE,
   buildTripZip, triggerDownload, unzipFiles, bytesToDataURI, safeFileName,
   parseTripPaste, distinctCities, daysUntil, packedStat, tripBudget,
@@ -12,6 +18,9 @@ import {
   geoCity, fetchWeather, fetchRate, CC2CUR, CUR, wxIcon, wxText,
   isForeignGeo, effCity, inheritCity, fileToResizedDataURL, addDays
 } from './utils.js';
+
+const CloudSunIcon = () => <CloudSun size={17} aria-hidden="true" />;
+const BanknoteIcon = () => <Banknote size={15} aria-hidden="true" />;
 
 /* ─────────── 配色主题 ─────────── */
 const THEMES = [
@@ -263,7 +272,7 @@ function NodeModal({ t, day, nodeId, save, onClose, toast }) {
         <input type="file" accept="image/*" multiple onChange={onFiles} />
         <div className="img-wrap">
           {imgs.map(im => <div className="img-thumb" key={im.id}><img src={im.data} alt={im.name || ''} />
-            <button type="button" className="img-x" onClick={() => setImgs(prev => prev.filter((_, j) => j !== imgs.indexOf(im)))}>✕</button></div>)}
+            <button type="button" className="img-x" onClick={() => setImgs(prev => prev.filter((_, j) => j !== imgs.indexOf(im)))} aria-label="移除图片"><X size={14} aria-hidden="true" /></button></div>)}
         </div>
         <div className="tip">图片会自动压缩后随行程保存；单张建议 ≤ 1MB，过多会触达浏览器本地存储上限。</div>
       </div>
@@ -298,7 +307,7 @@ function TicketModal({ t, id, save, onClose }) {
       <div className="form-cols">
         <div className="form-row"><label>类型</label>
           <select value={type} onChange={e => setType(e.target.value)}>
-            <option value="plane">✈️ 飞机</option><option value="train">🚄 高铁/火车</option>
+            <option value="plane">飞机</option><option value="train">高铁/火车</option>
           </select></div>
         <div className="form-row"><label>行程段</label>
           <select value={seg} onChange={e => setSeg(e.target.value)}>
@@ -400,7 +409,7 @@ function EditDestModal({ t, save, onClose, toast }) {
   const [v, setV] = useState(t.destination);
   const saveE = () => { const val = v.trim(); if (!val) return toast('请填写目的地'); t.destination = val; save(); onClose(); toast('已更新，天气将按各城市重新获取'); };
   return (
-    <Modal onClose={onClose}><h3>📍 修改目的地</h3>
+    <Modal onClose={onClose}><h3><MapPin size={17} aria-hidden="true" /> 修改目的地</h3>
       <div className="notice">修改后会自动重新定位，并刷新天气与汇率。</div>
       <div className="form-row"><label>目的地</label><input value={v} onChange={e => setV(e.target.value)} placeholder="城市或国家，如：东京 / 曼谷" /></div>
       <div className="modal-foot"><button className="btn" onClick={onClose}>取消</button><button className="btn pri" onClick={saveE}>保存并重定位</button></div>
@@ -427,7 +436,7 @@ function DeleteTripModal({ t, onlyOne, onDelete, onBackupDelete, onClose }) {
 
 function ThemeModal({ cur, onPick, onClose }) {
   return (
-    <Modal onClose={onClose}><h3>🎨 选择配色</h3>
+    <Modal onClose={onClose}><h3><Palette size={17} aria-hidden="true" /> 选择配色</h3>
       <div className="theme-grid">
         {THEMES.map(th => (
           <button key={th.id} className={`theme-swatch ${th.id === cur ? 'active' : ''}`} data-t={th.id} onClick={() => onPick(th.id)}>
@@ -479,8 +488,8 @@ function Overview({ t, h, print }) {
 
   const du = daysUntil(t);
   const badge = t.startDate
-    ? <span className="badge ok">✅ 出行日期已确定 · {fmtDate(new Date(t.startDate + 'T00:00:00'))}</span>
-    : <span className="badge">🕓 出行日期待定 · 行程先按第 1~{t.days} 天编排</span>;
+    ? <span className="badge ok"><CircleCheck size={13} aria-hidden="true" /> 出行日期已确定 · {fmtDate(new Date(t.startDate + 'T00:00:00'))}</span>
+    : <span className="badge"><Clock size={13} aria-hidden="true" /> 出行日期待定 · 行程先按第 1~{t.days} 天编排</span>;
   const countdown = du !== null && du >= 0
     ? <div className="countdown"><div className="num">{du}</div><div className="lbl">天后出发</div></div> : null;
   const { total, done } = packedStat(t);
@@ -506,20 +515,20 @@ function Overview({ t, h, print }) {
         <div className="stat"><div className="v">{t.startDate ? 'D' + (du >= 0 ? du : '日') : '—'}</div><div className="k">距出发</div></div>
       </div>
 
-      <h2 className="section">🌤 途经城市天气 <span className="tip">{cities.length > 1 ? ('共 ' + cities.length + ' 城 · 点击上方城市切换') : '根据行程城市自动获取'}</span>
+      <h2 className="section"><CloudSunIcon /> 途经城市天气 <span className="tip">{cities.length > 1 ? ('共 ' + cities.length + ' 城 · 点击上方城市切换') : '根据行程城市自动获取'}</span>
         <span style={{ flex: 1 }}></span>
-        <button className="link" onClick={h.openEditDest}>✏️ 行程目的地</button></h2>
+        <button className="link" onClick={h.openEditDest}><Pencil size={15} aria-hidden="true" /> 行程目的地</button></h2>
       <div className="wx-box">
         {!cities.length
           ? <div className="empty">在「每日行程」里给每一天设置所在城市后，这里会自动显示对应天气与汇率 🌤</div>
-          : wxLoading ? <div className="wx-loading">🌍 正在获取 {activeCity} 的天气…</div>
+          : wxLoading ? <div className="wx-loading">正在获取 {activeCity} 的天气…</div>
           : wx === 'fail' ? <div className="empty">未能定位「{activeCity}」，请检查城市名称或网络</div>
           : wx ? <>
               <div className="city-chips">{cities.map(c => <button key={c} className={`city-chip ${c === activeCity ? 'active' : ''}`} onClick={() => setActiveCity(c)}>{c}</button>)}</div>
               <div className="wx-now">
                 <div className="wx-emoji">{wxIcon(wx.current.weather_code)}</div>
                 <div><div className="wx-temp">{Math.round(wx.current.temperature_2m)}°</div><div className="wx-desc">{wxText(wx.current.weather_code)}</div><div className="wx-loc">{activeCity} · 现在</div></div>
-                <div className="wx-extra">💧 {wx.current.relative_humidity_2m}% · 💨 {Math.round(wx.current.wind_speed_10m)} km/h</div>
+                <div className="wx-extra"><Droplets size={14} aria-hidden="true" /> {wx.current.relative_humidity_2m}% · <Wind size={14} aria-hidden="true" /> {Math.round(wx.current.wind_speed_10m)} km/h</div>
               </div>
               <div className="wx-forecast">{wx.daily.time.slice(0, t.days || wx.daily.time.length).map((dt, i) => {
                 const dtObj = new Date(dt + 'T00:00:00'); const dn = wx.tripDays[dt];
@@ -533,10 +542,10 @@ function Overview({ t, h, print }) {
           : null}
       </div>
       <div>
-        {rateLoading ? <div className="rate-loading">💱 正在获取汇率…</div>
+        {rateLoading ? <div className="rate-loading"><BanknoteIcon /> 正在获取汇率…</div>
           : rate && rate.none ? <div className="empty">该目的地暂未配置汇率</div>
           : rate && rate.rate ? <div className="rate-card">
-              <div className="rate-title">💱 境外汇率参考 · {rate.city}</div>
+              <div className="rate-title"><BanknoteIcon /> 境外汇率参考 · {rate.city}</div>
               <div className="rate-main"><span className="rs">{CUR[rate.cur]?.s || ''}</span> 1 {rate.cur} ≈ <b>¥{(1 / rate.rate).toFixed(3)}</b></div>
               <div className="rate-sub">100 人民币 ≈ <b>{CUR[rate.cur]?.s || ''}{(rate.rate * 100).toLocaleString(undefined, { maximumFractionDigits: 1 })}</b> · 1 人民币 ≈ {rate.rate.toFixed(4)} {rate.cur}</div>
               <div className="rate-upd">更新：{(rate.updated || '').toString().slice(0, 16) || '—'}</div>
@@ -544,18 +553,18 @@ function Overview({ t, h, print }) {
           : null}
       </div>
 
-      <h2 className="section">📅 出行日期</h2>
+      <h2 className="section"><CalendarDays size={17} aria-hidden="true" /> 出行日期</h2>
       {t.startDate
-        ? <div className="date-bar set"><span>🧭 出发日期：<b>{t.startDate}</b>（{fmtWeek(new Date(t.startDate + 'T00:00:00'))}），每日行程已自动对应具体日期。</span><button className="btn" onClick={h.openDatePicker}>修改日期</button><button className="btn danger" onClick={h.openClearDate}>清除日期</button></div>
-        : <div className="date-bar"><span className="txt">🕓 还没定出发日期？先把行程按「第几天」规划好，<b>确定日期后每天会自动映射到具体日期</b>，并生成行前提醒。</span><button className="btn pri" onClick={h.openDatePicker}>确定出行日期</button></div>}
+        ? <div className="date-bar set"><span><Compass size={15} aria-hidden="true" /> 出发日期：<b>{t.startDate}</b>（{fmtWeek(new Date(t.startDate + 'T00:00:00'))}），每日行程已自动对应具体日期。</span><button className="btn" onClick={h.openDatePicker}>修改日期</button><button className="btn danger" onClick={h.openClearDate}>清除日期</button></div>
+        : <div className="date-bar"><span className="txt"><Clock size={15} aria-hidden="true" /> 还没定出发日期？先把行程按「第几天」规划好，<b>确定日期后每天会自动映射到具体日期</b>，并生成行前提醒。</span><button className="btn pri" onClick={h.openDatePicker}>确定出行日期</button></div>}
 
-      <h2 className="section">🗺️ 行程速览 <span className="tip">拖动卡片右上角 ⠿ 可调整顺序 · 点击卡片进入每日行程编辑</span></h2>
+      <h2 className="section"><Map size={17} aria-hidden="true" /> 行程速览 <span className="tip">拖动卡片右上角 ⠿ 可调整顺序 · 点击卡片进入每日行程编辑</span></h2>
       <div className="card-grid">
         {t.plan.map(d => {
           const dt = dayDate(t, d.day);
           return (
             <div className="tcard" key={d.id} data-id={d.id} style={{ cursor: 'pointer' }} onClick={() => h.goTab('itinerary')}>
-              {!print && <span className="drag-handle" title="拖动排序" onPointerDown={e => h.onHandleDown(e, e.currentTarget.closest('.tcard'))}>⠿</span>}
+              {!print && <span className="drag-handle" title="拖动排序" onPointerDown={e => h.onHandleDown(e, e.currentTarget.closest('.tcard'))}><GripVertical size={15} aria-hidden="true" /></span>}
               <div className="route"><span>Day {d.day}</span><span className="arrow">{dt ? fmtDate(dt) + ' ' + fmtWeek(dt) : '日期待定'}</span></div>
               <div className="detail"><div>{d.title}</div><div>{d.nodes.map(n => n.icon).join(' ')} · {d.nodes.length} 个节点</div></div>
             </div>
@@ -590,7 +599,7 @@ function Itinerary({ t, h, print }) {
 
   return (
     <div className="tab-panel">
-      <h2 className="section">🗓️ 每日行程时间轴 <span className="tip">节点可新增 / 编辑 / 删除，按住左侧 ⠿ 可拖到其它日期</span>
+      <h2 className="section"><CalendarRange size={17} aria-hidden="true" /> 每日行程时间轴 <span className="tip">节点可新增 / 编辑 / 删除，按住左侧 可拖到其它日期</span>
         <span style={{ flex: 1 }}></span>
         {!print && <button className="btn pri" onClick={() => h.openNodeModal(t.plan[0]?.day || 1)}>＋ 添加节点</button>}
       </h2>
@@ -611,22 +620,22 @@ function Itinerary({ t, h, print }) {
               <span className="day-date">当日预估 ¥{d.nodes.reduce((s, n) => s + (+n.cost || 0), 0)}</span>
               <span>{dayWx[d.day]
                 ? (dayWx[d.day].fail
-                    ? <span className="day-wx" style={{ background: 'var(--line)', color: 'var(--ink2)' }}>📍 {dayWx[d.day].c} 定位失败</span>
+                    ? <span className="day-wx" style={{ background: 'var(--line)', color: 'var(--ink2)' }}><MapPin size={13} aria-hidden="true" /> {dayWx[d.day].c} 定位失败</span>
                     : dayWx[d.day].later
-                      ? <span className="day-wx" style={{ background: 'var(--line)', color: 'var(--ink2)' }}>🗓 临近再看</span>
+                      ? <span className="day-wx" style={{ background: 'var(--line)', color: 'var(--ink2)' }}><CalendarDays size={13} aria-hidden="true" /> 临近再看</span>
                       : <span className="day-wx" title={dayWx[d.day].c + ' 当日天气'}>{wxIcon(dayWx[d.day].code)} {dayWx[d.day].max}°/{dayWx[d.day].min}°</span>)
                 : null}</span>
-              {!print && t.plan.length > 1 && <button className="day-del" title="删除这一天" onClick={() => h.removeDay(d.day)}>🗑</button>}
+              {!print && t.plan.length > 1 && <button className="day-del" title="删除这一天" onClick={() => h.removeDay(d.day)}><Trash2 size={14} aria-hidden="true" /></button>}
             </div>
             <div className="timeline">
               {d.nodes.length ? d.nodes.map(n => (
                 <div className="node" key={n.id} data-day={d.day} data-nid={n.id}>
                   <div className="node-head">
-                    {!print && <span className="node-grip" title="拖拽到其它日期调整所属天" onPointerDown={e => h.onNodeGripDown(e, e.currentTarget.closest('.node'))}>⠿</span>}
+                    {!print && <span className="node-grip" title="拖拽到其它日期调整所属天" onPointerDown={e => h.onNodeGripDown(e, e.currentTarget.closest('.node'))}><GripVertical size={15} aria-hidden="true" /></span>}
                     <span className="node-icon">{n.icon || '📍'}</span>
                     <span className="node-time">{n.time}</span>
                     <span className="node-title">{n.title}</span>
-                    {n.loc && <span className="node-loc">📍 {n.loc}</span>}
+                    {n.loc && <span className="node-loc"><MapPin size={13} aria-hidden="true" /> {n.loc}</span>}
                     {n.cost ? <span className="node-cost">¥{n.cost}/人</span> : null}
                   </div>
                   {n.desc && <div className="node-desc">{n.desc}</div>}
@@ -634,8 +643,8 @@ function Itinerary({ t, h, print }) {
                     ? <div className="node-gallery">{n.images.map(im => <img className="node-img" key={im.id} src={im.data} loading="lazy" onClick={() => h.openLightbox(im.data)} alt={im.name || ''} />)}</div>
                     : null}
                   {!print && <div className="node-ops">
-                    <button className="mini" onClick={() => h.openNodeModal(d.day, n.id)}>✏️ 编辑</button>
-                    <button className="mini del" onClick={() => h.delNode(d.day, n.id)}>🗑 删除</button>
+                    <button className="mini" onClick={() => h.openNodeModal(d.day, n.id)}><Pencil size={14} aria-hidden="true" /> 编辑</button>
+                    <button className="mini del" onClick={() => h.delNode(d.day, n.id)}><Trash2 size={14} aria-hidden="true" /> 删除</button>
                   </div>}
                 </div>
               )) : <div className="empty">这一天还没有安排，点上方「添加节点」开始规划 ✍️</div>}
@@ -645,49 +654,49 @@ function Itinerary({ t, h, print }) {
       })}
       {!print && <div className="day-foot">
         <button className="btn pri" onClick={h.addDay}>＋ 增加一天</button>
-        <span className="tip">当前共 {t.plan.length} 天 · 删除某天请用该天标题旁的 🗑（会一并删除当天所有节点）</span>
+        <span className="tip">当前共 {t.plan.length} 天 · 删除某天请用该天标题旁的删除按钮（会一并删除当天所有节点）</span>
       </div>}
     </div>
   );
 }
 
 function Transport({ t, h, print }) {
-  const icon = x => x.type === 'plane' ? '✈️' : '🚄';
+  const icon = x => x.type === 'plane' ? <Plane size={14} aria-hidden="true" /> : <TrainFront size={14} aria-hidden="true" />;
   return (
     <div className="tab-panel">
-      <h2 className="section">🎫 大交通 <span className="tip">出发日期确定后，按提醒及时购票</span>
+      <h2 className="section"><Ticket size={17} aria-hidden="true" /> 大交通 <span className="tip">出发日期确定后，按提醒及时购票</span>
         <span style={{ flex: 1 }}></span>
         {!print && <><button className="btn pri" onClick={h.openTicketModal}>＋ 添加车票/机票</button>
-          <button className="btn ghost" onClick={() => h.markAllBooked('transport')}>{(t.transport.length && t.transport.every(x => x.booked)) ? '↩ 取消全部已购' : '✅ 全部标记已购'}</button></>}
+          <button className="btn ghost" onClick={() => h.markAllBooked('transport')}>{(t.transport.length && t.transport.every(x => x.booked)) ? <><Undo2 size={14} aria-hidden="true" /> 取消全部已购</> : <><CircleCheck size={14} aria-hidden="true" /> 全部标记已购</>}</button></>}
       </h2>
       <div className="card-grid">
         {t.transport.length ? t.transport.map(x => (
           <div className="tcard" key={x.id}>
             <div className="route"><span>{icon(x)} {x.label} · {x.from} → {x.to}</span></div>
             <div className="detail"><div>班次：{x.flightNo}　{x.depTime} → {x.arrTime}</div><div>票价：{x.price ? `¥${x.price}/人` : '待定'}</div></div>
-            <div className="badges"><span className={`tag ${x.booked ? 'ok' : 'warn'}`}>{x.booked ? '✅ 已购票' : '⏳ 待购票'}</span>
+            <div className="badges"><span className={`tag ${x.booked ? 'ok' : 'warn'}`}>{x.booked ? <><CircleCheck size={12} aria-hidden="true" /> 已购票</> : <><Clock size={12} aria-hidden="true" /> 待购票</>}</span>
               {!print && <><button className="mini" style={{ border: '1px solid var(--line)', borderRadius: '8px', background: '#fff', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.toggleTicket(x.id)}>{x.booked ? '标记待购' : '标记已购'}</button>
-              <button className="mini" style={{ border: '1px solid var(--line)', borderRadius: '8px', background: '#fff', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.openTicketModal(x.id)}>✏️ 编辑</button>
-              <button className="mini" style={{ border: '1px solid #fdecec', borderRadius: '8px', background: '#fff', color: 'var(--danger)', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.delItem('transport', x.id)}>🗑</button></>}
+              <button className="mini" style={{ border: '1px solid var(--line)', borderRadius: '8px', background: '#fff', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.openTicketModal(x.id)}><Pencil size={14} aria-hidden="true" /> 编辑</button>
+              <button className="mini" style={{ border: '1px solid #fdecec', borderRadius: '8px', background: '#fff', color: 'var(--danger)', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.delItem('transport', x.id)}><Trash2 size={14} aria-hidden="true" /></button></>}
             </div>
           </div>
         )) : <div className="empty">还没有添加车票/机票</div>}
       </div>
 
-      <h2 className="section">🏨 住宿
+      <h2 className="section"><BedDouble size={17} aria-hidden="true" /> 住宿
         <span style={{ flex: 1 }}></span>
         {!print && <><button className="btn pri" onClick={h.openLodgeModal}>＋ 添加住宿</button>
-          <button className="btn ghost" onClick={() => h.markAllBooked('lodging')}>{(t.lodging.length && t.lodging.every(x => x.booked)) ? '↩ 取消全部已订' : '✅ 全部标记已订'}</button></>}
+          <button className="btn ghost" onClick={() => h.markAllBooked('lodging')}>{(t.lodging.length && t.lodging.every(x => x.booked)) ? <><Undo2 size={14} aria-hidden="true" /> 取消全部已订</> : <><CircleCheck size={14} aria-hidden="true" /> 全部标记已订</>}</button></>}
       </h2>
       <div className="card-grid">
         {t.lodging.length ? t.lodging.map(x => (
           <div className="tcard" key={x.id}>
-            <div className="route"><span>🏨 {x.name}</span><span className="arrow">{x.nights} 晚</span></div>
+            <div className="route"><span><BedDouble size={14} aria-hidden="true" /> {x.name}</span><span className="arrow">{x.nights} 晚</span></div>
             <div className="detail"><div>{x.type} · {x.address || '地址待定'}</div><div>价格：{x.price ? `¥${x.price}/晚 · 合计 ¥${x.price * x.nights}` : '待定'}</div></div>
-            <div className="badges"><span className={`tag ${x.booked ? 'ok' : 'warn'}`}>{x.booked ? '✅ 已预订' : '⏳ 待预订'}</span>
+            <div className="badges"><span className={`tag ${x.booked ? 'ok' : 'warn'}`}>{x.booked ? <><CircleCheck size={12} aria-hidden="true" /> 已预订</> : <><Clock size={12} aria-hidden="true" /> 待预订</>}</span>
               {!print && <><button className="mini" style={{ border: '1px solid var(--line)', borderRadius: '8px', background: '#fff', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.toggleLodge(x.id)}>{x.booked ? '标记待订' : '标记已订'}</button>
-              <button className="mini" style={{ border: '1px solid var(--line)', borderRadius: '8px', background: '#fff', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.openLodgeModal(x.id)}>✏️ 编辑</button>
-              <button className="mini" style={{ border: '1px solid #fdecec', borderRadius: '8px', background: '#fff', color: 'var(--danger)', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.delItem('lodging', x.id)}>🗑</button></>}
+              <button className="mini" style={{ border: '1px solid var(--line)', borderRadius: '8px', background: '#fff', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.openLodgeModal(x.id)}><Pencil size={14} aria-hidden="true" /> 编辑</button>
+              <button className="mini" style={{ border: '1px solid #fdecec', borderRadius: '8px', background: '#fff', color: 'var(--danger)', padding: '2px 10px', fontSize: '12px' }} onClick={() => h.delItem('lodging', x.id)}><Trash2 size={14} aria-hidden="true" /></button></>}
             </div>
           </div>
         )) : <div className="empty">还没有添加住宿</div>}
@@ -700,7 +709,7 @@ function Packing({ t, h, print }) {
   const { total, done } = packedStat(t);
   return (
     <div className="tab-panel">
-      <h2 className="section">🎒 行李物品清单
+      <h2 className="section"><Backpack size={17} aria-hidden="true" /> 行李物品清单
         <span style={{ flex: 1 }}></span>
         {!print && <button className="btn pri" onClick={h.openItemModal}>＋ 添加物品</button>}
       </h2>
@@ -714,7 +723,7 @@ function Packing({ t, h, print }) {
               <label className={`pack-item ${i.done ? 'done' : ''}`} key={i.id}>
                 <input type="checkbox" checked={i.done} disabled={print} onChange={() => h.toggleItem(ci, i.id)} />
                 <span>{i.name}</span><span className="qty">×{i.qty}</span>
-                {!print && <button className="del" onClick={e => { e.preventDefault(); h.delItemPack(ci, i.id); }}>✕</button>}
+                {!print && <button className="del" onClick={e => { e.preventDefault(); h.delItemPack(ci, i.id); }} aria-label="移除物品"><X size={13} aria-hidden="true" /></button>}
               </label>
             ))}
           </div>
@@ -727,7 +736,7 @@ function Packing({ t, h, print }) {
 function Remind({ t, h, print }) {
   if (!t.startDate) return (
     <div className="tab-panel"><div className="empty" style={{ padding: '60px 20px' }}>
-      <div style={{ fontSize: '44px' }}>🔔</div>
+      <Bell size={44} strokeWidth={1.5} aria-hidden="true" />
       <p style={{ marginTop: '12px' }}>出行日期确定后，这里会自动生成行前提醒：<br /><b>D-7</b> 确认预订与天气 · <b>D-3</b> 证件与离线地图 · <b>D-1</b> 打包值机 · <b>D0</b> 出发</p>
       {!print && <button className="btn pri" style={{ marginTop: '18px' }} onClick={h.openDatePicker}>去确定出行日期</button>}
     </div></div>
@@ -737,8 +746,8 @@ function Remind({ t, h, print }) {
   const custom = t.customReminds || [];
   return (
     <div className="tab-panel">
-      <h2 className="section">🔔 行前提醒</h2>
-      <div className="notice">📬 每次打开本页面时，若当天有待办提醒且已授权通知权限，会自动弹出浏览器通知。行程：出发日 {t.startDate}</div>
+      <h2 className="section"><Bell size={17} aria-hidden="true" /> 行前提醒</h2>
+      <div className="notice"><Mail size={14} aria-hidden="true" /> 每次打开本页面时，若当天有待办提醒且已授权通知权限，会自动弹出浏览器通知。行程：出发日 {t.startDate}</div>
       {!print && <button className="btn" style={{ marginBottom: '16px' }} onClick={h.askNotify}>开启浏览器通知权限</button>}
       {rs.map(r => {
         const done = t.remindDone[r.key]; const past = r.date < today;
@@ -746,11 +755,11 @@ function Remind({ t, h, print }) {
           <div className={`remind-item ${done ? 'done' : ''} ${past ? 'past' : ''}`} key={r.key}>
             <span className="when">{r.off === 0 ? '出发当天' : 'D' + r.off}</span>
             <span className="txt"><b>{fmtDate(r.date)} {fmtWeek(r.date)}</b> · {r.text}</span>
-            {!print && <button className="btn" style={{ padding: '4px 12px', fontSize: '12px' }} onClick={() => h.toggleRemind(r.key)}>{done ? '↩ 撤销' : '✓ 完成'}</button>}
+            {!print && <button className="btn" style={{ padding: '4px 12px', fontSize: '12px' }} onClick={() => h.toggleRemind(r.key)}>{done ? <><Undo2 size={13} aria-hidden="true" /> 撤销</> : <><Check size={13} aria-hidden="true" /> 完成</>}</button>}
           </div>
         );
       })}
-      <h2 className="section">📮 自定义提醒 <span className="tip">针对本行程的备忘</span></h2>
+      <h2 className="section"><Mail size={17} aria-hidden="true" /> 自定义提醒 <span className="tip">针对本行程的备忘</span></h2>
       <div>
         {custom.length ? custom.map(r => {
           const done = t.remindDone['c_' + r.id];
@@ -758,8 +767,8 @@ function Remind({ t, h, print }) {
             <div className={`remind-item ${done ? 'done' : ''}`} key={r.id}>
               <span className="when">{r.label}</span>
               <span className="txt"><b>{r.date}</b> · {r.text}</span>
-              {!print && <><button className="btn" style={{ padding: '4px 12px', fontSize: '12px' }} onClick={() => h.toggleRemind('c_' + r.id)}>{done ? '↩ 撤销' : '✓ 完成'}</button>
-              <button className="btn danger" style={{ padding: '4px 10px', fontSize: '12px' }} onClick={() => h.delCustom(r.id)}>🗑</button></>}
+              {!print && <><button className="btn" style={{ padding: '4px 12px', fontSize: '12px' }} onClick={() => h.toggleRemind('c_' + r.id)}>{done ? <><Undo2 size={13} aria-hidden="true" /> 撤销</> : <><Check size={13} aria-hidden="true" /> 完成</>}</button>
+              <button className="btn danger" style={{ padding: '4px 10px', fontSize: '12px' }} onClick={() => h.delCustom(r.id)}><Trash2 size={14} aria-hidden="true" /></button></>}
             </div>
           );
         }) : <div className="empty">暂无自定义提醒</div>}
@@ -782,7 +791,7 @@ function PrintDoc({ t, onClose }) {
   return (
     <div className="doc">
       <div className="doc-head">
-        <div className="doc-brand">🧭 旅途 · 旅行行程计划书</div>
+        <div className="doc-brand"><Compass size={16} aria-hidden="true" /> 旅途 · 旅行行程计划书</div>
         <div className="doc-meta">{t.emoji ? t.emoji + ' ' : ''}{t.name} · {t.destination} · {t.days} 天 {t.nights} 晚 · 共 {nodeCount} 个节点 · 生成于 {dateStr}</div>
       </div>
       <section className="doc-sec"><h2 className="doc-h2">一、行程概览</h2><Overview t={t} h={H0} print /></section>
@@ -799,7 +808,7 @@ function PrintDoc({ t, onClose }) {
 function EmptyState({ onNew, onImport }) {
   return (
     <div className="tab-panel"><div className="empty-state">
-      <div className="empty-ico">🧳</div>
+      <div className="empty-ico"><Luggage size={40} strokeWidth={1.5} aria-hidden="true" /></div>
       <h2>还没有行程</h2>
       <p>创建你的第一个旅行计划，开始安排交通、住宿与每日行程；<br />也可以导入之前的 ZIP / JSON 备份继续编辑。</p>
       <div className="empty-ops">
@@ -1102,7 +1111,7 @@ export default function App() {
   return (
     <>
       <div className="topbar">
-        <div className="brand">🧭 旅途 <span className="sub">旅游行程规划</span></div>
+        <div className="brand"><Compass size={19} aria-hidden="true" /> 旅途 <span className="sub">旅游行程规划</span></div>
         <select id="tripSelect" value={activeRef.current || ''} onChange={e => setActiveId(e.target.value)}>
           {tripsRef.current.map(tr => <option key={tr.id} value={tr.id}>{tr.emoji ? tr.emoji + ' ' : ''}{tr.name}</option>)}
           {!tripsRef.current.length && <option value="">（暂无行程）</option>}
@@ -1110,13 +1119,13 @@ export default function App() {
         <div className="topbar-actions">
           <button className="btn pri" onClick={openNewTrip}>＋ 新建行程</button>
           <button className="btn" onClick={() => importRef.current && importRef.current.click()}>导入备份</button>
-          <button className="btn" onClick={openTheme}>🎨 配色</button>
+          <button className="btn" onClick={openTheme}><Palette size={15} aria-hidden="true" /> 配色</button>
           <div className="menu-wrap">
             <button className="btn" aria-expanded={menuOpen} onClick={e => { e.stopPropagation(); setMenuOpen(o => !o); }}>⋯ 更多</button>
             {menuOpen && <div className="menu-pop">
-              <button className="menu-item" onClick={() => { setMenuOpen(false); exportZip(); }}>📦 导出 ZIP 备份</button>
-              <button className="menu-item" onClick={() => { setMenuOpen(false); generatePdf(); }}>📄 生成 PDF</button>
-              <button className="menu-item danger" onClick={() => { setMenuOpen(false); deleteTripPrompt(); }}>🗑 删除当前行程</button>
+              <button className="menu-item" onClick={() => { setMenuOpen(false); exportZip(); }}><Package size={15} aria-hidden="true" /> 导出 ZIP 备份</button>
+              <button className="menu-item" onClick={() => { setMenuOpen(false); generatePdf(); }}><FileText size={15} aria-hidden="true" /> 生成 PDF</button>
+              <button className="menu-item danger" onClick={() => { setMenuOpen(false); deleteTripPrompt(); }}><Trash2 size={15} aria-hidden="true" /> 删除当前行程</button>
             </div>}
           </div>
           <input id="importFile" ref={importRef} type="file" accept=".zip,.json" style={{ display: 'none' }} onChange={onImportFile} />
@@ -1141,7 +1150,7 @@ export default function App() {
       <footer className="site-foot">
         <div className="foot-inner">
           <div className="foot-skill">
-            <div className="foot-title">🤖 用 AI 一键生成行程</div>
+            <div className="foot-title"><Sparkles size={16} aria-hidden="true" /> 用 AI 一键生成行程</div>
             <p>把这份 <b>skill</b> 装进任意智能体（下载下面三个文件，按 SKILL.md 的 frontmatter 存为本地 skill），之后让它生成旅游攻略时就会按 <b>「旅途行程 v1（TPF v1）」</b> 粘贴格式输出，你直接 <b>复制粘贴</b> 进来即可自动生成行程。</p>
             <div className="foot-ops">
               <a className="btn" href="skills/travel-guide-paste-format/SKILL.md">SKILL.md</a>
@@ -1156,7 +1165,7 @@ export default function App() {
 
       {lightbox && <div className="lb-mask" onClick={() => setLightbox(null)}>
         <img className="lb-img" src={lightbox} alt="" />
-        <button className="lb-close" onClick={() => setLightbox(null)}>✕</button>
+        <button className="lb-close" onClick={() => setLightbox(null)} aria-label="关闭图片预览"><X size={18} aria-hidden="true" /></button>
       </div>}
 
       {modal && renderModal()}

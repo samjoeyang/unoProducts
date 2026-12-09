@@ -1,3 +1,4 @@
+import { Sparkles, LockKeyhole } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import { useGo } from '../hooks.js';
 import { api } from '../lib/cloud.js';
@@ -94,7 +95,7 @@ export default function CreateView() {
       <div className="wrap">
         {header}
         <div className="card center">
-          <div className="success-ico">🔒</div>
+          <div className="success-ico"><LockKeyhole size={28} strokeWidth={1.6} aria-hidden="true" /></div>
           <h1>请先登录</h1>
           <p className="sub">创建会议必须先登录。会议会绑定到你的账号，登录后可在任意设备管理、并共享给协管人。</p>
           <a className="btn" href={loginUrl(location.href)}>登录并创建会议</a>
@@ -113,9 +114,9 @@ export default function CreateView() {
         <p className="sub">创建后自动生成签到二维码，分享即可邀请参会。数据保存在云端，多设备实时同步。</p>
         <p className="sub" style={{ color: 'var(--blue)' }}>已登录（{me.name || me.sub}）：会议自动绑定到你的账号，可在「我的会议」跨设备管理并共享给他人。</p>
         <div className="pastezone">
-          <div className="pz-h">🤖 AI 智能填会</div>
+          <div className="pz-h"><Sparkles size={16} aria-hidden="true" /> AI 智能填会</div>
           <p className="sub">在智能体（如 WorkBuddy）中生成会议信息后，复制整段文本，<b>粘贴到本页任意位置</b>（或下方输入框），即可自动填充表单。</p>
-          <textarea rows="2" placeholder="📋 点击此处，粘贴智能体生成的会议信息"></textarea>
+          <textarea rows="2" placeholder="点击此处，粘贴智能体生成的会议信息"></textarea>
           <p className="sub" style={{ marginTop: 6 }}>还没安装技能？见页面底部「安装 AI 填会技能」，复制提示语到智能体即可远程安装。</p>
         </div>
         <label className="label">会议名称 *</label>

@@ -112,3 +112,5 @@ footer a{color:var(--brand);font-weight:600}
   .nav-user{max-width:none}
 }
 @media(max-width:560px){.hero h1{font-size:28px}.ep{flex-wrap:wrap}.ep .d{order:3;flex-basis:100%}}
+/* Lucide 图标与文字基线对齐 */
+button svg, .btn svg, h1 svg, h2 svg, h3 svg, .sub svg, .badge svg, .tag svg, .menu-item svg { vertical-align: -0.15em; flex: none; }

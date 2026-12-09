@@ -551,3 +551,5 @@ button.link:hover { background: var(--pri-soft); }
   #printRoot .day-title { border: none !important; background: transparent !important; padding: 0 !important; width: auto !important; }
   #printRoot .day-city { border: none !important; background: transparent !important; padding: 0 !important; width: auto !important; font-style: normal !important; color: var(--ink) !important; }
 }
+/* Lucide 图标与文字基线对齐 */
+button svg, .btn svg, h1 svg, h2 svg, h3 svg, .sub svg, .badge svg, .tag svg, .menu-item svg { vertical-align: -0.15em; flex: none; }

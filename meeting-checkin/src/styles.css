@@ -147,3 +147,5 @@ details p{margin:8px 0;line-height:1.7}
 @keyframes flashcard{0%{box-shadow:0 0 0 0 rgba(7,193,96,.5)}100%{box-shadow:0 0 0 16px rgba(7,193,96,0)}}
 .card.flash{animation:flashcard .9s ease-out 2}
 .lockbox{padding:14px;text-align:center;border:1.5px dashed var(--line);border-radius:12px;background:#fafbfd;margin-top:6px}
+/* Lucide 图标与文字基线对齐 */
+button svg, .btn svg, h1 svg, h2 svg, h3 svg, .sub svg, .badge svg, .tag svg, .menu-item svg { vertical-align: -0.15em; flex: none; }

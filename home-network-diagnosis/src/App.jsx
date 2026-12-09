@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
+import { House, RefreshCw, Broom, FileDown, Link2 } from "lucide-react";
 
 /* ---------- 配置 ---------- */
 const EP = [
@@ -842,7 +843,7 @@ export default function App() {
   /* ---------- 渲染 ---------- */
   return (
     <div className="wrap">
-      <h1>🏠 家庭网络自检与智能诊断</h1>
+      <h1><House size={22} aria-hidden="true" /> 家庭网络自检与智能诊断</h1>
       <div className="sub">浏览器端全面检测：延迟 / 抖动 / 网速 / DNS / IPv6，并自动定位瓶颈、给出可执行的修复步骤。</div>
 
       <div className="topbar">
@@ -864,10 +865,10 @@ export default function App() {
 
       <div className="btns">
         <button className="primary" id="btnRun" disabled={running} onClick={fullCheck}>{runLabel}</button>
-        <button id="btnMonitor" className={monitor ? "on" : ""} onClick={toggleMonitor}>🔁 持续监控：{monitor ? "开 (每60s)" : "关"}</button>
-        <button id="btnCache" onClick={clearCache}>🧹 清理浏览器缓存</button>
-        <button id="btnReport" onClick={exportReport}>📄 导出诊断报告</button>
-        <button id="btnCopyLink" onClick={copyPageLink}>🔗 复制本页链接</button>
+        <button id="btnMonitor" className={monitor ? "on" : ""} onClick={toggleMonitor}><RefreshCw size={15} aria-hidden="true" /> 持续监控：{monitor ? "开 (每60s)" : "关"}</button>
+        <button id="btnCache" onClick={clearCache}><Broom size={15} aria-hidden="true" /> 清理浏览器缓存</button>
+        <button id="btnReport" onClick={exportReport}><FileDown size={15} aria-hidden="true" /> 导出诊断报告</button>
+        <button id="btnCopyLink" onClick={copyPageLink}><Link2 size={15} aria-hidden="true" /> 复制本页链接</button>
       </div>
 
       <div className="grid">

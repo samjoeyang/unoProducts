@@ -1,5 +1,7 @@
 import { useState, useEffect, useMemo, useRef, useLayoutEffect, useId } from 'react'
+import { Search } from 'lucide-react'
 import { APPS, DESKTOP_APPS, SKILLS, APIS, API_BASE } from './data.js'
+import AppIcon from './icons.jsx'
 import { useMe, loginUrl, logoutUrl } from './session.js'
 
 // 介绍文字：默认按行数折叠，只有真的溢出时才出现「展开 / 收起」
@@ -43,7 +45,7 @@ function AppCard({ a }) {
   return (
     <div className="app">
       <div className="top">
-        <div className="ico">{a.ico}</div>
+        <div className="ico"><AppIcon name={a.ico} /></div>
         <h3>{a.name}</h3>
       </div>
       <Desc text={a.desc} lines={4} />
@@ -78,7 +80,7 @@ function SkillCard({ s }) {
     <div className={`app skill${done ? ' done' : ''}`} role="button" tabIndex={0}
       aria-label={`复制「${s.name}」的安装提示词`} onClick={copy}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy() } }}>
-      <div className="top"><div className="ico">{s.ico}</div><h3>{s.name}</h3></div>
+      <div className="top"><div className="ico"><AppIcon name={s.ico} /></div><h3>{s.name}</h3></div>
       <Desc text={s.desc} lines={5} />
       <div className="meta">{tags}</div>
       <div className="go">点击复制安装提示词</div>
@@ -198,7 +200,7 @@ export default function App() {
             <div className="sec-head"><h2>API 接口</h2><span className="count">（{APIS.length} 类 · {totalEp} 个接口）</span></div>
             <p className="sec-sub">基础地址 <code>{API_BASE}</code>；全部支持 CORS 跨域。点击路径右侧可复制完整接口地址。</p>
             <div className="api-tools">
-              <label className="search">🔍
+              <label className="search"><Search size={17} aria-hidden="true" />
                 <input value={apiSearch} onChange={e => setApiSearch(e.target.value)} placeholder="搜索接口路径或说明，如 /wecom、邮件、TTS…" />
               </label>
               <div className="chips">

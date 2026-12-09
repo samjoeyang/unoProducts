@@ -77,3 +77,5 @@
   .clash-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
   .clash-item .head{display:flex;justify-content:space-between;gap:10px;align-items:center}
   .clash-item .addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:13px}
+/* Lucide 图标与文字基线对齐 */
+button svg, .btn svg, h1 svg, h2 svg, h3 svg, .sub svg, .badge svg, .tag svg, .menu-item svg { vertical-align: -0.15em; flex: none; }

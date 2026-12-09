@@ -1,3 +1,4 @@
+import { AlertTriangle, CalendarDays, MapPin, LockOpen, ScanLine, Settings, Link2 } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { api, adminHeaders, isUnlocked, signUrlOf, getShares, addShare, removeShare, deleteMeeting } from '../lib/cloud.js';
@@ -114,7 +115,7 @@ export default function HomeView() {
     return (
       <div className="wrap home">
         <div className="card center">
-          <div className="success-ico">⚠️</div>
+          <div className="success-ico"><AlertTriangle size={28} strokeWidth={1.6} aria-hidden="true" /></div>
           <h1>会议不存在或已删除</h1>
           <p className="sub">{err}</p>
           <button className="btn plain" onClick={() => go('#/create')}>返回首页</button>
@@ -234,9 +235,9 @@ export default function HomeView() {
           <div className="info-col">
             <h1 className="hero-title">{m.t}<span className="tag">签到中</span></h1>
             {m.o ? <p className="sub">发起人：{m.o} · 创建于 {fmt(m.c)}</p> : null}
-            {m.tm ? <p className="sub" style={{ marginTop: 6 }}>📅 {fmtDT(m.tm)}</p> : null}
-            {m.pl ? <p className="sub">📍 {m.pl}</p> : null}
-            {m.tm ? <button className="btn plain sm" style={{ marginTop: 10 }} onClick={() => addToCalendar(mid)}>📅 加入日历</button> : null}
+            {m.tm ? <p className="sub" style={{ marginTop: 6 }}><CalendarDays size={14} aria-hidden="true" /> {fmtDT(m.tm)}</p> : null}
+            {m.pl ? <p className="sub"><MapPin size={14} aria-hidden="true" /> {m.pl}</p> : null}
+            {m.tm ? <button className="btn plain sm" style={{ marginTop: 10 }} onClick={() => addToCalendar(mid)}><CalendarDays size={14} aria-hidden="true" /> 加入日历</button> : null}
             {m.i ? <p className="sub" style={{ marginTop: 8 }}>{m.i}</p> : null}
             {m.a && m.a.length ? (
               <>
@@ -264,7 +265,7 @@ export default function HomeView() {
             ) : (
               <p className="sub" style={{ marginTop: 6 }}>也可 <a href={loginUrl(location.href)}>登录账号</a> 后免口令管理（创建者/被共享邮箱）。</p>
             )}
-            <button className="btn blue sm" style={{ marginTop: 10 }} onClick={() => unlock(() => load())}>🔓 输入管理口令</button>
+            <button className="btn blue sm" style={{ marginTop: 10 }} onClick={() => unlock(() => load())}><LockOpen size={14} aria-hidden="true" /> 输入管理口令</button>
           </div>
         ) : (
           <div id="reclist">
@@ -283,8 +284,8 @@ export default function HomeView() {
       </div>
       <div className="card">
         <div className="row" style={{ gap: 10 }}>
-          <button className="btn blue sm" style={{ flex: 1 }} onClick={() => { if (showScan) { stopScan(); setShowScan(false); } else setShowScan(true); }}>📷 扫码收录签到</button>
-          <button className="btn plain sm" style={{ flex: 1 }} onClick={onAdminBtn}>⚙️ 管理会议</button>
+          <button className="btn blue sm" style={{ flex: 1 }} onClick={() => { if (showScan) { stopScan(); setShowScan(false); } else setShowScan(true); }}><ScanLine size={14} aria-hidden="true" /> 扫码收录签到</button>
+          <button className="btn plain sm" style={{ flex: 1 }} onClick={onAdminBtn}><Settings size={14} aria-hidden="true" /> 管理会议</button>
         </div>
         {showScan ? (
           <div id="scanarea" style={{ marginTop: 12 }}>
@@ -314,13 +315,13 @@ export default function HomeView() {
               <button className="btn blue sm" onClick={() => setEditing(true)}>修改会议设置</button>
               <button className="btn plain sm" onClick={onExport}>导出名单 CSV</button>
               <button className="btn danger sm" onClick={onClear}>清空签到名单</button>
-              {canShare ? <button className="btn plain sm" onClick={toggleShare}>🔗 共享会议</button> : null}
+              {canShare ? <button className="btn plain sm" onClick={toggleShare}><Link2 size={14} aria-hidden="true" /> 共享会议</button> : null}
               {m.viewerRole === 'owner' ? <button className="btn danger sm" onClick={removeMeeting}>删除会议</button> : null}
             </div>
             <p className="sub" style={{ marginTop: 10 }} dangerouslySetInnerHTML={{ __html: '身份：' + (m.viewerRole === 'owner' ? '创建者' : m.viewerRole === 'shared' ? '被共享的协管人' : me ? '已登录（' + esc(me.name || me.sub) + '）' : m.hasPass ? '口令管理员' : '开放管理') + '。' + (m.hasPass ? '本会议已设管理口令（出于安全不再公开展示）。' : '本会议未设管理口令，打开主页者可管理，建议创建者设置口令。') }}></p>
             {canShare ? (
               <div style={{ marginTop: 12 }}>
-                <button className="btn plain sm" onClick={toggleShare}>{showShare ? '收起共享设置' : '🔗 共享给邮箱协管人'}</button>
+                <button className="btn plain sm" onClick={toggleShare}>{showShare ? '收起共享设置' : <><Link2 size={13} aria-hidden="true" /> 共享给邮箱协管人</>}</button>
                 {showShare ? (
                   <div style={{ marginTop: 10 }}>
                     <p className="sub">添加邮箱后，对方用该邮箱对应账号登录，即可在「我的会议」看到并管理本会议。不会自动发送邮件，请自行告知。</p>

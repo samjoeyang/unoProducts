@@ -1,3 +1,4 @@
+import { AlertTriangle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { api, adminHeaders } from '../lib/cloud.js';
 import { upsertMine } from '../lib/storage.js';
@@ -60,7 +61,7 @@ export default function EditView({ mid, onBack }) {
       <div className="wrap">
         <AppHeader me={me} onBack={onBack} />
         <div className="card center">
-          <div className="success-ico">⚠️</div>
+          <div className="success-ico"><AlertTriangle size={28} strokeWidth={1.6} aria-hidden="true" /></div>
           <h1>会议不存在</h1>
           <p className="sub">{err}</p>
           <button className="btn plain" onClick={onBack}>返回</button>
