@@ -267,6 +267,7 @@ small { font-size: .45em; font-weight: 600; color: var(--sub); }
 .speed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
 .speed-card { text-align: center; }
 .big-number { font-size: clamp(30px, 6vw, 64px); font-weight: 900; letter-spacing: -.03em; margin: 8px 0 16px; }
+.big-number .unavailable { font-size: .5em; color: var(--sub); }
 .big-number small { margin-left: 4px; font-size: .28em; }
 .meter { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .meter-fill { display: block; width: 100%; height: 100%; border-radius: inherit; transform-origin: left center; transform: scaleX(0); animation: meterIn 900ms cubic-bezier(.2, .8, .2, 1) both; }

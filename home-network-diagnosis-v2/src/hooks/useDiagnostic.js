@@ -106,7 +106,7 @@ export function useDiagnostic(t) {
     setStage('speed');
     const speed = await guard(
       runSpeed(s => setStage(s === 'dl' ? 'dl' : 'ul')),
-      26000,
+      34000,
       { dl: null, ul: null }
     );
     patch({ speed });
@@ -114,7 +114,7 @@ export function useDiagnostic(t) {
     setStage('buffer');
     const bb = await guard(
       runBufferbloat(s => setStage(s === 'idle' ? 'idle' : 'load')),
-      30000,
+      48000,
       null
     );
     patch({ bb });

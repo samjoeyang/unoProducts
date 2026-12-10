@@ -92,6 +92,7 @@ const ZH = {
   'chapter.speed.sub': '用 Cloudflare 测速节点实测上下行。结果异常时，先怀疑测速链路。',
   'speed.download': '下载',
   'speed.upload': '上传',
+  'speed.unavailable': '不可用',
   'speed.note': '测速节点不可达时显示「不可用」，属正常网络限制，不影响其他检测。',
   'speed.anomaly': '下行低于上行 · 测速链路可能异常，请用运营商或路由器自带测速复核',
 
@@ -318,6 +319,7 @@ const EN = {
   'chapter.speed.sub': 'Real up/down via Cloudflare. When the result looks odd, suspect the test path first.',
   'speed.download': 'Download',
   'speed.upload': 'Upload',
+  'speed.unavailable': 'Unavailable',
   'speed.note': 'Unavailable means the test endpoint was unreachable. Other checks are unaffected.',
   'speed.anomaly': 'Download below upload · test path may be abnormal; verify with your ISP or router app',
 

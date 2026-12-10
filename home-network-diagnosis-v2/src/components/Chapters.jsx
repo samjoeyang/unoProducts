@@ -198,14 +198,16 @@ export function Speed({ t, lang, d, reduced }) {
           <div className="panel speed-card">
             <span className="panel-label">{t('speed.download')}</span>
             <div className="big-number">
-              <CountUp value={dl} digits={1} suffix=" Mbps" locale={lang} reduced={reduced} />
+              {dl == null ? <span className="unavailable">{t('speed.unavailable')}</span>
+                : <CountUp value={dl} digits={1} suffix=" Mbps" locale={lang} reduced={reduced} />}
             </div>
             <Meter value={dl || 0} max={300} tone="ok" label={t('speed.download')} />
           </div>
           <div className="panel speed-card">
             <span className="panel-label">{t('speed.upload')}</span>
             <div className="big-number">
-              <CountUp value={ul} digits={1} suffix=" Mbps" locale={lang} reduced={reduced} />
+              {ul == null ? <span className="unavailable">{t('speed.unavailable')}</span>
+                : <CountUp value={ul} digits={1} suffix=" Mbps" locale={lang} reduced={reduced} />}
             </div>
             <Meter value={ul || 0} max={100} tone="warn" label={t('speed.upload')} />
           </div>
