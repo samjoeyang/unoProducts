@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>家庭网络监测 V2 · 故事化自检与智能诊断</title>
+  <meta name="description" content="朕知道了出品：家庭网络监测 V2。全屏故事化呈现延迟、抖动、丢包、网速、Bufferbloat、DNS 泄漏、WebRTC 隐私与本地服务暴露，自动定位瓶颈并给出可执行修复步骤。" />
+  <meta name="keywords" content="家庭网络监测,网络诊断,延迟测试,抖动,丢包,网速测试,Bufferbloat,DNS泄漏,WebRTC,IPv6" />
+  <meta name="author" content="朕知道了" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="canonical" href="https://products.zhenzhidaole.com/home-network-diagnosis-v2/" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/x-icon" href="/favicon64.ico" sizes="64x64" />
+  <link rel="icon" type="image/x-icon" href="/favicon128.ico" sizes="128x128" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="家庭网络监测 V2 · 故事化自检与智能诊断" />
+  <meta property="og:description" content="一屏一个结论：延迟、抖动、网速、Bufferbloat、DNS 泄漏与隐私风险，自动生成修复清单。" />
+  <meta property="og:url" content="https://products.zhenzhidaole.com/home-network-diagnosis-v2/" />
+  <meta property="og:site_name" content="朕知道了" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "家庭网络监测 V2",
+    "alternateName": "家庭网络自检与智能诊断 V2",
+    "url": "https://products.zhenzhidaole.com/home-network-diagnosis-v2/",
+    "description": "浏览器端故事化网络诊断工具：检测延迟、抖动、丢包、网速、Bufferbloat、DNS 泄漏、WebRTC 隐私与本地服务暴露，自动定位瓶颈并给出修复建议。",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web browser",
+    "inLanguage": ["zh-CN", "en"],
+    "isPartOf": { "@id": "https://products.zhenzhidaole.com/#website" },
+    "publisher": { "@id": "https://products.zhenzhidaole.com/#organization" }
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hnd2-theme');
+        var l = localStorage.getItem('hnd2-lang');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        if (l === 'en') document.documentElement.lang = 'en';
+      } catch (e) { }
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HC35MP68T9');
+    (function () {
+      var load = function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-HC35MP68T9';
+        document.head.appendChild(s);
+      };
+      if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 2000 });
+      else window.setTimeout(load, 800);
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <noscript>
+    <div class="noscript-fallback">
+      <h1>家庭网络监测 V2 · 故事化自检与智能诊断</h1>
+      <p>本页的交互式检测需要 JavaScript。以下为完整内容说明，启用 JavaScript 后即可运行检测。</p>
+      <h2>01 开场</h2><p>一屏一个结论，用故事化方式读完你家网络的健康报告。</p>
+      <h2>02 连接画像</h2><p>展示浏览器上报的连接类型、公网 IPv4 / IPv6 地址，以及 0–100 综合健康评分。</p>
+      <h2>03 延迟与抖动</h2><p>向百度、淘宝、腾讯、BootCDN、哔哩哔哩、抖音六个节点并行探测 20 轮，统计平均延迟、最小/最大延迟、抖动与丢包率；若多个远端在同一轮同时尖峰，判定为本地或路由器瓶颈。</p>
+      <h2>04 网速</h2><p>通过 Cloudflare 测速节点测量下载与上传带宽，并做反常校验：家庭宽带下行低于上行时提示测速链路异常。</p>
+      <h2>05 饱和与排队</h2><p>对比空闲与满载延迟，计算 Bufferbloat 增量并给出 A–F 评级；较差时建议在路由器开启 QoS / SQM。</p>
+      <h2>06 隐私与本地暴露</h2><p>通过随机子域查询识别实际 DNS 解析器出口，交叉验证是否疑似 DNS 泄漏；用 STUN 收集 WebRTC 暴露的公网/内网 IP 并推断 NAT 类型；仅扫描本机 127.0.0.1 常见端口；检测 HTTPS、混合内容与 DoH 可达性；检测本机 Clash / Mihomo 外部控制端口是否无密钥可读。</p>
+      <h2>07 诊断结论与修复清单</h2><p>按严重程度输出问题定位与可执行步骤：靠近路由器或换 5GHz 信道、重启光猫与路由器、排查占带宽设备、直连光猫复测、开启 QoS / SQM、报修运营商、DNS 改主 119.29.29.29 备 114.114.114.114，以及隐私相关加固。</p>
+      <h2>08 报告</h2><p>导出纯文本诊断报告、复制本页链接、分享结果，或重新检测。</p>
+      <p>运营方：朕知道了 · <a href="../">返回产品门户</a> · <a href="../home-network-diagnosis/">返回 V1 版本</a></p>
+    </div>
+  </noscript>
+  <script type="module" src="./src/main.jsx"></script>
+</body>
+</html>

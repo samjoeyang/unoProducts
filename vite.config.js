@@ -17,7 +17,8 @@ export default defineConfig({
         main: r('./index.html'),
         travel: r('./travel-planner/index.html'),
         checkin: r('./meeting-checkin/index.html'),
-        network: r('./home-network-diagnosis/index.html')
+        network: r('./home-network-diagnosis/index.html'),
+        networkV2: r('./home-network-diagnosis-v2/index.html')
       }
     }
   }
