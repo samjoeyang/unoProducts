@@ -19,10 +19,25 @@ function Row({ label, value, tone }) {
   );
 }
 
-function Placeholder({ t, stage }) {
+function Placeholder({ t, stage, d }) {
+  const status = d?.status;
+  if (status === 'running') {
+    return (
+      <div className="placeholder">
+        <Spinner label={stage ? t('stage.' + stage) : t('status.running')} />
+        <p>{t('common.detecting')}</p>
+      </div>
+    );
+  }
+  if (status === 'done') {
+    return (
+      <div className="placeholder">
+        <p>{t('common.noData')}</p>
+      </div>
+    );
+  }
   return (
     <div className="placeholder">
-      <Spinner label={stage ? t('stage.' + stage) : t('status.running')} />
       <p>{t('common.wait')}</p>
     </div>
   );
@@ -123,7 +138,7 @@ export function Latency({ t, lang, d, reduced }) {
       <p className="kicker">{t('chapter.latency.kicker')}</p>
       <h2 className="hero-title small">{t('chapter.latency.title').split('\n').map((line, i) => <span key={i}>{line}</span>)}</h2>
       <p className="hero-sub">{t('chapter.latency.sub')}</p>
-      {!ready ? <Placeholder t={t} stage={d.stage} /> : (
+      {!ready ? <Placeholder t={t} stage={d.stage} d={d} /> : (
         <div className="latency-grid">
           <div className="panel chart-panel">
             <span className="panel-label">{t('latency.chart')}</span>
@@ -178,7 +193,7 @@ export function Speed({ t, lang, d, reduced }) {
       <p className="kicker">{t('chapter.speed.kicker')}</p>
       <h2 className="hero-title small">{t('chapter.speed.title').split('\n').map((line, i) => <span key={i}>{line}</span>)}</h2>
       <p className="hero-sub">{t('chapter.speed.sub')}</p>
-      {!ready ? <Placeholder t={t} stage={d.stage} /> : (
+      {!ready ? <Placeholder t={t} stage={d.stage} d={d} /> : (
         <Stagger className="speed-grid" step={100}>
           <div className="panel speed-card">
             <span className="panel-label">{t('speed.download')}</span>
@@ -210,7 +225,7 @@ export function Buffer({ t, lang, d, reduced }) {
       <p className="kicker">{t('chapter.buffer.kicker')}</p>
       <h2 className="hero-title small">{t('chapter.buffer.title').split('\n').map((line, i) => <span key={i}>{line}</span>)}</h2>
       <p className="hero-sub">{t('chapter.buffer.sub')}</p>
-      {!bb ? <Placeholder t={t} stage={d.stage} /> : (
+      {!bb ? <Placeholder t={t} stage={d.stage} d={d} /> : (
         <div className="buffer-wrap">
           <div className={'grade-badge grade-' + bb.grade}>
             <span>{t('buffer.grade')}</span><b>{bb.grade}</b>
@@ -266,7 +281,7 @@ export function Privacy({ t, d }) {
                   [d.data.dnsLeak.exitGeo.country, d.data.dnsLeak.exitGeo.isp].filter(Boolean).join(' · ')}
               </p>
             </Stagger>
-          ) : <Placeholder t={t} stage={d.stage} />
+          ) : <Placeholder t={t} stage={d.stage} d={d} />
         )}
         {tab === 1 && (
           webRtc ? <Stagger step={75}>
@@ -274,7 +289,7 @@ export function Privacy({ t, d }) {
             <Row label={t('privacy.webrtc.loc')} value={webRtc.loc.join(', ') || '--'} />
             <Row label={t('privacy.webrtc.nat')} value={t(webRtc.natKey)} />
             <p className="source-note">{t('privacy.webrtc.note')}</p>
-          </Stagger> : <Placeholder t={t} stage={d.stage} />
+          </Stagger> : <Placeholder t={t} stage={d.stage} d={d} />
         )}
         {tab === 2 && (
           local ? <Stagger step={75}>
@@ -282,7 +297,7 @@ export function Privacy({ t, d }) {
             <Row label={t('privacy.local.danger')} value={local.danger.join('、') || '--'}
               tone={local.danger.length ? 'bad' : 'ok'} />
             <p className="source-note">{t('privacy.local.note')}</p>
-          </Stagger> : <Placeholder t={t} stage={d.stage} />
+          </Stagger> : <Placeholder t={t} stage={d.stage} d={d} />
         )}
         {tab === 3 && (
           <div className="clash-box">
@@ -324,7 +339,7 @@ export function Verdict({ t, d }) {
       <p className="kicker">{t('chapter.verdict.kicker')}</p>
       <h2 className="hero-title small">{t('chapter.verdict.title').split('\n').map((line, i) => <span key={i}>{line}</span>)}</h2>
       <p className="hero-sub">{t('chapter.verdict.sub')}</p>
-      {!findings ? <Placeholder t={t} stage={d.stage} /> : (
+      {!findings ? <Placeholder t={t} stage={d.stage} d={d} /> : (
         <div className="verdict-grid">
           <div className="panel">
             <h3>{t('verdict.findings')}</h3>

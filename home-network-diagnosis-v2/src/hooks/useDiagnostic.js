@@ -1,10 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  ROUNDS, MON_ROUNDS, createHist, runProbeRounds, runIp, runDns, runSecurity,
-  runWebRTC, runLocalScan, runSpeed, runBufferbloat, queryDnsLeak, geoIp,
-  verdictDnsLeak, computeScore, buildFindings, buildChecklist, formatReport,
-  createSelfUrl, clashProbe
+  ROUNDS, MON_ROUNDS, ENDPOINTS, TIMEOUT, createHist, runProbeRounds, stats,
+  runIp, runDns, runSecurity, runWebRTC, runLocalScan, runSpeed, runBufferbloat,
+  queryDnsLeak, geoIp, verdictDnsLeak, computeScore, buildFindings, buildChecklist,
+  formatReport, createSelfUrl, clashProbe
 } from '../lib/net.js';
+
+/* 阶段超时保护：任何一步卡住都不能让整次检测永远停在「检测中」 */
+function guard(promise, ms, fallback) {
+  let timer;
+  const timeout = new Promise(resolve => { timer = setTimeout(() => resolve(fallback), ms); });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+function resultsFromHist(hist) {
+  const out = {};
+  ENDPOINTS.forEach(e => { out[e.name] = stats(hist[e.name] || []); });
+  return out;
+}
 
 const initialData = () => ({
   hist: createHist(),
@@ -62,40 +75,60 @@ export function useDiagnostic(t) {
       bb: null, findings: null, checklist: []
     });
 
+    try {
     setStage('latency');
-    const results = await runProbeRounds(hist, ROUNDS, n => {
-      if (n % 4 === 0 || n === ROUNDS) {
-        patch({ progress: n });
-        bump();
-      }
-    });
+    const results = await guard(
+      runProbeRounds(hist, ROUNDS, n => {
+        if (n % 4 === 0 || n === ROUNDS) {
+          patch({ progress: n });
+          bump();
+        }
+      }),
+      ROUNDS * TIMEOUT + 8000,
+      resultsFromHist(hist)
+    );
     patch({ results, progress: ROUNDS });
     bump();
 
     setStage('ip');
-    const [ip, dns, sec, webRtc, local] = await Promise.all([
-      runIp(), runDns(), runSecurity(), runWebRTC(), runLocalScan()
-    ]);
+    const [ip, dns, sec, webRtc, local] = await guard(
+      Promise.all([runIp(), runDns(), runSecurity(), runWebRTC(), runLocalScan()]),
+      16000,
+      [{ ipv4: null, ipv6: null }, null, null, null, null]
+    );
     patch({ ip, dns, sec, webRtc, local });
 
     setStage('dnsLeak');
-    const leakData = await queryDnsLeak();
-    const exitGeo = await geoIp(ip.ipv4);
+    const leakData = await guard(queryDnsLeak(), 14000, { resolvers: [], sources: [], error: 'timeout' });
+    const exitGeo = await guard(geoIp(ip?.ipv4), 6000, null);
     patch({ dnsLeak: { ...leakData, exitGeo, verdict: verdictDnsLeak(leakData, exitGeo) } });
 
     setStage('speed');
-    const speed = await runSpeed(s => setStage(s === 'dl' ? 'dl' : 'ul'));
+    const speed = await guard(
+      runSpeed(s => setStage(s === 'dl' ? 'dl' : 'ul')),
+      26000,
+      { dl: null, ul: null }
+    );
     patch({ speed });
 
     setStage('buffer');
-    const bb = await runBufferbloat(s => setStage(s === 'idle' ? 'idle' : 'load'));
+    const bb = await guard(
+      runBufferbloat(s => setStage(s === 'idle' ? 'idle' : 'load')),
+      30000,
+      null
+    );
     patch({ bb });
 
     refreshVerdict();
-    setStatus('done');
-    setStage('');
-    runningRef.current = false;
-  }, [patch, bump, refreshVerdict]);
+    } catch (e) {
+      notify(t('status.error'));
+    } finally {
+      refreshVerdict();
+      setStatus('done');
+      setStage('');
+      runningRef.current = false;
+    }
+  }, [patch, bump, refreshVerdict, notify, t]);
 
   /* ---------- 持续监控 ---------- */
   const monitorTick = useCallback(async () => {

@@ -357,18 +357,18 @@ export async function runSpeed(onStage) {
   try {
     if (onStage) onStage('dl');
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 15000);
+    const timer = setTimeout(() => ctrl.abort(), 11000);
     const t0 = performance.now();
-    const res = await fetch('https://speed.cloudflare.com/__down?bytes=20000000', { cache: 'no-store', signal: ctrl.signal });
+    const res = await fetch('https://speed.cloudflare.com/__down?bytes=10000000', { cache: 'no-store', signal: ctrl.signal });
     const buf = await res.arrayBuffer();
     clearTimeout(timer);
     out.dl = ((buf.byteLength * 8) / ((performance.now() - t0) / 1000)) / 1e6;
   } catch { out.dl = null; }
   try {
     if (onStage) onStage('ul');
-    const size = 5000000;
+    const size = 2000000;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 15000);
+    const timer = setTimeout(() => ctrl.abort(), 11000);
     const t0 = performance.now();
     await fetch('https://speed.cloudflare.com/__up?bytes=' + size, {
       method: 'POST',
@@ -391,7 +391,7 @@ export async function runBufferbloat(onStage) {
   }
   if (onStage) onStage('idle');
   let idleSum = 0, idleN = 0;
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 3; i++) {
     const v = await idleLatency();
     if (v < TIMEOUT) { idleSum += v; idleN++; }
   }
@@ -400,8 +400,8 @@ export async function runBufferbloat(onStage) {
   let loadedSum = 0, loadedN = 0;
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 35000);
-    const res = await fetch('https://speed.cloudflare.com/__down?bytes=60000000', { cache: 'no-store', signal: ctrl.signal });
+    const timer = setTimeout(() => ctrl.abort(), 22000);
+    const res = await fetch('https://speed.cloudflare.com/__down?bytes=20000000', { cache: 'no-store', signal: ctrl.signal });
     const reader = res.body.getReader();
     while (true) {
       const { done } = await reader.read();
