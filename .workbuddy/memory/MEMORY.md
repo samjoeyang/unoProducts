@@ -9,7 +9,7 @@
 - **部署通道区分（2026-11-18 用户明确）**：
   - **webapps 门户**：走 **Git 集成自动部署**——只需 `git commit` + `git push origin main`，Vercel 根据仓库变化自动构建部署（项目 `unoecp-webapps`，rootDirectory=`website/webapps`，绑定 `webapp.zhenzhidaole.com`）。**不要对 webapps 用 Vercel CLI 直传**：从子目录部署会拼接 rootDirectory 报路径错；从 repo 根部署会因 monorepo 17043 文件超 15000 限制而失败（除非 `--archive=tgz`，但没必要）。
   - **utils_api**：走 **Vercel CLI 部署**——在 `website/utils_api/` 目录执行 `vercel --prod --yes`（CLI 已 link 到项目 `unoecp_utils`，生产 `utils.api.zhenzhidaole.com` 别名自动跟随新部署）。该 API 不做 Git 自动部署。
-  - Vercel CLI 在 PATH 中不可用，需用绝对路径 `/Users/samjoeyang/.nvm/versions/node/v24.15.0/bin/vercel`；CLI 退出时清理 telemetry 文件会被沙箱拦截导致退出码非零，但部署本身已成功，属噪音可忽略。
+  - Vercel CLI 部署命令（2026-12-10 更新）：旧绝对路径 `/Users/samjoeyang/.nvm/versions/node/v24.15.0/bin/vercel` 已随 nvm 目录消失。改用 `cd website/utils_api && VERCEL_TELEMETRY_DISABLED=1 npx --yes vercel@latest --prod --yes`；登录态在 `~/Library/Application Support/com.vercel.cli/auth.json` 仍有效，无需重新 login。CLI 退出时清理 telemetry 文件偶发非零退出码，部署本身成功即属噪音。
 - **项目独立迁移（2026-11-23，当前 workspace 即新仓库）**：工作区 `/Users/samjoeyang/workspace/webapp` 已是独立仓库 `https://github.com/samjoeyang/webapp.git`（main）。**最终部署方案：GitHub Pages + main 分支自动部署**（用户当日放弃 Vercel）。`.github/workflows/deploy-pages.yml` 在 push 到 main 时构建 Vite 并发布 `dist/`；Pages 已启用 `build_type=workflow`，source `main:/`。自定义域名 `products.zhenzhidaole.com`（2026-12-07 起，DNS 已指向 Pages），`https_enforced: true`（证书 approved，2027-03-07 到期自动续）。Vercel 项目 `webapp`（`prj_V4ae7NohKOyATieq8T7eANPEfVVy`）仅历史残留，用户自行删除，勿再改动。push 前须用户明确同意。
 
 ## 专家应用（WorkBuddy Expert）存放约定（2026-10-28 确立）
