@@ -16,7 +16,8 @@
 - [KV 管理后台](https://kvadmin.unoecp.zhenzhidaole.com/)：Cloudflare KV 存储管理后台，Access Token 登录集中管理键值数据。
 - [旅途 · 旅游行程规划](https://products.zhenzhidaole.com/travel-planner/)：多行程管理、配色切换、ZIP/JSON 备份导入导出、PDF 行程单生成。
 - [会议签到系统](https://products.zhenzhidaole.com/meeting-checkin/)：创建会议、AI 粘贴填充表单、扫码/手写签名签到、日历导出。
-- [家庭网络诊断专家](https://products.zhenzhidaole.com/home-network-diagnosis/)：浏览器端延迟/抖动/网速/DNS/IPv6 检测与修复建议。
+- [家庭网络诊断专家 V2](https://products.zhenzhidaole.com/home-network-diagnosis-v2/)：沉浸式全屏检测，覆盖延迟/抖动/网速/DNS/DNS 泄漏/IPv6，自动定位瓶颈并给出可执行修复步骤，支持导出报告。
+  - [V1 经典版](https://products.zhenzhidaole.com/home-network-diagnosis/)：旧版单页工具，仍可用，可从 V2 页底部链接进入。
 
 ## 桌面端应用
 

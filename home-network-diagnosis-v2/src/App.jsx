@@ -137,6 +137,7 @@ export default function App() {
           index={index} total={VIEWS.length}
           onPrev={() => goto(index - 1)} onNext={() => goto(index + 1)}
           hint={t('nav.hint')}
+          legacyHref="../home-network-diagnosis/" legacyLabel={t('nav.legacy')}
         />
       </div>
 

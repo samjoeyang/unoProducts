@@ -128,13 +128,18 @@ export function TopNav({ total, active, playing, autoplay, onJump, onTogglePlay,
 }
 
 /* ---------- 底部翻页区 ---------- */
-export function FooterNav({ index, total, onPrev, onNext, hint }) {
+export function FooterNav({ index, total, onPrev, onNext, hint, legacyHref, legacyLabel }) {
   return (
     <footer className="footnav">
       <button className="side-btn" onClick={onPrev} disabled={index === 0} aria-label="Prev">
         <ChevronLeft size={18} />
       </button>
-      <span className="hint">{hint}</span>
+      <div className="foot-center">
+        <span className="hint">{hint}</span>
+        {legacyHref && (
+          <a className="legacy-link" href={legacyHref} title={legacyLabel}>{legacyLabel}</a>
+        )}
+      </div>
       <button className="side-btn" onClick={onNext} disabled={index === total - 1} aria-label="Next">
         <ChevronRight size={18} />
       </button>

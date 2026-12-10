@@ -192,7 +192,17 @@ small { font-size: .45em; font-weight: 600; color: var(--sub); }
 .side-btn:active { transform: scale(.86); background: rgba(120, 140, 190, .25); }
 .side-btn:disabled { opacity: .25; cursor: default; }
 .footnav { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; }
+.foot-center { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
 .hint { color: var(--sub); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.legacy-link {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--sub);
+  font-size: 11px; letter-spacing: .04em; text-decoration: none; white-space: nowrap;
+  transition: color 180ms, border-color 180ms, transform 180ms var(--elastic);
+}
+.legacy-link::before { content: '↩'; font-size: 13px; line-height: 1; }
+.legacy-link:hover { color: var(--accent); border-color: var(--accent); }
+.legacy-link:active { transform: scale(.92); }
 
 /* ---------- 通用面板 / stagger ---------- */
 .stagger > * { animation: floatUp 450ms var(--ease) both; animation-delay: var(--i, 0ms); }

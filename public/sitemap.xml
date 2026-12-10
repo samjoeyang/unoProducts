@@ -19,10 +19,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://products.zhenzhidaole.com/home-network-diagnosis-v2/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://products.zhenzhidaole.com/home-network-diagnosis/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://products.zhenzhidaole.com/faq.html</loc>
