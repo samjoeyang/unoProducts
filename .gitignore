@@ -8,4 +8,7 @@ dist
 !meeting-checkin/src/lib/**
 .playwright-cli/
 .workbuddy/tmp/
+.publish-v2/
+.wbapp_*.genie
+.workbuddy/applications.yaml
 .env*
