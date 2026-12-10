@@ -1,5 +1,5 @@
 /* 云端 API 层：复用站点后端 /checkin 接口 */
-export const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.vercel.app'))
+export const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
   ? '' : 'https://utils.api.zhenzhidaole.com';
 
 export async function api(path, opts = {}) {

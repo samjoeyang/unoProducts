@@ -17,8 +17,7 @@
 
 import { useEffect, useState } from 'react';
 
-const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname)
-  || location.hostname.endsWith('.vercel.app');
+const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 
 export const AUTH_BASE = LOCAL ? '' : 'https://utils.api.zhenzhidaole.com';
 

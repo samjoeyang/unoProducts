@@ -8,5 +8,4 @@ dist
 !meeting-checkin/src/lib/**
 .playwright-cli/
 .workbuddy/tmp/
-.vercel
 .env*
