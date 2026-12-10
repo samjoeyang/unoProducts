@@ -74,13 +74,22 @@
 ]
   }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HC35MP68T9"></script>
+  <!-- Google tag (gtag.js)：空闲加载，避免首屏长任务警告；dataLayer 先入队，page_view 不丢 -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-HC35MP68T9');
+    (function () {
+      var load = function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-HC35MP68T9';
+        document.head.appendChild(s);
+      };
+      if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 2000 });
+      else window.setTimeout(load, 800);
+    })();
   </script>
 </head>
 <body>

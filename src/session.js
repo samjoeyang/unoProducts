@@ -22,14 +22,31 @@ const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname)
 
 export const AUTH_BASE = LOCAL ? '' : 'https://utils.api.zhenzhidaole.com';
 
-let cache;                 // undefined=未探测; null=未登录; object=已登录
+// 未登录状态跨页面/标签页复用：避免每次打开门户都对 /me 发一次注定 401 的探测。
+// 仅缓存"未登录"，不缓存用户对象；登录态仍由服务端会话 Cookie 决定。
+const ANON_KEY = 'uno_webapp_anon';
+const readAnon = () => {
+  try { return localStorage.getItem(ANON_KEY) === '1'; } catch (_) { return false; }
+};
+let cache = readAnon() ? null : undefined;   // undefined=未探测; null=未登录; object=已登录
 let inflight = null;       // 进行中的探测 Promise（去重）
 const listeners = new Set();
 
 const setCache = (v) => {
   cache = v;
+  try {
+    if (v === null) localStorage.setItem(ANON_KEY, '1');
+    else if (v) localStorage.removeItem(ANON_KEY);
+  } catch (_) { /* 隐私模式下 localStorage 不可用，不影响登录态 */ }
   listeners.forEach(fn => { try { fn(v); } catch (_) { /* ignore */ } });
 };
+
+// 其他标签页登录/退出后同步：登录→丢弃本地"未登录"缓存并重探；退出→直接置未登录。
+window.addEventListener('storage', (e) => {
+  if (e.key !== ANON_KEY) return;
+  if (e.newValue === '1') setCache(null);
+  else if (cache === null) { cache = undefined; getMe(true); }
+});
 
 const avatarOf = (d) => {
   for (const k of ['picture', 'avatar_url', 'avatar', 'picture_url', 'headimgurl', 'img_url', 'photo']) {
@@ -90,7 +107,10 @@ export function useMe() {
 }
 
 export function peekMe() { return cache; }
-export function clearMe() { setCache(undefined); }
+export function clearMe() {
+  try { localStorage.removeItem(ANON_KEY); } catch (_) { /* ignore */ }
+  setCache(undefined);
+}
 
 /** 给回跳地址附加 ?uno=1，使目标页强制重新探测登录态 */
 function withFresh(url) {
