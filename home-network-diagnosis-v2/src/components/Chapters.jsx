@@ -266,6 +266,12 @@ export function Privacy({ t, d }) {
         ))}
       </div>
 
+      <p className="privacy-status">
+        <span className={'status-pill status-' + (d.status || 'idle')}>{t('status.' + (d.status || 'idle'))}</span>
+        {d.status === 'idle' && <span>{t('privacy.hintStart')}</span>}
+        {d.status === 'done' && <span>{t('privacy.hintDone')}</span>}
+      </p>
+
       <div className="panel privacy-panel" key={tab}>
         {tab === 0 && (
           verdict ? (
@@ -285,16 +291,16 @@ export function Privacy({ t, d }) {
         )}
         {tab === 1 && (
           webRtc ? <Stagger step={75}>
-            <Row label={t('privacy.webrtc.pub')} value={webRtc.pub.join(', ') || '--'} tone={webRtc.leak ? 'warn' : 'ok'} />
-            <Row label={t('privacy.webrtc.loc')} value={webRtc.loc.join(', ') || '--'} />
+            <Row label={t('privacy.webrtc.pub')} value={webRtc.pub.join(', ') || t('privacy.webrtc.none')} tone={webRtc.leak ? 'warn' : 'ok'} />
+            <Row label={t('privacy.webrtc.loc')} value={webRtc.loc.join(', ') || t('privacy.webrtc.none')} />
             <Row label={t('privacy.webrtc.nat')} value={t(webRtc.natKey)} />
             <p className="source-note">{t('privacy.webrtc.note')}</p>
           </Stagger> : <Placeholder t={t} stage={d.stage} d={d} />
         )}
         {tab === 2 && (
           local ? <Stagger step={75}>
-            <Row label={t('privacy.local.open')} value={local.open.join('、') || '--'} />
-            <Row label={t('privacy.local.danger')} value={local.danger.join('、') || '--'}
+            <Row label={t('privacy.local.open')} value={local.open.join('、') || t('privacy.local.none')} />
+            <Row label={t('privacy.local.danger')} value={local.danger.join('、') || t('privacy.local.safe')}
               tone={local.danger.length ? 'bad' : 'ok'} />
             <p className="source-note">{t('privacy.local.note')}</p>
           </Stagger> : <Placeholder t={t} stage={d.stage} d={d} />

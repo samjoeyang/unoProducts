@@ -296,6 +296,10 @@ small { font-size: .45em; font-weight: 600; color: var(--sub); }
 .chip { position: relative; z-index: 1; padding: 9px 4px; border: 0; background: transparent; border-radius: 999px; cursor: pointer; font-size: 12px; transition: color 180ms, transform 180ms var(--elastic); }
 .chip:active { transform: scale(.9); }
 .chip.active { color: #fff; font-weight: 700; }
+.privacy-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: -4px 0 8px; color: var(--sub); font-size: 11px; line-height: 1.5; text-align: center; }
+.status-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); font-weight: 700; color: var(--txt); white-space: nowrap; }
+.status-pill.status-done { border-color: var(--ok); color: var(--ok); }
+.status-pill.status-running { border-color: var(--warn); color: var(--warn); }
 .privacy-panel { min-height: 210px; }
 .field-row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 12px; }
 .field-row label { display: flex; flex-direction: column; gap: 5px; color: var(--sub); font-size: 11px; }
