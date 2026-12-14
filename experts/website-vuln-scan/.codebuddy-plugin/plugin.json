@@ -1,0 +1,53 @@
+{
+  "name": "website-vuln-scan",
+  "version": "1.0.0",
+  "description": "Authorized-target vulnerability intelligence matching, low-impact scanning and security patrol advisor that produces consolidated Markdown/JSON reports.",
+  "author": {
+    "name": "朕知道了",
+    "email": "samjoeyang@qq.com"
+  },
+  "agents": ["./agents/website-vuln-scan.md"],
+  "skills": ["./skills/vuln-scan"],
+
+  "expertType": "agent",
+  "agentName": "website-vuln-scan",
+
+  "displayName": {
+    "en": "Website Vuln Scan Steward",
+    "zh": "网站漏洞扫描管家"
+  },
+  "profession": {
+    "en": "Authorized-Target Security Scanning Advisor",
+    "zh": "授权目标安全扫描顾问"
+  },
+  "displayDescription": {
+    "en": "For owned or authorized websites: matches NVD CVE intel, verifies with low-rate Nuclei, patrols HTTPS/headers/sensitive paths and config risks, and delivers consolidated reports.",
+    "zh": "面向自有或已授权网站，匹配 NVD 漏洞情报并验证，融合安全巡检与配置检测，输出综合漏洞报告。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "zh": "帮我扫描我授权的网站 example.com，检查漏洞和安全配置风险",
+    "en": "Scan my authorized website example.com for vulnerabilities and security config risks"
+  },
+  "plugin": "website-vuln-scan",
+  "tags": [
+    { "en": "CVE Intel Matching", "zh": "漏洞情报匹配" },
+    { "en": "Security Patrol", "zh": "安全巡检" },
+    { "en": "Config Risk Audit", "zh": "配置风险检测" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Scan my authorized website example.com for vulnerabilities and security config risks",
+      "zh": "帮我扫描我授权的网站 example.com，检查漏洞和安全配置风险"
+    },
+    {
+      "en": "Check whether this site has problems with HTTPS, security headers and sensitive path exposure",
+      "zh": "看看这个网站的 HTTPS、安全头和敏感路径有没有问题"
+    },
+    {
+      "en": "Turn the scan results into a deliverable vulnerability report with fix suggestions",
+      "zh": "把刚才的扫描结果整理成可交付的漏洞报告和修复建议"
+    }
+  ]
+}

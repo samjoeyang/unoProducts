@@ -1,0 +1,53 @@
+# 关注的注入类 / Web 漏洞 CWE 清单
+# 用于 NVD 拉取时过滤；匹配到任一 CWE 的 CVE 都会被保留
+injection_cwes:
+  - id: CWE-89
+    name: SQL Injection
+  - id: CWE-79
+    name: Cross-site Scripting (XSS)
+  - id: CWE-77
+    name: Command Injection (generic)
+  - id: CWE-78
+    name: OS Command Injection
+  - id: CWE-94
+    name: Code Injection
+  - id: CWE-91
+    name: XML Injection
+  - id: CWE-918
+    name: Server-Side Request Forgery (SSRF)
+  - id: CWE-22
+    name: Path Traversal
+  - id: CWE-434
+    name: Unrestricted File Upload
+  - id: CWE-200
+    name: Information Exposure
+  - id: CWE-287
+    name: Improper Authentication
+  - id: CWE-352
+    name: Cross-Site Request Forgery (CSRF)
+  - id: CWE-502
+    name: Deserialization of Untrusted Data
+  - id: CWE-99
+    name: Resource Injection
+  - id: CWE-74
+    name: Injection (generic)
+  - id: CWE-20
+    name: Improper Input Validation
+  - id: CWE-284
+    name: Improper Access Control
+  - id: CWE-862
+    name: Missing Authorization
+  - id: CWE-306
+    name: Missing Authentication for Critical Function
+  - id: CWE-917
+    name: Server-Side Template Injection (SSTI)
+  - id: CWE-1321
+    name: Prototype Pollution
+
+# CVSS 等级过滤
+# mode=medium_high：HIGH/CRITICAL 保留；NONE/UNDEFINED（新 CVE 未回填评分）也保留，
+# 报告中标为待人工复核；LOW/MEDIUM 跳过。
+# mode=all：保留全部等级。
+severity:
+  medium_high: ["HIGH", "CRITICAL", "NONE", "UNDEFINED"]
+  all: ["LOW", "MEDIUM", "HIGH", "CRITICAL", "NONE", "UNDEFINED"]
