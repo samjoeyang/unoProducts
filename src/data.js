@@ -85,6 +85,11 @@ export const SKILLS = [
     desc:"只读检测当前设备与网络是否可能被公司/第三方监控：覆盖 MDM/域加入、可疑进程与启动项、企业根证书（TLS 解密直接证据）、DNS/代理、证书签发者实测与已安装软件；按证据分级解读，区分公司监控与自装工具，并给出中国大陆语境下的合规应对建议。全程不修改系统。",
     tags:["监控自查","企业根证书","隐私保护"]
   },
+  {
+    ico:"shield-alert", name:"授权目标漏洞扫描", slug:"vuln-scan",
+    desc:"面向已授权目标（域名/IP/URL）的漏洞情报匹配 + 低影响扫描 + 安全巡检融合工具：拉取 NVD 最新 CVE 情报，做组件指纹识别、CVE 版本匹配与 Nuclei 低速率验证；并叠加通用基础巡检（HTTPS/安全头/敏感路径泄露/DEBUG/admin）、HTTP 服务器配置风险检测（安全头缺失/版本泄露/Cookie/CORS/TRACE）与缓存投毒无害化探测，输出 Markdown + JSON 综合报告。强制 --confirm-authorized 授权确认，非侵入、低速率，禁止爆破与攻击第三方；使用 NVD API 数据，但不受 NVD 背书或认证。",
+    tags:["漏洞扫描","CVE","安全巡检","缓存投毒","NVD"]
+  },
   // —— IPSwordmaster 知识产权维权技能（13 个，归组于 skills/ipswordmaster/，slug 带分组前缀）——
   {
     ico:"search", name:"权利核查与监测", slug:"ipswordmaster/ip-rights-audit",

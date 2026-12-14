@@ -5,7 +5,7 @@ import {
   BookOpen, Blocks, Link2, Database, SlidersHorizontal, MessageCircle, PenLine,
   FileText, FileSearch, ClipboardList, Camera, Globe2, Shuffle, ScanEye, Search,
   Radio, ScanSearch, ShoppingCart, Landmark, Swords, Siren, ScrollText, Languages,
-  CircleHelp
+  CircleHelp, ShieldAlert
 } from 'lucide-react'
 
 const ICONS = {
@@ -39,7 +39,8 @@ const ICONS = {
   siren: Siren,
   scroll: ScrollText,
   languages: Languages,
-  puzzle: CircleHelp
+  puzzle: CircleHelp,
+  'shield-alert': ShieldAlert
 }
 
 export default function AppIcon({ name, size = 22, className, strokeWidth = 1.9 }) {

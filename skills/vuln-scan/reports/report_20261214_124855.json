@@ -1,0 +1,886 @@
+{
+  "scan_time": "2026-12-14 12:48:28",
+  "target": "www.lvshiplus.com",
+  "url": "http://www.lvshiplus.com",
+  "ip": "101.133.142.126",
+  "mode": "medium-high",
+  "fingerprint": [
+    {
+      "name": "Django",
+      "version": null,
+      "source": "cookie"
+    },
+    {
+      "name": "Server header",
+      "version": "Proxy-1.15.0",
+      "source": "header"
+    },
+    {
+      "name": "robots.txt",
+      "version": null,
+      "source": "probe:/robots.txt"
+    }
+  ],
+  "matched_count": 24,
+  "verified_count": 0,
+  "verified": [],
+  "pending_intel": [
+    {
+      "cve_id": "CVE-2019-14234",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in Django 1.11.x before 1.11.23, 2.1.x before 2.1.11, and 2.2.x before 2.2.4. Due to an error in shallow key transformation, key and index lookups for django.contrib.postgres.fields.JSONField, and key lookups for django.contrib.postgres.fields.HStoreField, were subject to SQL injection. This could, for example, be exploited via crafted use of \"OR 1=1\" in a key or index name to return all records, using a suitably crafted dictionary, with dictionary expansion, as the **kwargs passed to the QuerySet.filter() function.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00025.html",
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/forum/#%21topic/django-announce/jIoju2-KLDs",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/STVX7X7IDWAH5SKE6MBMY3TEI6ZODBTK/",
+        "https://seclists.org/bugtraq/2019/Aug/15",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20190828-0002/",
+        "https://www.debian.org/security/2019/dsa-4498",
+        "https://www.djangoproject.com/weblog/2019/aug/01/security-releases/",
+        "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00025.html",
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/forum/#%21topic/django-announce/jIoju2-KLDs",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/STVX7X7IDWAH5SKE6MBMY3TEI6ZODBTK/",
+        "https://seclists.org/bugtraq/2019/Aug/15",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20190828-0002/",
+        "https://www.debian.org/security/2019/dsa-4498",
+        "https://www.djangoproject.com/weblog/2019/aug/01/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2020-7471",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "Django 1.11 before 1.11.28, 2.2 before 2.2.10, and 3.0 before 3.0.3 allows SQL Injection if untrusted data is used as a StringAgg delimiter (e.g., in Django applications that offer downloads of data as a series of rows with a user-specified column delimiter). By passing a suitably crafted delimiter to a contrib.postgres.aggregates.StringAgg instance, it was possible to break escaping and inject malicious SQL.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2020/02/03/1",
+        "https://docs.djangoproject.com/en/3.0/releases/security/",
+        "https://github.com/django/django/commit/eb31d845323618d688ad429479c6dda973056136",
+        "https://groups.google.com/forum/#%21topic/django-announce/X45S86X5bZI",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4A2AP4T7RKPBCLTI2NNQG3T6MINDUUMZ/",
+        "https://seclists.org/bugtraq/2020/Feb/30",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20200221-0006/",
+        "https://usn.ubuntu.com/4264-1/",
+        "https://www.debian.org/security/2020/dsa-4629",
+        "https://www.djangoproject.com/weblog/2020/feb/03/security-releases/",
+        "https://www.openwall.com/lists/oss-security/2020/02/03/1",
+        "http://www.openwall.com/lists/oss-security/2020/02/03/1",
+        "https://docs.djangoproject.com/en/3.0/releases/security/",
+        "https://github.com/django/django/commit/eb31d845323618d688ad429479c6dda973056136",
+        "https://groups.google.com/forum/#%21topic/django-announce/X45S86X5bZI",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4A2AP4T7RKPBCLTI2NNQG3T6MINDUUMZ/",
+        "https://seclists.org/bugtraq/2020/Feb/30",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20200221-0006/",
+        "https://usn.ubuntu.com/4264-1/",
+        "https://www.debian.org/security/2020/dsa-4629",
+        "https://www.djangoproject.com/weblog/2020/feb/03/security-releases/",
+        "https://www.openwall.com/lists/oss-security/2020/02/03/1"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2021-35042",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "Django 3.1.x before 3.1.13 and 3.2.x before 3.2.5 allows QuerySet.order_by SQL injection if order_by is untrusted input from a client of a web application.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SS6NJTBYWOX6J7G4U3LUOILARJKWPQ5Y/",
+        "https://security.netapp.com/advisory/ntap-20210805-0008/",
+        "https://www.djangoproject.com/weblog/2021/jul/01/security-releases/",
+        "https://www.openwall.com/lists/oss-security/2021/07/02/2",
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SS6NJTBYWOX6J7G4U3LUOILARJKWPQ5Y/",
+        "https://security.netapp.com/advisory/ntap-20210805-0008/",
+        "https://www.djangoproject.com/weblog/2021/jul/01/security-releases/",
+        "https://www.openwall.com/lists/oss-security/2021/07/02/2"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2022-28346",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in Django 2.2 before 2.2.28, 3.2 before 3.2.13, and 4.0 before 4.0.4. QuerySet.annotate(), aggregate(), and extra() methods are subject to SQL injection in column aliases via a crafted dictionary (with dictionary expansion) as the passed **kwargs.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2022/04/11/1",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.debian.org/debian-lts-announce/2022/04/msg00013.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://security.netapp.com/advisory/ntap-20220609-0002/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/apr/11/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2022/04/11/1",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.debian.org/debian-lts-announce/2022/04/msg00013.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://security.netapp.com/advisory/ntap-20220609-0002/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/apr/11/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2022-28347",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "A SQL injection issue was discovered in QuerySet.explain() in Django 2.2 before 2.2.28, 3.2 before 3.2.13, and 4.0 before 4.0.4. This occurs by passing a crafted dictionary (with dictionary expansion) as the **options argument, and placing the injection payload in an option name.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2022/04/11/1",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/apr/11/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2022/04/11/1",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/apr/11/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2022-34265",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in Django 3.2 before 3.2.14 and 4.0 before 4.0.6. The Trunc() and Extract() database functions are subject to SQL injection if untrusted data is used as a kind/lookup_name value. Applications that constrain the lookup name and kind choice to a known safe list are unaffected.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://security.netapp.com/advisory/ntap-20220818-0006/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/jul/04/security-releases/",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://security.netapp.com/advisory/ntap-20220818-0006/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/jul/04/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2023-31047",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-20",
+        "CWE-862"
+      ],
+      "description": "In Django 3.2 before 3.2.19, 4.x before 4.1.9, and 4.2 before 4.2.1, it was possible to bypass validation when using one form field to upload multiple files. This multiple upload has never been supported by forms.FileField or forms.ImageField (only the last uploaded file was validated). However, Django's \"Uploading multiple files\" documentation suggested otherwise.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/4.2/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/A45VKTUVQ2BN6D5ZLZGCM774R6QGFOHW/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/DNEHD6N435OE2XUFGDAAVAXSYWLCUBFD/",
+        "https://security.netapp.com/advisory/ntap-20230609-0008/",
+        "https://www.djangoproject.com/weblog/2023/may/03/security-releases/",
+        "https://docs.djangoproject.com/en/4.2/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/A45VKTUVQ2BN6D5ZLZGCM774R6QGFOHW/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/DNEHD6N435OE2XUFGDAAVAXSYWLCUBFD/",
+        "https://security.netapp.com/advisory/ntap-20230609-0008/",
+        "https://www.djangoproject.com/weblog/2023/may/03/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2024-42005",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89",
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in Django 5.0 before 5.0.8 and 4.2 before 4.2.15. QuerySet.values() and values_list() methods on models with a JSONField are subject to SQL injection in column aliases via a crafted JSON object key as a passed *arg.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://www.djangoproject.com/weblog/2024/aug/06/security-releases/",
+        "https://security.netapp.com/advisory/ntap-20240905-0007/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2024-53908",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in Django 5.1 before 5.1.4, 5.0 before 5.0.10, and 4.2 before 4.2.17. Direct usage of the django.db.models.fields.json.HasKey lookup, when an Oracle database is used, is subject to SQL injection if untrusted data is used as an lhs value. (Applications that use the jsonfield.has_key lookup via __ are unaffected.)",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.openwall.com/lists/oss-security/2024/12/04/3"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2025-59681",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in Django 4.2 before 4.2.25, 5.1 before 5.1.13, and 5.2 before 5.2.7. QuerySet.annotate(), QuerySet.alias(), QuerySet.aggregate(), and QuerySet.extra() are subject to SQL injection in column aliases, when using a suitably crafted dictionary, with dictionary expansion, as the **kwargs passed to these methods (on MySQL and MariaDB).",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2025/oct/01/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2025/10/01/3"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2025-64459",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in 5.1 before 5.1.14, 4.2 before 4.2.26, and 5.2 before 5.2.8.\nThe methods `QuerySet.filter()`, `QuerySet.exclude()`, and `QuerySet.get()`, and the class `Q()`, are subject to SQL injection when using a suitably crafted dictionary, with dictionary expansion, as the `_connector` argument.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank cyberstan for reporting this issue.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2025/nov/05/security-releases/",
+        "https://shivasurya.me/security/django/2025/11/07/django-sql-injection-CVE-2025-64459.html"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2026-4277",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-862"
+      ],
+      "description": "An issue was discovered in 6.0 before 6.0.4, 5.2 before 5.2.13, and 4.2 before 4.2.30.\nAdd permissions on inline model instances were not validated on submission of\r\nforged `POST` data in `GenericInlineModelAdmin`.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank N05ec@LZU-DSLab for reporting this issue.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/apr/07/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2011-0698",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-22"
+      ],
+      "description": "Directory traversal vulnerability in Django 1.1.x before 1.1.4 and 1.2.x before 1.2.5 on Windows might allow remote attackers to read or execute files via a / (slash) character in a key in a session cookie, related to session replays.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "http://openwall.com/lists/oss-security/2011/02/09/6",
+        "http://secunia.com/advisories/43230",
+        "http://www.djangoproject.com/weblog/2011/feb/08/security/",
+        "http://www.mandriva.com/security/advisories?name=MDVSA-2011:031",
+        "http://www.securityfocus.com/bid/46296",
+        "http://www.vupen.com/english/advisories/2011/0372",
+        "http://www.vupen.com/english/advisories/2011/0439",
+        "http://openwall.com/lists/oss-security/2011/02/09/6",
+        "http://secunia.com/advisories/43230",
+        "http://www.djangoproject.com/weblog/2011/feb/08/security/",
+        "http://www.mandriva.com/security/advisories?name=MDVSA-2011:031",
+        "http://www.securityfocus.com/bid/46296",
+        "http://www.vupen.com/english/advisories/2011/0372",
+        "http://www.vupen.com/english/advisories/2011/0439"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2016-2512",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79"
+      ],
+      "description": "The utils.http.is_safe_url function in Django before 1.8.10 and 1.9.x before 1.9.3 allows remote attackers to redirect users to arbitrary web sites and conduct phishing attacks or possibly conduct cross-site scripting (XSS) attacks via a URL containing basic authentication, as demonstrated by http://mysite.example.com\\@attacker.com.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "http://rhn.redhat.com/errata/RHSA-2016-0502.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0504.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0505.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0506.html",
+        "http://www.debian.org/security/2016/dsa-3544",
+        "http://www.oracle.com/technetwork/topics/security/bulletinapr2016-2952098.html",
+        "http://www.securityfocus.com/bid/83879",
+        "http://www.securitytracker.com/id/1035152",
+        "http://www.ubuntu.com/usn/USN-2915-1",
+        "http://www.ubuntu.com/usn/USN-2915-2",
+        "http://www.ubuntu.com/usn/USN-2915-3",
+        "https://github.com/django/django/commit/c5544d289233f501917e25970c03ed444abbd4f0",
+        "https://www.djangoproject.com/weblog/2016/mar/01/security-releases/",
+        "http://rhn.redhat.com/errata/RHSA-2016-0502.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0504.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0505.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0506.html",
+        "http://www.debian.org/security/2016/dsa-3544",
+        "http://www.oracle.com/technetwork/topics/security/bulletinapr2016-2952098.html",
+        "http://www.securityfocus.com/bid/83879",
+        "http://www.securitytracker.com/id/1035152",
+        "http://www.ubuntu.com/usn/USN-2915-1",
+        "http://www.ubuntu.com/usn/USN-2915-2",
+        "http://www.ubuntu.com/usn/USN-2915-3",
+        "https://github.com/django/django/commit/c5544d289233f501917e25970c03ed444abbd4f0",
+        "https://www.djangoproject.com/weblog/2016/mar/01/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2018-6188",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-200"
+      ],
+      "description": "django.contrib.auth.forms.AuthenticationForm in Django 2.0 before 2.0.2, and 1.11.8 and 1.11.9, allows remote attackers to obtain potentially sensitive information by leveraging data exposure from the confirm_login_allowed() method, as demonstrated by discovering whether a user account is inactive.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "http://www.securitytracker.com/id/1040422",
+        "https://usn.ubuntu.com/3559-1/",
+        "https://www.djangoproject.com/weblog/2018/feb/01/security-releases/",
+        "http://www.securitytracker.com/id/1040422",
+        "https://usn.ubuntu.com/3559-1/",
+        "https://www.djangoproject.com/weblog/2018/feb/01/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2020-9402",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "Django 1.11 before 1.11.29, 2.2 before 2.2.11, and 3.0 before 3.0.4 allows SQL Injection if untrusted data is used as a tolerance parameter in GIS functions and aggregates on Oracle. By passing a suitably crafted tolerance to GIS functions and aggregates on Oracle, it was possible to break escaping and inject malicious SQL.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/3.0/releases/security/",
+        "https://groups.google.com/forum/#%21topic/django-announce/fLUh_pOaKrY",
+        "https://lists.debian.org/debian-lts-announce/2022/05/msg00035.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4A2AP4T7RKPBCLTI2NNQG3T6MINDUUMZ/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/UZMN2NKAGTFE3YKMNM2JVJG7R2W7LLHY/",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20200327-0004/",
+        "https://usn.ubuntu.com/4296-1/",
+        "https://www.debian.org/security/2020/dsa-4705",
+        "https://www.djangoproject.com/weblog/2020/mar/04/security-releases/",
+        "https://docs.djangoproject.com/en/3.0/releases/security/",
+        "https://groups.google.com/forum/#%21topic/django-announce/fLUh_pOaKrY",
+        "https://lists.debian.org/debian-lts-announce/2022/05/msg00035.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4A2AP4T7RKPBCLTI2NNQG3T6MINDUUMZ/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/UZMN2NKAGTFE3YKMNM2JVJG7R2W7LLHY/",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20200327-0004/",
+        "https://usn.ubuntu.com/4296-1/",
+        "https://www.debian.org/security/2020/dsa-4705",
+        "https://www.djangoproject.com/weblog/2020/mar/04/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2021-31542",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-22"
+      ],
+      "description": "In Django 2.2 before 2.2.21, 3.1 before 3.1.9, and 3.2 before 3.2.1, MultiPartParser, UploadedFile, and FieldFile allowed directory traversal via uploaded files with suitably crafted file names.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2021/05/04/3",
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://github.com/django/django/commit/04ac1624bdc2fa737188401757cf95ced122d26d",
+        "https://github.com/django/django/commit/25d84d64122c15050a0ee739e859f22ddab5ac48",
+        "https://github.com/django/django/commit/c98f446c188596d4ba6de71d1b77b4a6c5c2a007",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.debian.org/debian-lts-announce/2021/05/msg00005.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZVKYPHR3TKR2ESWXBPOJEKRO2OSJRZUE/",
+        "https://security.netapp.com/advisory/ntap-20210618-0001/",
+        "https://www.djangoproject.com/weblog/2021/may/04/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2021/05/04/3",
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://github.com/django/django/commit/04ac1624bdc2fa737188401757cf95ced122d26d",
+        "https://github.com/django/django/commit/25d84d64122c15050a0ee739e859f22ddab5ac48",
+        "https://github.com/django/django/commit/c98f446c188596d4ba6de71d1b77b4a6c5c2a007",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.debian.org/debian-lts-announce/2021/05/msg00005.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZVKYPHR3TKR2ESWXBPOJEKRO2OSJRZUE/",
+        "https://security.netapp.com/advisory/ntap-20210618-0001/",
+        "https://www.djangoproject.com/weblog/2021/may/04/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2021-33571",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-918"
+      ],
+      "description": "In Django 2.2 before 2.2.24, 3.x before 3.1.12, and 3.2 before 3.2.4, URLValidator, validate_ipv4_address, and validate_ipv46_address do not prohibit leading zero characters in octal literals. This may allow a bypass of access control that is based on IP addresses. (validate_ipv4_address and validate_ipv46_address are unaffected with Python 3.9.5+..) .",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://github.com/django/django/commit/203d4ab9ebcd72fc4d6eb7398e66ed9e474e118e",
+        "https://github.com/django/django/commit/9f75e2e562fa0c0482f3dde6fc7399a9070b4a3d",
+        "https://github.com/django/django/commit/f27c38ab5d90f68c9dd60cabef248a570c0be8fc",
+        "https://groups.google.com/g/django-announce/c/sPyjSKMi8Eo",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://security.netapp.com/advisory/ntap-20210727-0004/",
+        "https://www.djangoproject.com/weblog/2021/jun/02/security-releases/",
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://github.com/django/django/commit/203d4ab9ebcd72fc4d6eb7398e66ed9e474e118e",
+        "https://github.com/django/django/commit/9f75e2e562fa0c0482f3dde6fc7399a9070b4a3d",
+        "https://github.com/django/django/commit/f27c38ab5d90f68c9dd60cabef248a570c0be8fc",
+        "https://groups.google.com/g/django-announce/c/sPyjSKMi8Eo",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://security.netapp.com/advisory/ntap-20210727-0004/",
+        "https://www.djangoproject.com/weblog/2021/jun/02/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2021-45116",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-20",
+        "CWE-20"
+      ],
+      "description": "An issue was discovered in Django 2.2 before 2.2.26, 3.2 before 3.2.11, and 4.0 before 4.0.1. Due to leveraging the Django Template Language's variable resolution logic, the dictsort template filter was potentially vulnerable to information disclosure, or an unintended method call, if passed a suitably crafted key.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://security.netapp.com/advisory/ntap-20220121-0005/",
+        "https://www.djangoproject.com/weblog/2022/jan/04/security-releases/",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://security.netapp.com/advisory/ntap-20220121-0005/",
+        "https://www.djangoproject.com/weblog/2022/jan/04/security-releases/"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2025-57833",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in Django 4.2 before 4.2.24, 5.1 before 5.1.12, and 5.2 before 5.2.6. FilteredRelation is subject to SQL injection in column aliases, using a suitably crafted dictionary, with dictionary expansion, as the **kwargs passed QuerySet.annotate() or QuerySet.alias().",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://medium.com/@EyalSec/django-unauthenticated-0-click-rce-and-sql-injection-using-default-configuration-059964f3f898",
+        "https://www.djangoproject.com/weblog/2025/sep/03/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2025/09/03/3",
+        "https://lists.debian.org/debian-lts-announce/2025/09/msg00017.html"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2026-1207",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89",
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in 6.0 before 6.0.2, 5.2 before 5.2.11, and 4.2 before 4.2.28.\nRaster lookups on ``RasterField`` (only implemented on PostGIS) allows remote attackers to inject SQL via the band index parameter.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank Tarek Nakkouch for reporting this issue.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/feb/03/security-releases/",
+        "https://access.redhat.com/errata/RHSA-2026:14835",
+        "https://access.redhat.com/errata/RHSA-2026:2694",
+        "https://access.redhat.com/errata/RHSA-2026:3958",
+        "https://access.redhat.com/errata/RHSA-2026:3959",
+        "https://access.redhat.com/errata/RHSA-2026:3960",
+        "https://access.redhat.com/errata/RHSA-2026:3962",
+        "https://access.redhat.com/errata/RHSA-2026:5970",
+        "https://access.redhat.com/errata/RHSA-2026:5971",
+        "https://access.redhat.com/errata/RHSA-2026:6291",
+        "https://access.redhat.com/security/cve/CVE-2026-1207",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2436338",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-1207.json"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2026-1287",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89",
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in 6.0 before 6.0.2, 5.2 before 5.2.11, and 4.2 before 4.2.28.\n`FilteredRelation` is subject to SQL injection in column aliases via control characters, using a suitably crafted dictionary, with dictionary expansion, as the `**kwargs` passed to `QuerySet` methods `annotate()`, `aggregate()`, `extra()`, `values()`, `values_list()`, and `alias()`.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank Solomon Kebede for reporting this issue.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/feb/03/security-releases/",
+        "https://access.redhat.com/errata/RHSA-2026:14835",
+        "https://access.redhat.com/errata/RHSA-2026:2694",
+        "https://access.redhat.com/errata/RHSA-2026:3958",
+        "https://access.redhat.com/errata/RHSA-2026:3959",
+        "https://access.redhat.com/errata/RHSA-2026:3960",
+        "https://access.redhat.com/errata/RHSA-2026:3962",
+        "https://access.redhat.com/errata/RHSA-2026:5970",
+        "https://access.redhat.com/errata/RHSA-2026:5971",
+        "https://access.redhat.com/errata/RHSA-2026:6291",
+        "https://access.redhat.com/security/cve/CVE-2026-1287",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2436339",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-1287.json"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2026-1312",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89",
+        "CWE-89"
+      ],
+      "description": "An issue was discovered in 6.0 before 6.0.2, 5.2 before 5.2.11, and 4.2 before 4.2.28.\n`.QuerySet.order_by()` is subject to SQL injection in column aliases containing periods when the same alias is, using a suitably crafted dictionary, with dictionary expansion, used in `FilteredRelation`.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank Solomon Kebede for reporting this issue.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/feb/03/security-releases/",
+        "https://access.redhat.com/errata/RHSA-2026:14835",
+        "https://access.redhat.com/errata/RHSA-2026:2694",
+        "https://access.redhat.com/errata/RHSA-2026:3958",
+        "https://access.redhat.com/errata/RHSA-2026:3959",
+        "https://access.redhat.com/errata/RHSA-2026:3960",
+        "https://access.redhat.com/errata/RHSA-2026:3962",
+        "https://access.redhat.com/errata/RHSA-2026:5970",
+        "https://access.redhat.com/errata/RHSA-2026:5971",
+        "https://access.redhat.com/errata/RHSA-2026:6291",
+        "https://access.redhat.com/security/cve/CVE-2026-1312",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2436342",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-1312.json"
+      ],
+      "verified": false
+    },
+    {
+      "cve_id": "CVE-2026-15307",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-73",
+        "CWE-918"
+      ],
+      "description": "An issue was discovered in Django 5.2 before 5.2.17 and 6.0 before 6.0.8.\nGeoDjango spatial lookups optimistically parse the right-hand-side value as a raster by passing it to the `django.contrib.gis.gdal.GDALRaster` constructor. Any value used in a spatial lookup against a `GeometryField` or `RasterField` reaches this constructor, including untrusted input, for example a spatial-field filter submitted through the Django admin changelist query string by a staff user with view permission. A `dict`, or a `str` holding its JSON representation, is opened in write mode regardless of the constructor's `write=False` default, allowing a file with an attacker-chosen name and contents to be written through a file-backed GDAL driver. Any other `str` is treated as a datasource, allowing an outbound network request through a GDAL virtual filesystem handler. Writing a file to a location later imported by the application can result in remote code execution.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for reporting this issue.",
+      "matched_component": {
+        "name": "Django",
+        "version": null,
+        "source": "cookie"
+      },
+      "matched_product": "django",
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://github.com/django/django/commit/115ffd0463a765ab1cc93de18e94b5459b8a300e",
+        "https://github.com/django/django/commit/208f80cb682868b584ed0a78f23e4ba6304212aa",
+        "https://github.com/django/django/commit/39b3e2d0c743a338def6c473086ebc06865e86b6",
+        "https://github.com/django/django/commit/f1949c1f9758947ade984c895ff16bef46f56520",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/aug/04/security-releases/"
+      ],
+      "verified": false
+    }
+  ],
+  "nuclei_raw": {
+    "ran": true,
+    "findings": [],
+    "raw_path": "reports/nuclei_raw.json",
+    "error": null,
+    "missing_templates": [
+      "CVE-2019-14234",
+      "CVE-2020-7471",
+      "CVE-2022-28346",
+      "CVE-2022-28347",
+      "CVE-2023-31047",
+      "CVE-2024-42005",
+      "CVE-2024-53908",
+      "CVE-2025-59681",
+      "CVE-2025-64459",
+      "CVE-2026-4277",
+      "CVE-2011-0698",
+      "CVE-2016-2512",
+      "CVE-2018-6188",
+      "CVE-2021-31542",
+      "CVE-2021-33571",
+      "CVE-2021-45116",
+      "CVE-2025-57833",
+      "CVE-2026-1287",
+      "CVE-2026-1312",
+      "CVE-2026-15307"
+    ],
+    "dast_only": [
+      "CVE-2021-35042",
+      "CVE-2022-34265",
+      "CVE-2020-9402"
+    ],
+    "templates_used": 1
+  },
+  "nuclei_stats": {
+    "templates_used": 1,
+    "dast_only": [
+      "CVE-2021-35042",
+      "CVE-2022-34265",
+      "CVE-2020-9402"
+    ],
+    "missing_templates": [
+      "CVE-2019-14234",
+      "CVE-2020-7471",
+      "CVE-2022-28346",
+      "CVE-2022-28347",
+      "CVE-2023-31047",
+      "CVE-2024-42005",
+      "CVE-2024-53908",
+      "CVE-2025-59681",
+      "CVE-2025-64459",
+      "CVE-2026-4277",
+      "CVE-2011-0698",
+      "CVE-2016-2512",
+      "CVE-2018-6188",
+      "CVE-2021-31542",
+      "CVE-2021-33571",
+      "CVE-2021-45116",
+      "CVE-2025-57833",
+      "CVE-2026-1287",
+      "CVE-2026-1312",
+      "CVE-2026-15307"
+    ],
+    "ran": true
+  },
+  "config_check": {
+    "target": "http://www.lvshiplus.com",
+    "reachable": true,
+    "status_code": 200,
+    "headers": {
+      "Server": "Proxy-1.15.0",
+      "Date": "Mon, 14 Dec 2026 04:48:48 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "23015",
+      "Connection": "keep-alive",
+      "Expires": "Mon, 14 Dec 2026 04:49:09 GMT",
+      "Cache-Control": "max-age=21, private",
+      "Vary": ", Accept-Language, Cookie, Session",
+      "Content-Language": "zh-hans",
+      "Set-Cookie": "django_language=zh-hans; expires=Tue, 14-Dec-2027 04:48:48 GMT; Max-Age=31536000; Path=/",
+      "X-VE-Vortex-IP": "47.94.170.128, 47.94.170.128"
+    },
+    "cookies": [
+      {
+        "name": "django_language",
+        "secure": false,
+        "httponly": false
+      }
+    ],
+    "risks": [
+      {
+        "risk": "missing_header",
+        "level": "MEDIUM",
+        "msg": "缺少防点击劫持头 X-Frame-Options"
+      },
+      {
+        "risk": "missing_header",
+        "level": "LOW",
+        "msg": "缺少 X-Content-Type-Options（MIME 嗅探风险，建议 nosniff）"
+      },
+      {
+        "risk": "missing_header",
+        "level": "MEDIUM",
+        "msg": "缺少 CSP 策略，XSS 缓解面收窄"
+      },
+      {
+        "risk": "missing_header",
+        "level": "LOW",
+        "msg": "缺少 Referrer-Policy，引荐来源可能泄露"
+      },
+      {
+        "risk": "missing_header",
+        "level": "MEDIUM",
+        "msg": "缺少 HSTS，无法强制 HTTPS（HTTPS 启用后应加）"
+      },
+      {
+        "risk": "server_version_leak",
+        "level": "LOW",
+        "msg": "Server 头泄露版本信息：Proxy-1.15.0"
+      },
+      {
+        "risk": "cookie_no_httponly",
+        "level": "LOW",
+        "msg": "Cookie django_language 未设置 HttpOnly（可被 XSS 读取）"
+      }
+    ]
+  },
+  "basic_patrol": {
+    "ran": true,
+    "exit_code": 1,
+    "report_md": "# 通用安全巡检报告（非侵入式基础检查）\n\n- **目标**: http://www.lvshiplus.com\n- **时间**: 2026-12-14 12:48:51\n- **整体风险**: 🔴 高\n- **soft-404 基线**: `404|4547|ef1341143a96db65ce41fc5133b7bef8`（状态码|响应体大小|正文MD5）\n\n## 1. HTTPS\n\n- HTTPS 可用性: ❌ 443 无法握手（HTTPS 未启用，curl 状态码 000）\n- HTTP→HTTPS 跳转: —（HTTPS 未启用）\n\n## 2. 首页可用性\n\n- ✅ 200\n\n## 3. 安全响应头\n\n| 响应头 | 有无 | 值 |\n|---|---|---|\n| `Strict-Transport-Security` | ❌ 缺失 | — |\n| `Content-Security-Policy` | ❌ 缺失 | — |\n| `X-Frame-Options` | ❌ 缺失 | — |\n| `X-Content-Type-Options` | ❌ 缺失 | — |\n| `Referrer-Policy` | ❌ 缺失 | — |\n\n\n## 4. 敏感路径\n\n判定规则：与 soft-404 基线一致或真实 404/403/410 ⇒ 未暴露；与基线不同 ⇒ 需人工核查。\n\n| 路径 | 判定 | 说明 |\n|---|---|---|\n| `/.env` | ✅ 未暴露 | 真实 404/403/410 |\n| `/.env.bak` | ✅ 未暴露 | 真实 404/403/410 |\n| `/.git/HEAD` | ✅ 未暴露 | 真实 404/403/410 |\n| `/backup.zip` | ✅ 未暴露 | 真实 404/403/410 |\n| `/phpinfo.php` | ✅ 未暴露 | 真实 404/403/410 |\n| `/server-status` | ✅ 未暴露 | 真实 404/403/410 |\n| `/db.sqlite3` | ✅ 未暴露 | 真实 404/403/410 |\n| `/static/.env` | ✅ 未暴露 | 真实 404/403/410 |\n\n\n## 5. /admin/login/\n\n- ⚠️ 存在独立页面（200|2453），公网可访问，建议限制来源 IP / 加强认证\n\n## 6. DEBUG 模式\n\n- ✅ 未发现调试特征（注：被 soft-404 覆盖时无法远程确认已修复）\n\n## 7. 修复建议（按优先级，仅命中项相关）\n\n1. **HTTPS 未启用时**：申请证书（Let's Encrypt 免费），443 启用 TLS，HTTP 301 强制跳转，并加 HSTS；\n2. **确认 DEBUG 未关闭时**：生产环境 `DEBUG = False`，关闭详细错误页（泄露 URLconf/设置/环境变量，高危）；\n3. **敏感路径需核查时**：人工确认响应内容，若泄露真实文件（.env 含密钥、.git 可还原源码、backup.zip 含数据）立即移除并轮换全部泄露凭据；\n4. **缺安全头时**：补 `X-Frame-Options`/`X-Content-Type-Options`/`CSP`/`Referrer-Policy`/`HSTS`（nginx add_header 或中间件统一加）；\n5. **/admin/ 公网可访问时**：限制来源 IP、改非默认路径、启用强二次认证；\n6. **soft-404 时**：未知路径返回真实 404，避免掩盖路径泄露判定、浪费巡检信噪比。\n\n> 本报告为非侵入式探测结果，不构成完整渗透测试。标记「需核查」的项建议人工确认后再定级。\n",
+    "error": ""
+  },
+  "cache_poison": {
+    "ran": true,
+    "exit_code": 0,
+    "report_md": "# WEB 缓存投毒无害化探测报告\n\n- **目标**: http://www.lvshiplus.com\n- **时间**: 2026-12-14 12:48:55\n- **测试值**: wcp-test.example.com（无害域名）/ wcp-redir.example.com（重定向测试）\n- **总体风险**: 中\n\n## 1. 缓存环境前提\n\n| 检查项 | 结果 | 说明 |\n|---|---|---|\n| soft-404 基线 | `404|4547|ef1341143a96db65ce41fc5133b7bef8` | 状态码\\|响应体大小\\|正文MD5 |\n| 公共缓存 | ⚠️ 开启 | `Cache-Control: max-age=17` |\n| Vary 空值片段 | ⚠️ 存在（缓存键异常） | `Vary: , Accept-Language, Cookie;Vary: Session` |\n\n## 2. 请求头反射探测\n\n| 请求头 | 结果 |\n|---|---|\n| `X-Forwarded-Host` | ✅ 无反射 |\n| `X-Host` | ✅ 无反射 |\n| `X-Original-URL` | ✅ 无反射 |\n| `X-Rewrite-URL` | ✅ 无反射 |\n| `X-Forwarded-Proto` | ✅ 无反射 |\n| `X-Forwarded-Port` | ✅ 无反射 |\n| `X-Forwarded-Scheme` | ✅ 无反射 |\n| `X-Original-Host` | ✅ 无反射 |\n| `X-Forwarded-Server` | ✅ 无反射 |\n| `X-HTTP-Host-Override` | ✅ 无反射 |\n\n## 3. 重定向投毒面\n\n- 结果: **relative (/news → /news/)**\n- 说明: `Location` 为绝对 URL 且受伪造 Host 控制时为高危；相对路径不受影响。\n\n## 4. 缓存污染确认\n\n- 二次请求残留测试值次数: **0**（>0 表示确认可投毒；max-age 内自愈）\n\n## 5. 修复建议（若存在命中）\n\n1. 反向代理层忽略/清洗 `X-Forwarded-*`、`X-Original-*` 等不可信头（nginx: 不将其传入 upstream，或 `proxy_set_header` 显式覆盖）；\n2. 应用层禁止用这些头构造绝对 URL（Django: 谨慎使用 `SECURE_PROXY_SSL_HEADER`，使用相对路径重定向）；\n3. 规范缓存键：将反射进响应的头加入缓存键（Vary），或对携带这些头的请求 `proxy_cache_bypass` + `proxy_no_cache`；\n4. 修复 `Vary` 空值片段等缓存配置异常。\n\n> 本报告为无害化探测结果，不构成完整渗透测试。确认可利用后建议由安全团队复核。\n",
+    "error": ""
+  },
+  "attribution": "This product uses data from the NVD API but is not endorsed or certified by the NVD."
+}

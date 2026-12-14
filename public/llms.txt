@@ -35,6 +35,7 @@
 - [诉讼费用计算器](https://products.zhenzhidaole.com/skills/litigation-fee-calculator/SKILL.md)：测算法院诉讼费、律师费、保全/公证/鉴定等全部维权成本。
 - [AI 供应商切换管家](https://products.zhenzhidaole.com/skills/ai-provider-switcher/SKILL.md)：统一管理多家 AI API 供应商档案与模型清单，三步体检后一键切换 Claude Code / Codex 配置，写前自动备份。
 - [办公环境有监控](https://products.zhenzhidaole.com/skills/network-monitor-check/SKILL.md)：只读检测设备与网络的监控痕迹，识别企业根证书、可疑进程与代理异常，分级解读证据并给出合规应对建议。
+- [授权目标漏洞扫描](https://products.zhenzhidaole.com/skills/vuln-scan/SKILL.md)：面向自有/已授权目标，拉取 NVD CVE 情报做组件指纹+版本匹配与 Nuclei 低速率验证，融合通用安全巡检、HTTP 配置风险检测与缓存投毒无害化探测，输出 Markdown+JSON 综合报告；须带 --confirm-authorized，非侵入低速率。
 
 ### 知识产权维权 Skills（IPSwordmaster）
 

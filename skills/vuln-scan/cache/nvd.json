@@ -1,0 +1,3099 @@
+{
+  "updated_at": "2026-12-14T01:59:14.000",
+  "count": 86,
+  "attribution": "This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+  "cves": [
+    {
+      "cve_id": "CVE-2011-0698",
+      "published": "2011-02-14T21:00:03.320",
+      "lastModified": "2026-06-16T23:27:54.160",
+      "description": "Directory traversal vulnerability in Django 1.1.x before 1.1.4 and 1.2.x before 1.2.5 on Windows might allow remote attackers to read or execute files via a / (slash) character in a key in a session cookie, related to session replays.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-22"
+      ],
+      "references": [
+        "http://openwall.com/lists/oss-security/2011/02/09/6",
+        "http://secunia.com/advisories/43230",
+        "http://www.djangoproject.com/weblog/2011/feb/08/security/",
+        "http://www.mandriva.com/security/advisories?name=MDVSA-2011:031",
+        "http://www.securityfocus.com/bid/46296",
+        "http://www.vupen.com/english/advisories/2011/0372",
+        "http://www.vupen.com/english/advisories/2011/0439",
+        "http://openwall.com/lists/oss-security/2011/02/09/6",
+        "http://secunia.com/advisories/43230",
+        "http://www.djangoproject.com/weblog/2011/feb/08/security/",
+        "http://www.mandriva.com/security/advisories?name=MDVSA-2011:031",
+        "http://www.securityfocus.com/bid/46296",
+        "http://www.vupen.com/english/advisories/2011/0372",
+        "http://www.vupen.com/english/advisories/2011/0439"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.1:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.1.0:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.1.2:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.1.3:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.2:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.2.1:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.2.2:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.2.3:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.2.4:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2011-4103",
+      "published": "2014-10-27T01:55:23.280",
+      "lastModified": "2026-06-16T23:34:25.800",
+      "description": "emitters.py in Django Piston before 0.2.3 and 0.2.x before 0.2.2.1 does not properly deserialize YAML data, which allows remote attackers to execute arbitrary Python code via vectors related to the yaml.load method.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-20"
+      ],
+      "references": [
+        "http://www.debian.org/security/2011/dsa-2344",
+        "http://www.openwall.com/lists/oss-security/2011/11/01/10",
+        "https://bitbucket.org/jespern/django-piston/commits/91bdaec89543/",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=750658",
+        "https://www.djangoproject.com/weblog/2011/nov/01/piston-and-tastypie-security-releases/",
+        "http://www.debian.org/security/2011/dsa-2344",
+        "http://www.openwall.com/lists/oss-security/2011/11/01/10",
+        "https://bitbucket.org/jespern/django-piston/commits/91bdaec89543/",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=750658",
+        "https://www.djangoproject.com/weblog/2011/nov/01/piston-and-tastypie-security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:piston:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "piston",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": "0.2.2.0",
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2011-4104",
+      "published": "2014-10-27T01:55:23.407",
+      "lastModified": "2026-06-16T23:34:25.903",
+      "description": "The from_yaml method in serializers.py in Django Tastypie before 0.9.10 does not properly deserialize YAML data, which allows remote attackers to execute arbitrary Python code via vectors related to the yaml.load method.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-20"
+      ],
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2011/11/02/1",
+        "http://www.openwall.com/lists/oss-security/2011/11/02/7",
+        "https://github.com/toastdriven/django-tastypie/commit/e8af315211b07c8f48f32a063233cc3f76dd5bc2",
+        "https://groups.google.com/forum/#%21topic/django-tastypie/i2aNGDHTUBI",
+        "https://www.djangoproject.com/weblog/2011/nov/01/piston-and-tastypie-security-releases/",
+        "http://www.openwall.com/lists/oss-security/2011/11/02/1",
+        "http://www.openwall.com/lists/oss-security/2011/11/02/7",
+        "https://github.com/toastdriven/django-tastypie/commit/e8af315211b07c8f48f32a063233cc3f76dd5bc2",
+        "https://groups.google.com/forum/#%21topic/django-tastypie/i2aNGDHTUBI",
+        "https://www.djangoproject.com/weblog/2011/nov/01/piston-and-tastypie-security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:tastypie:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "tastypie",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": "0.9.9",
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2016-2512",
+      "published": "2016-04-08T15:59:06.183",
+      "lastModified": "2026-06-17T00:44:11.930",
+      "description": "The utils.http.is_safe_url function in Django before 1.8.10 and 1.9.x before 1.9.3 allows remote attackers to redirect users to arbitrary web sites and conduct phishing attacks or possibly conduct cross-site scripting (XSS) attacks via a URL containing basic authentication, as demonstrated by http://mysite.example.com\\@attacker.com.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79"
+      ],
+      "references": [
+        "http://rhn.redhat.com/errata/RHSA-2016-0502.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0504.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0505.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0506.html",
+        "http://www.debian.org/security/2016/dsa-3544",
+        "http://www.oracle.com/technetwork/topics/security/bulletinapr2016-2952098.html",
+        "http://www.securityfocus.com/bid/83879",
+        "http://www.securitytracker.com/id/1035152",
+        "http://www.ubuntu.com/usn/USN-2915-1",
+        "http://www.ubuntu.com/usn/USN-2915-2",
+        "http://www.ubuntu.com/usn/USN-2915-3",
+        "https://github.com/django/django/commit/c5544d289233f501917e25970c03ed444abbd4f0",
+        "https://www.djangoproject.com/weblog/2016/mar/01/security-releases/",
+        "http://rhn.redhat.com/errata/RHSA-2016-0502.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0504.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0505.html",
+        "http://rhn.redhat.com/errata/RHSA-2016-0506.html",
+        "http://www.debian.org/security/2016/dsa-3544",
+        "http://www.oracle.com/technetwork/topics/security/bulletinapr2016-2952098.html",
+        "http://www.securityfocus.com/bid/83879",
+        "http://www.securitytracker.com/id/1035152",
+        "http://www.ubuntu.com/usn/USN-2915-1",
+        "http://www.ubuntu.com/usn/USN-2915-2",
+        "http://www.ubuntu.com/usn/USN-2915-3",
+        "https://github.com/django/django/commit/c5544d289233f501917e25970c03ed444abbd4f0",
+        "https://www.djangoproject.com/weblog/2016/mar/01/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.8.9:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.9:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.9.1:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.9.2:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2015-5081",
+      "published": "2017-08-18T18:29:01.063",
+      "lastModified": "2026-06-17T00:28:25.060",
+      "description": "Cross-site request forgery (CSRF) vulnerability in django CMS before 3.0.14, 3.1.x before 3.1.1 allows remote attackers to manipulate privileged users into performing unknown actions via unspecified vectors.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-352"
+      ],
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2015/06/28/1",
+        "https://github.com/divio/django-cms/commit/f77cbc607d6e2a62e63287d37ad320109a2cc78a",
+        "https://www.django-cms.org/en/blog/2015/06/27/311-3014-release/",
+        "http://www.openwall.com/lists/oss-security/2015/06/28/1",
+        "https://github.com/divio/django-cms/commit/f77cbc607d6e2a62e63287d37ad320109a2cc78a",
+        "https://www.django-cms.org/en/blog/2015/06/27/311-3014-release/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:django-cms:django_cms:*:*:*:*:*:*:*:*",
+          "vendor": "django-cms",
+          "product": "django_cms",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": "3.0.13",
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:django-cms:django_cms:3.1:*:*:*:*:*:*:*",
+          "vendor": "django-cms",
+          "product": "django_cms",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-6596",
+      "published": "2018-02-03T21:29:00.210",
+      "lastModified": "2026-06-17T02:02:04.547",
+      "description": "webhooks/base.py in Anymail (aka django-anymail) before 1.2.1 is prone to a timing attack vulnerability on the WEBHOOK_AUTHORIZATION secret, which allows remote attackers to post arbitrary e-mail tracking events.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-200"
+      ],
+      "references": [
+        "https://bugs.debian.org/889450",
+        "https://github.com/anymail/django-anymail/commit/c07998304b4a31df4c61deddcb03d3607a04691b",
+        "https://github.com/anymail/django-anymail/commit/db586ede1fbb41dce21310ea28ae15a1cf1286c5",
+        "https://github.com/anymail/django-anymail/releases/tag/v1.2.1",
+        "https://github.com/anymail/django-anymail/releases/tag/v1.3",
+        "https://www.debian.org/security/2018/dsa-4107",
+        "https://bugs.debian.org/889450",
+        "https://github.com/anymail/django-anymail/commit/c07998304b4a31df4c61deddcb03d3607a04691b",
+        "https://github.com/anymail/django-anymail/commit/db586ede1fbb41dce21310ea28ae15a1cf1286c5",
+        "https://github.com/anymail/django-anymail/releases/tag/v1.2.1",
+        "https://github.com/anymail/django-anymail/releases/tag/v1.3",
+        "https://www.debian.org/security/2018/dsa-4107"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:django-anymail_project:django-anymail:*:*:*:*:*:*:*:*",
+          "vendor": "django-anymail_project",
+          "product": "django-anymail",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.2.1"
+        },
+        {
+          "criteria": "cpe:2.3:o:debian:debian_linux:9.0:*:*:*:*:*:*:*",
+          "vendor": "debian",
+          "product": "debian_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-6188",
+      "published": "2018-02-05T03:29:00.267",
+      "lastModified": "2026-06-17T02:01:28.820",
+      "description": "django.contrib.auth.forms.AuthenticationForm in Django 2.0 before 2.0.2, and 1.11.8 and 1.11.9, allows remote attackers to obtain potentially sensitive information by leveraging data exposure from the confirm_login_allowed() method, as demonstrated by discovering whether a user account is inactive.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-200"
+      ],
+      "references": [
+        "http://www.securitytracker.com/id/1040422",
+        "https://usn.ubuntu.com/3559-1/",
+        "https://www.djangoproject.com/weblog/2018/feb/01/security-releases/",
+        "http://www.securitytracker.com/id/1040422",
+        "https://usn.ubuntu.com/3559-1/",
+        "https://www.djangoproject.com/weblog/2018/feb/01/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.11.8:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:1.11.9:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:2.0:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:2.0.1:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:canonical:ubuntu_linux:17.10:*:*:*:*:*:*:*",
+          "vendor": "canonical",
+          "product": "ubuntu_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2018-16552",
+      "published": "2018-09-05T22:29:00.600",
+      "lastModified": "2026-06-17T01:44:28.430",
+      "description": "MicroPyramid Django-CRM 0.2 allows CSRF for /users/create/, /users/##/edit/, and /accounts/##/delete/ URIs.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-352"
+      ],
+      "references": [
+        "https://github.com/MicroPyramid/Django-CRM/issues/68",
+        "https://github.com/MicroPyramid/Django-CRM/issues/68"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:micropyramid:django_crm:0.2:*:*:*:*:*:*:*",
+          "vendor": "micropyramid",
+          "product": "django_crm",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-14234",
+      "published": "2019-08-09T13:15:11.777",
+      "lastModified": "2026-06-17T02:18:00.427",
+      "description": "An issue was discovered in Django 1.11.x before 1.11.23, 2.1.x before 2.1.11, and 2.2.x before 2.2.4. Due to an error in shallow key transformation, key and index lookups for django.contrib.postgres.fields.JSONField, and key lookups for django.contrib.postgres.fields.HStoreField, were subject to SQL injection. This could, for example, be exploited via crafted use of \"OR 1=1\" in a key or index name to return all records, using a suitably crafted dictionary, with dictionary expansion, as the **kwargs passed to the QuerySet.filter() function.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00025.html",
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/forum/#%21topic/django-announce/jIoju2-KLDs",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/STVX7X7IDWAH5SKE6MBMY3TEI6ZODBTK/",
+        "https://seclists.org/bugtraq/2019/Aug/15",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20190828-0002/",
+        "https://www.debian.org/security/2019/dsa-4498",
+        "https://www.djangoproject.com/weblog/2019/aug/01/security-releases/",
+        "http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00025.html",
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/forum/#%21topic/django-announce/jIoju2-KLDs",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/STVX7X7IDWAH5SKE6MBMY3TEI6ZODBTK/",
+        "https://seclists.org/bugtraq/2019/Aug/15",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20190828-0002/",
+        "https://www.debian.org/security/2019/dsa-4498",
+        "https://www.djangoproject.com/weblog/2019/aug/01/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "1.11",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.11.23"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "2.1",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.1.11"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "2.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.4"
+        },
+        {
+          "criteria": "cpe:2.3:o:fedoraproject:fedora:30:*:*:*:*:*:*:*",
+          "vendor": "fedoraproject",
+          "product": "fedora",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:debian:debian_linux:9.0:*:*:*:*:*:*:*",
+          "vendor": "debian",
+          "product": "debian_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
+          "vendor": "debian",
+          "product": "debian_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2019-11457",
+      "published": "2019-08-27T15:15:11.367",
+      "lastModified": "2026-06-17T02:12:55.983",
+      "description": "Multiple CSRF issues exist in MicroPyramid Django CRM 0.2.1 via /change-password-by-admin/, /api/settings/add/, /cases/create/, /change-password-by-admin/, /comment/add/, /documents/1/view/, /documents/create/, /opportunities/create/, and /login/.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-352"
+      ],
+      "references": [
+        "http://packetstormsecurity.com/files/154219/Django-CRM-0.2.1-Cross-Site-Request-Forgery.html",
+        "http://seclists.org/fulldisclosure/2019/Aug/30",
+        "https://www.netsparker.com/blog/web-security/",
+        "http://packetstormsecurity.com/files/154219/Django-CRM-0.2.1-Cross-Site-Request-Forgery.html",
+        "http://seclists.org/fulldisclosure/2019/Aug/30",
+        "https://www.netsparker.com/blog/web-security/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:micropyramid:django_crm:0.2.1:*:*:*:*:*:*:*",
+          "vendor": "micropyramid",
+          "product": "django_crm",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2011-4952",
+      "published": "2019-11-19T16:15:10.837",
+      "lastModified": "2026-06-16T23:35:42.777",
+      "description": "cobbler: Web interface lacks CSRF protection when using Django framework",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-352"
+      ],
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2012/04/12/10",
+        "https://access.redhat.com/security/cve/cve-2011-4952",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2011-4952",
+        "https://security-tracker.debian.org/tracker/CVE-2011-4952",
+        "http://www.openwall.com/lists/oss-security/2012/04/12/10",
+        "https://access.redhat.com/security/cve/cve-2011-4952",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2011-4952",
+        "https://security-tracker.debian.org/tracker/CVE-2011-4952"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:cobblerd:cobbler:-:*:*:*:*:*:*:*",
+          "vendor": "cobblerd",
+          "product": "cobbler",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-5224",
+      "published": "2020-01-24T20:15:10.720",
+      "lastModified": "2026-06-17T03:21:03.570",
+      "description": "In Django User Sessions (django-user-sessions) before 1.7.1, the views provided allow users to terminate specific sessions. The session key is used to identify sessions, and thus included in the rendered HTML. In itself this is not a problem. However if the website has an XSS vulnerability, the session key could be extracted by the attacker and a session takeover could happen.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-287",
+        "CWE-326"
+      ],
+      "references": [
+        "https://github.com/Bouke/django-user-sessions/security/advisories/GHSA-5fq8-3q2f-4m5g",
+        "https://github.com/jazzband/django-user-sessions/commit/f0c4077e7d1436ba6d721af85cee89222ca5d2d9",
+        "https://github.com/Bouke/django-user-sessions/security/advisories/GHSA-5fq8-3q2f-4m5g",
+        "https://github.com/jazzband/django-user-sessions/commit/f0c4077e7d1436ba6d721af85cee89222ca5d2d9"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:django-user-sessions_project:django-user-sessions:*:*:*:*:*:*:*:*",
+          "vendor": "django-user-sessions_project",
+          "product": "django-user-sessions",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.7.1"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-7471",
+      "published": "2020-02-03T12:15:26.993",
+      "lastModified": "2026-06-17T03:24:50.777",
+      "description": "Django 1.11 before 1.11.28, 2.2 before 2.2.10, and 3.0 before 3.0.3 allows SQL Injection if untrusted data is used as a StringAgg delimiter (e.g., in Django applications that offer downloads of data as a series of rows with a user-specified column delimiter). By passing a suitably crafted delimiter to a contrib.postgres.aggregates.StringAgg instance, it was possible to break escaping and inject malicious SQL.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2020/02/03/1",
+        "https://docs.djangoproject.com/en/3.0/releases/security/",
+        "https://github.com/django/django/commit/eb31d845323618d688ad429479c6dda973056136",
+        "https://groups.google.com/forum/#%21topic/django-announce/X45S86X5bZI",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4A2AP4T7RKPBCLTI2NNQG3T6MINDUUMZ/",
+        "https://seclists.org/bugtraq/2020/Feb/30",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20200221-0006/",
+        "https://usn.ubuntu.com/4264-1/",
+        "https://www.debian.org/security/2020/dsa-4629",
+        "https://www.djangoproject.com/weblog/2020/feb/03/security-releases/",
+        "https://www.openwall.com/lists/oss-security/2020/02/03/1",
+        "http://www.openwall.com/lists/oss-security/2020/02/03/1",
+        "https://docs.djangoproject.com/en/3.0/releases/security/",
+        "https://github.com/django/django/commit/eb31d845323618d688ad429479c6dda973056136",
+        "https://groups.google.com/forum/#%21topic/django-announce/X45S86X5bZI",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4A2AP4T7RKPBCLTI2NNQG3T6MINDUUMZ/",
+        "https://seclists.org/bugtraq/2020/Feb/30",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20200221-0006/",
+        "https://usn.ubuntu.com/4264-1/",
+        "https://www.debian.org/security/2020/dsa-4629",
+        "https://www.djangoproject.com/weblog/2020/feb/03/security-releases/",
+        "https://www.openwall.com/lists/oss-security/2020/02/03/1"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "1.11",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.11.28"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "2.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.10"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.0.3"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-9402",
+      "published": "2020-03-05T15:15:12.410",
+      "lastModified": "2026-06-17T03:27:52.887",
+      "description": "Django 1.11 before 1.11.29, 2.2 before 2.2.11, and 3.0 before 3.0.4 allows SQL Injection if untrusted data is used as a tolerance parameter in GIS functions and aggregates on Oracle. By passing a suitably crafted tolerance to GIS functions and aggregates on Oracle, it was possible to break escaping and inject malicious SQL.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/3.0/releases/security/",
+        "https://groups.google.com/forum/#%21topic/django-announce/fLUh_pOaKrY",
+        "https://lists.debian.org/debian-lts-announce/2022/05/msg00035.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4A2AP4T7RKPBCLTI2NNQG3T6MINDUUMZ/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/UZMN2NKAGTFE3YKMNM2JVJG7R2W7LLHY/",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20200327-0004/",
+        "https://usn.ubuntu.com/4296-1/",
+        "https://www.debian.org/security/2020/dsa-4705",
+        "https://www.djangoproject.com/weblog/2020/mar/04/security-releases/",
+        "https://docs.djangoproject.com/en/3.0/releases/security/",
+        "https://groups.google.com/forum/#%21topic/django-announce/fLUh_pOaKrY",
+        "https://lists.debian.org/debian-lts-announce/2022/05/msg00035.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4A2AP4T7RKPBCLTI2NNQG3T6MINDUUMZ/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/UZMN2NKAGTFE3YKMNM2JVJG7R2W7LLHY/",
+        "https://security.gentoo.org/glsa/202004-17",
+        "https://security.netapp.com/advisory/ntap-20200327-0004/",
+        "https://usn.ubuntu.com/4296-1/",
+        "https://www.debian.org/security/2020/dsa-4705",
+        "https://www.djangoproject.com/weblog/2020/mar/04/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "1.11",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.11.29"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "2.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.11"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.0.4"
+        },
+        {
+          "criteria": "cpe:2.3:o:debian:debian_linux:9.0:*:*:*:*:*:*:*",
+          "vendor": "debian",
+          "product": "debian_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
+          "vendor": "debian",
+          "product": "debian_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:fedoraproject:fedora:31:*:*:*:*:*:*:*",
+          "vendor": "fedoraproject",
+          "product": "fedora",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:fedoraproject:fedora:32:*:*:*:*:*:*:*",
+          "vendor": "fedoraproject",
+          "product": "fedora",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:netapp:steelstore_cloud_integrated_storage:-:*:*:*:*:*:*:*",
+          "vendor": "netapp",
+          "product": "steelstore_cloud_integrated_storage",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:canonical:ubuntu_linux:16.04:*:*:*:esm:*:*:*",
+          "vendor": "canonical",
+          "product": "ubuntu_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:canonical:ubuntu_linux:18.04:*:*:*:lts:*:*:*",
+          "vendor": "canonical",
+          "product": "ubuntu_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:canonical:ubuntu_linux:19.10:*:*:*:*:*:*:*",
+          "vendor": "canonical",
+          "product": "ubuntu_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-35681",
+      "published": "2021-02-22T03:15:14.310",
+      "lastModified": "2026-06-17T03:14:07.267",
+      "description": "Django Channels 3.x before 3.0.3 allows remote attackers to obtain sensitive information from a different request scope. The legacy channels.http.AsgiHandler class, used for handling HTTP type requests in an ASGI environment prior to Django 3.0, did not correctly separate request scopes in Channels 3.0. In many cases this would result in a crash but, with correct timing, responses could be sent to the wrong client, resulting in potential leakage of session identifiers and other sensitive data. Note that this affects only the legacy Channels provided class, and not Django's similar ASGIHandler, available from Django 3.0.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-200"
+      ],
+      "references": [
+        "https://channels.readthedocs.io/en/stable/releases/3.0.3.html",
+        "https://channels.readthedocs.io/en/stable/releases/index.html",
+        "https://github.com/django/channels/releases",
+        "https://channels.readthedocs.io/en/stable/releases/3.0.3.html",
+        "https://channels.readthedocs.io/en/stable/releases/index.html",
+        "https://github.com/django/channels/releases"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:channels:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "channels",
+          "versionStartIncluding": "3.0.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.0.3"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-30459",
+      "published": "2021-04-14T18:15:14.877",
+      "lastModified": "2026-06-17T03:50:17.070",
+      "description": "A SQL Injection issue in the SQL Panel in Jazzband Django Debug Toolbar before 1.11.1, 2.x before 2.2.1, and 3.x before 3.2.1 allows attackers to execute SQL statements by changing the raw_sql input field of the SQL explain, analyze, or select form.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://github.com/jazzband/django-debug-toolbar/releases",
+        "https://github.com/jazzband/django-debug-toolbar/security/advisories/GHSA-pghf-347x-c2gj",
+        "https://www.djangoproject.com/weblog/2021/apr/14/debug-toolbar-security-releases/",
+        "https://github.com/jazzband/django-debug-toolbar/releases",
+        "https://github.com/jazzband/django-debug-toolbar/security/advisories/GHSA-pghf-347x-c2gj",
+        "https://www.djangoproject.com/weblog/2021/apr/14/debug-toolbar-security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:jazzband:django_debug_toolbar:*:*:*:*:*:*:*:*",
+          "vendor": "jazzband",
+          "product": "django_debug_toolbar",
+          "versionStartIncluding": "0.10.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.11.1"
+        },
+        {
+          "criteria": "cpe:2.3:a:jazzband:django_debug_toolbar:*:*:*:*:*:*:*:*",
+          "vendor": "jazzband",
+          "product": "django_debug_toolbar",
+          "versionStartIncluding": "2.0.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.1"
+        },
+        {
+          "criteria": "cpe:2.3:a:jazzband:django_debug_toolbar:*:*:*:*:*:*:*:*",
+          "vendor": "jazzband",
+          "product": "django_debug_toolbar",
+          "versionStartIncluding": "3.0.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.2.1"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-31542",
+      "published": "2021-05-05T15:15:08.483",
+      "lastModified": "2026-06-17T03:51:58.720",
+      "description": "In Django 2.2 before 2.2.21, 3.1 before 3.1.9, and 3.2 before 3.2.1, MultiPartParser, UploadedFile, and FieldFile allowed directory traversal via uploaded files with suitably crafted file names.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-22"
+      ],
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2021/05/04/3",
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://github.com/django/django/commit/04ac1624bdc2fa737188401757cf95ced122d26d",
+        "https://github.com/django/django/commit/25d84d64122c15050a0ee739e859f22ddab5ac48",
+        "https://github.com/django/django/commit/c98f446c188596d4ba6de71d1b77b4a6c5c2a007",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.debian.org/debian-lts-announce/2021/05/msg00005.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZVKYPHR3TKR2ESWXBPOJEKRO2OSJRZUE/",
+        "https://security.netapp.com/advisory/ntap-20210618-0001/",
+        "https://www.djangoproject.com/weblog/2021/may/04/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2021/05/04/3",
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://github.com/django/django/commit/04ac1624bdc2fa737188401757cf95ced122d26d",
+        "https://github.com/django/django/commit/25d84d64122c15050a0ee739e859f22ddab5ac48",
+        "https://github.com/django/django/commit/c98f446c188596d4ba6de71d1b77b4a6c5c2a007",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.debian.org/debian-lts-announce/2021/05/msg00005.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZVKYPHR3TKR2ESWXBPOJEKRO2OSJRZUE/",
+        "https://security.netapp.com/advisory/ntap-20210618-0001/",
+        "https://www.djangoproject.com/weblog/2021/may/04/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "2.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.21"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.1",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.1.9"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.2.1"
+        },
+        {
+          "criteria": "cpe:2.3:o:debian:debian_linux:9.0:*:*:*:*:*:*:*",
+          "vendor": "debian",
+          "product": "debian_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+          "vendor": "fedoraproject",
+          "product": "fedora",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+          "vendor": "fedoraproject",
+          "product": "fedora",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-33571",
+      "published": "2021-06-08T18:15:08.517",
+      "lastModified": "2026-06-17T03:54:48.600",
+      "description": "In Django 2.2 before 2.2.24, 3.x before 3.1.12, and 3.2 before 3.2.4, URLValidator, validate_ipv4_address, and validate_ipv46_address do not prohibit leading zero characters in octal literals. This may allow a bypass of access control that is based on IP addresses. (validate_ipv4_address and validate_ipv46_address are unaffected with Python 3.9.5+..) .",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-918"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://github.com/django/django/commit/203d4ab9ebcd72fc4d6eb7398e66ed9e474e118e",
+        "https://github.com/django/django/commit/9f75e2e562fa0c0482f3dde6fc7399a9070b4a3d",
+        "https://github.com/django/django/commit/f27c38ab5d90f68c9dd60cabef248a570c0be8fc",
+        "https://groups.google.com/g/django-announce/c/sPyjSKMi8Eo",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://security.netapp.com/advisory/ntap-20210727-0004/",
+        "https://www.djangoproject.com/weblog/2021/jun/02/security-releases/",
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://github.com/django/django/commit/203d4ab9ebcd72fc4d6eb7398e66ed9e474e118e",
+        "https://github.com/django/django/commit/9f75e2e562fa0c0482f3dde6fc7399a9070b4a3d",
+        "https://github.com/django/django/commit/f27c38ab5d90f68c9dd60cabef248a570c0be8fc",
+        "https://groups.google.com/g/django-announce/c/sPyjSKMi8Eo",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://security.netapp.com/advisory/ntap-20210727-0004/",
+        "https://www.djangoproject.com/weblog/2021/jun/02/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "2.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.24"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.1.12"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.2.4"
+        },
+        {
+          "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+          "vendor": "fedoraproject",
+          "product": "fedora",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-35042",
+      "published": "2021-07-02T10:15:07.653",
+      "lastModified": "2026-06-17T03:57:01.887",
+      "description": "Django 3.1.x before 3.1.13 and 3.2.x before 3.2.5 allows QuerySet.order_by SQL injection if order_by is untrusted input from a client of a web application.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SS6NJTBYWOX6J7G4U3LUOILARJKWPQ5Y/",
+        "https://security.netapp.com/advisory/ntap-20210805-0008/",
+        "https://www.djangoproject.com/weblog/2021/jul/01/security-releases/",
+        "https://www.openwall.com/lists/oss-security/2021/07/02/2",
+        "https://docs.djangoproject.com/en/3.2/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SS6NJTBYWOX6J7G4U3LUOILARJKWPQ5Y/",
+        "https://security.netapp.com/advisory/ntap-20210805-0008/",
+        "https://www.djangoproject.com/weblog/2021/jul/01/security-releases/",
+        "https://www.openwall.com/lists/oss-security/2021/07/02/2"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.1",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.1.13"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.2.5"
+        },
+        {
+          "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+          "vendor": "fedoraproject",
+          "product": "fedora",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2020-18704",
+      "published": "2021-08-16T18:15:07.207",
+      "lastModified": "2026-06-17T02:59:25.457",
+      "description": "Unrestricted Upload of File with Dangerous Type in Django-Widgy v0.8.4 allows remote attackers to execute arbitrary code via the 'image' widget in the component 'Change Widgy Page'.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-434"
+      ],
+      "references": [
+        "https://github.com/fusionbox/django-widgy/issues/387",
+        "https://github.com/fusionbox/django-widgy/issues/387"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:fusionbox:widgy:0.8.4:*:*:*:*:django:*:*",
+          "vendor": "fusionbox",
+          "product": "widgy",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-32831",
+      "published": "2021-08-30T21:15:09.287",
+      "lastModified": "2026-06-17T03:53:43.203",
+      "description": "Total.js framework (npm package total.js) is a framework for Node.js platfrom written in pure JavaScript similar to PHP's Laravel or Python's Django or ASP.NET MVC. In total.js framework before version 3.4.9, calling the utils.set function with user-controlled values leads to code-injection. This can cause a variety of impacts that include arbitrary code execution. This is fixed in version 3.4.9.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-94"
+      ],
+      "references": [
+        "https://github.com/totaljs/framework/blob/e644167d5378afdc45cb0156190349b2c07ef235/changes.txt#L11",
+        "https://github.com/totaljs/framework/commit/887b0fa9e162ef7a2dd9cec20a5ca122726373b3",
+        "https://securitylab.github.com/advisories/GHSL-2021-066-totaljs-totaljs/",
+        "https://www.npmjs.com/package/total.js",
+        "https://github.com/totaljs/framework/blob/e644167d5378afdc45cb0156190349b2c07ef235/changes.txt#L11",
+        "https://github.com/totaljs/framework/commit/887b0fa9e162ef7a2dd9cec20a5ca122726373b3",
+        "https://securitylab.github.com/advisories/GHSL-2021-066-totaljs-totaljs/",
+        "https://www.npmjs.com/package/total.js"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:totaljs:total.js:*:*:*:*:*:node.js:*:*",
+          "vendor": "totaljs",
+          "product": "total.js",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.4.9"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-3945",
+      "published": "2021-11-13T09:15:07.137",
+      "lastModified": "2026-06-17T04:06:16.420",
+      "description": "django-helpdesk is vulnerable to Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/django-helpdesk/django-helpdesk/commit/2c7065e0c4296e0c692fb4a7ee19c7357583af30",
+        "https://huntr.dev/bounties/745f483c-70ed-441f-ab2e-7ac1305439a4",
+        "https://github.com/django-helpdesk/django-helpdesk/commit/2c7065e0c4296e0c692fb4a7ee19c7357583af30",
+        "https://huntr.dev/bounties/745f483c-70ed-441f-ab2e-7ac1305439a4"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:django-helpdesk_project:django-helpdesk:*:*:*:*:*:*:*:*",
+          "vendor": "django-helpdesk_project",
+          "product": "django-helpdesk",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": "0.3.0",
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-3950",
+      "published": "2021-11-19T12:15:08.813",
+      "lastModified": "2026-06-17T04:06:16.973",
+      "description": "django-helpdesk is vulnerable to Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/django-helpdesk/django-helpdesk/commit/04483bdac3b5196737516398b5ce0383875a5c60",
+        "https://huntr.dev/bounties/4d7a5fdd-b2de-467a-ade0-3f2fb386638e",
+        "https://github.com/django-helpdesk/django-helpdesk/commit/04483bdac3b5196737516398b5ce0383875a5c60",
+        "https://huntr.dev/bounties/4d7a5fdd-b2de-467a-ade0-3f2fb386638e"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:django-helpdesk_project:django-helpdesk:*:*:*:*:*:*:*:*",
+          "vendor": "django-helpdesk_project",
+          "product": "django-helpdesk",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "0.3.1"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-3994",
+      "published": "2021-12-01T11:15:08.153",
+      "lastModified": "2026-06-17T04:06:21.533",
+      "description": "django-helpdesk is vulnerable to Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/django-helpdesk/django-helpdesk/commit/a22eb0673fe0b7784f99c6b5fd343b64a6700f06",
+        "https://huntr.dev/bounties/be7f211d-4bfd-44fd-91e8-682329906fbd",
+        "https://github.com/django-helpdesk/django-helpdesk/commit/a22eb0673fe0b7784f99c6b5fd343b64a6700f06",
+        "https://huntr.dev/bounties/be7f211d-4bfd-44fd-91e8-682329906fbd"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:django-helpdesk_project:django-helpdesk:*:*:*:*:*:*:*:*",
+          "vendor": "django-helpdesk_project",
+          "product": "django-helpdesk",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "0.3.2"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2021-45116",
+      "published": "2022-01-05T00:15:07.953",
+      "lastModified": "2026-06-17T04:13:11.670",
+      "description": "An issue was discovered in Django 2.2 before 2.2.26, 3.2 before 3.2.11, and 4.0 before 4.0.1. Due to leveraging the Django Template Language's variable resolution logic, the dictsort template filter was potentially vulnerable to information disclosure, or an unintended method call, if passed a suitably crafted key.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-20",
+        "CWE-20"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://security.netapp.com/advisory/ntap-20220121-0005/",
+        "https://www.djangoproject.com/weblog/2022/jan/04/security-releases/",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/B4SQG2EAF4WCI2SLRL6XRDJ3RPK3ZRDV/",
+        "https://security.netapp.com/advisory/ntap-20220121-0005/",
+        "https://www.djangoproject.com/weblog/2022/jan/04/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "2.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.26"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.2.11"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.0.1"
+        },
+        {
+          "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+          "vendor": "fedoraproject",
+          "product": "fedora",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-28346",
+      "published": "2022-04-12T05:15:06.927",
+      "lastModified": "2026-06-17T04:38:24.500",
+      "description": "An issue was discovered in Django 2.2 before 2.2.28, 3.2 before 3.2.13, and 4.0 before 4.0.4. QuerySet.annotate(), aggregate(), and extra() methods are subject to SQL injection in column aliases via a crafted dictionary (with dictionary expansion) as the passed **kwargs.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2022/04/11/1",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.debian.org/debian-lts-announce/2022/04/msg00013.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://security.netapp.com/advisory/ntap-20220609-0002/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/apr/11/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2022/04/11/1",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.debian.org/debian-lts-announce/2022/04/msg00013.html",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://security.netapp.com/advisory/ntap-20220609-0002/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/apr/11/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "2.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.28"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.2.13"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.0.4"
+        },
+        {
+          "criteria": "cpe:2.3:o:debian:debian_linux:9.0:*:*:*:*:*:*:*",
+          "vendor": "debian",
+          "product": "debian_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*",
+          "vendor": "debian",
+          "product": "debian_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-28347",
+      "published": "2022-04-12T05:15:07.357",
+      "lastModified": "2026-06-17T04:38:24.630",
+      "description": "A SQL injection issue was discovered in QuerySet.explain() in Django 2.2 before 2.2.28, 3.2 before 3.2.13, and 4.0 before 4.0.4. This occurs by passing a crafted dictionary (with dictionary expansion) as the **options argument, and placing the injection payload in an option name.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "http://www.openwall.com/lists/oss-security/2022/04/11/1",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/apr/11/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2022/04/11/1",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/apr/11/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "2.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.28"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.2.13"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.0.4"
+        },
+        {
+          "criteria": "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*",
+          "vendor": "debian",
+          "product": "debian_linux",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-24857",
+      "published": "2022-04-15T19:15:12.447",
+      "lastModified": "2026-06-17T04:32:40.337",
+      "description": "django-mfa3 is a library that implements multi factor authentication for the django web framework. It achieves this by modifying the regular login view. Django however has a second login view for its admin area. This second login view was not modified, so the multi factor authentication can be bypassed. Users are affected if they have activated both django-mfa3 (< 0.5.0) and django.contrib.admin and have not taken any other measures to prevent users from accessing the admin login view. The issue has been fixed in django-mfa3 0.5.0. It is possible to work around the issue by overwriting the admin login route, e.g. by adding the following URL definition *before* the admin routes: url('admin/login/', lambda request: redirect(settings.LOGIN_URL)",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-287",
+        "CWE-287"
+      ],
+      "references": [
+        "https://github.com/xi/django-mfa3/blob/main/CHANGES.md#050-2022-04-15",
+        "https://github.com/xi/django-mfa3/commit/32f656e22df120b84bdf010e014bb19bd97971de",
+        "https://github.com/xi/django-mfa3/security/advisories/GHSA-3r7g-wrpr-j5g4",
+        "https://security.netapp.com/advisory/ntap-20220609-0003/",
+        "https://github.com/xi/django-mfa3/blob/main/CHANGES.md#050-2022-04-15",
+        "https://github.com/xi/django-mfa3/commit/32f656e22df120b84bdf010e014bb19bd97971de",
+        "https://github.com/xi/django-mfa3/security/advisories/GHSA-3r7g-wrpr-j5g4",
+        "https://security.netapp.com/advisory/ntap-20220609-0003/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:django-mfa3_project:django-mfa3:*:*:*:*:*:*:*:*",
+          "vendor": "django-mfa3_project",
+          "product": "django-mfa3",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "0.5.0"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-24840",
+      "published": "2022-06-09T04:15:10.707",
+      "lastModified": "2026-06-17T04:32:38.133",
+      "description": "django-s3file is a lightweight file upload input for Django and Amazon S3 . In versions prior to 5.5.1 it was possible to traverse the entire AWS S3 bucket and in most cases to access or delete files. If the `AWS_LOCATION` setting was set, traversal was limited to that location only. The issue was discovered by the maintainer. There were no reports of the vulnerability being known to or exploited by a third party, prior to the release of the patch. The vulnerability has been fixed in version 5.5.1 and above. There is no feasible workaround. We must urge all users to immediately updated to a patched version.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-22"
+      ],
+      "references": [
+        "https://github.com/codingjoe/django-s3file/commit/68ccd2c621a40eb66fdd6af2be9d5fcc9c373318",
+        "https://github.com/codingjoe/django-s3file/security/advisories/GHSA-4w8f-hjm9-xwgf",
+        "https://github.com/codingjoe/django-s3file/commit/68ccd2c621a40eb66fdd6af2be9d5fcc9c373318",
+        "https://github.com/codingjoe/django-s3file/security/advisories/GHSA-4w8f-hjm9-xwgf"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:django-s3file_project:django-s3file:*:*:*:*:*:*:*:*",
+          "vendor": "django-s3file_project",
+          "product": "django-s3file",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.5.1"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2022-34265",
+      "published": "2022-07-04T16:15:09.260",
+      "lastModified": "2026-06-17T04:50:00.523",
+      "description": "An issue was discovered in Django 3.2 before 3.2.14 and 4.0 before 4.0.6. The Trunc() and Extract() database functions are subject to SQL injection if untrusted data is used as a kind/lookup_name value. Applications that constrain the lookup name and kind choice to a known safe list are unaffected.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://security.netapp.com/advisory/ntap-20220818-0006/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/jul/04/security-releases/",
+        "https://docs.djangoproject.com/en/4.0/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/HWY6DQWRVBALV73BPUVBXC3QIYUM24IK/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/LTZVAKU5ALQWOKFTPISE257VCVIYGFQI/",
+        "https://security.netapp.com/advisory/ntap-20220818-0006/",
+        "https://www.debian.org/security/2022/dsa-5254",
+        "https://www.djangoproject.com/weblog/2022/jul/04/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.2.14"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.0.6"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-25657",
+      "published": "2023-02-21T21:15:11.243",
+      "lastModified": "2026-06-17T05:41:40.600",
+      "description": "Nautobot is a Network Source of Truth and Network Automation Platform. All users of Nautobot versions earlier than 1.5.7 are impacted by a remote code execution vulnerability. Nautobot did not properly sandbox Jinja2 template rendering. In Nautobot 1.5.7 has enabled sandboxed environments for the Jinja2 template engine used internally for template rendering for the following objects: `extras.ComputedField`, `extras.CustomLink`, `extras.ExportTemplate`, `extras.Secret`, `extras.Webhook`. While no active exploits of this vulnerability are known this change has been made as a preventative measure to protect against any potential remote code execution attacks utilizing maliciously crafted template code. This change forces the Jinja2 template engine to use a `SandboxedEnvironment` on all new installations of Nautobot. This addresses any potential unsafe code execution everywhere the helper function `nautobot.utilities.utils.render_jinja2` is called. Additionally, the documentation that had previously suggesting the direct use of `jinja2.Template` has been revised to suggest `render_jinja2`. Users are advised to upgrade to Nautobot 1.5.7 or newer. For users that are unable to upgrade to the latest release of Nautobot, you may add the following setting to your `nautobot_config.py` to apply the sandbox environment enforcement: `TEMPLATES[1][\"OPTIONS\"][\"environment\"] = \"jinja2.sandbox.SandboxedEnvironment\"` After applying this change, you must restart all Nautobot services, including any Celery worker processes. **Note:** *Nautobot specifies two template engines by default, the first being “django” for the Django built-in template engine, and the second being “jinja” for the Jinja2 template engine. This recommended setting will update the second item in the list of template engines, which is the Jinja2 engine.* For users that are unable to immediately update their configuration such as if a Nautobot service restart is too disruptive to operations, access to provide custom Jinja2 template values may be mitigated using permissions to restrict “change” (write) actions to the affected object types listed in the first section. **Note:** *This solution is intended to be stopgap until you can successfully update your `nautobot_config.py` or upgrade your Nautobot instance to apply the sandboxed environment enforcement.*",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-94"
+      ],
+      "references": [
+        "https://github.com/nautobot/nautobot/commit/d47f157e83b0c353bb2b697f911882c71cf90ca0",
+        "https://github.com/nautobot/nautobot/security/advisories/GHSA-8mfq-f5wj-vw5m",
+        "https://jinja.palletsprojects.com/en/3.0.x/sandbox/#sandbox",
+        "https://github.com/nautobot/nautobot/commit/d47f157e83b0c353bb2b697f911882c71cf90ca0",
+        "https://github.com/nautobot/nautobot/security/advisories/GHSA-8mfq-f5wj-vw5m",
+        "https://jinja.palletsprojects.com/en/3.0.x/sandbox/#sandbox"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:networktocode:nautobot:*:*:*:*:*:*:*:*",
+          "vendor": "networktocode",
+          "product": "nautobot",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.5.7"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-31047",
+      "published": "2023-05-07T02:15:08.917",
+      "lastModified": "2026-06-17T05:56:10.720",
+      "description": "In Django 3.2 before 3.2.19, 4.x before 4.1.9, and 4.2 before 4.2.1, it was possible to bypass validation when using one form field to upload multiple files. This multiple upload has never been supported by forms.FileField or forms.ImageField (only the last uploaded file was validated). However, Django's \"Uploading multiple files\" documentation suggested otherwise.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-20",
+        "CWE-862"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/4.2/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/A45VKTUVQ2BN6D5ZLZGCM774R6QGFOHW/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/DNEHD6N435OE2XUFGDAAVAXSYWLCUBFD/",
+        "https://security.netapp.com/advisory/ntap-20230609-0008/",
+        "https://www.djangoproject.com/weblog/2023/may/03/security-releases/",
+        "https://docs.djangoproject.com/en/4.2/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/A45VKTUVQ2BN6D5ZLZGCM774R6QGFOHW/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/DNEHD6N435OE2XUFGDAAVAXSYWLCUBFD/",
+        "https://security.netapp.com/advisory/ntap-20230609-0008/",
+        "https://www.djangoproject.com/weblog/2023/may/03/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "3.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.2.19"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.1.9"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:4.2:-:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:4.2:b1:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:4.2:rc1:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        },
+        {
+          "criteria": "cpe:2.3:o:fedoraproject:fedora:38:*:*:*:*:*:*:*",
+          "vendor": "fedoraproject",
+          "product": "fedora",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-38941",
+      "published": "2023-08-04T00:15:13.757",
+      "lastModified": "2026-06-17T06:11:21.930",
+      "description": "django-sspanel v2022.2.2 was discovered to contain a remote command execution (RCE) vulnerability via the component sspanel/admin_view.py -> GoodsCreateView._post.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-77"
+      ],
+      "references": [
+        "https://github.com/Ehco1996/django-sspanel",
+        "https://github.com/Ehco1996/django-sspanel"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:ehco1996:django-sspanel:2022.2.2:*:*:*:*:*:*:*",
+          "vendor": "ehco1996",
+          "product": "django-sspanel",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-43791",
+      "published": "2023-11-09T15:15:08.743",
+      "lastModified": "2026-06-17T06:26:27.070",
+      "description": "Label Studio is a multi-type data labeling and annotation tool with standardized output format. There is a vulnerability that can be chained within the ORM Leak vulnerability to impersonate any account on Label Studio. An attacker could exploit these vulnerabilities to escalate their privileges from a low privilege user to a Django Super Administrator user. The vulnerability was found to affect versions before `1.8.2`, where a patch was introduced.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-200"
+      ],
+      "references": [
+        "https://github.com/HumanSignal/label-studio/commit/3d06c5131c15600621e08b06f07d976887cde81b",
+        "https://github.com/HumanSignal/label-studio/pull/4690",
+        "https://github.com/HumanSignal/label-studio/releases/tag/1.8.2",
+        "https://github.com/HumanSignal/label-studio/security/advisories/GHSA-f475-x83m-rx5m",
+        "https://github.com/HumanSignal/label-studio/commit/3d06c5131c15600621e08b06f07d976887cde81b",
+        "https://github.com/HumanSignal/label-studio/pull/4690",
+        "https://github.com/HumanSignal/label-studio/releases/tag/1.8.2",
+        "https://github.com/HumanSignal/label-studio/security/advisories/GHSA-f475-x83m-rx5m"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:humansignal:label_studio:*:*:*:*:*:*:*:*",
+          "vendor": "humansignal",
+          "product": "label_studio",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.8.2"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-47117",
+      "published": "2023-11-13T21:15:08.317",
+      "lastModified": "2026-06-17T06:32:11.250",
+      "description": "Label Studio is an open source data labeling tool. In all current versions of Label Studio prior to 1.9.2post0, the application allows users to insecurely set filters for filtering tasks. An attacker can construct a filter chain to filter tasks based on sensitive fields for all user accounts on the platform by exploiting Django's Object Relational Mapper (ORM). Since the results of query can be manipulated by the ORM filter, an attacker can leak these sensitive fields character by character. In addition, Label Studio had a hard coded secret key that an attacker can use to forge a session token of any user by exploiting this ORM Leak vulnerability to leak account password hashes. This vulnerability has been addressed in commit `f931d9d129` which is included in the 1.9.2post0 release. Users are advised to upgrade. There are no known workarounds for this vulnerability.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-200"
+      ],
+      "references": [
+        "https://github.com/HumanSignal/label-studio/commit/f931d9d129002f54a495995774ce7384174cef5c",
+        "https://github.com/HumanSignal/label-studio/security/advisories/GHSA-6hjj-gq77-j4qw",
+        "https://github.com/HumanSignal/label-studio/commit/f931d9d129002f54a495995774ce7384174cef5c",
+        "https://github.com/HumanSignal/label-studio/security/advisories/GHSA-6hjj-gq77-j4qw"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:humansignal:label_studio:*:*:*:*:*:*:*:*",
+          "vendor": "humansignal",
+          "product": "label_studio",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.9.2"
+        },
+        {
+          "criteria": "cpe:2.3:a:humansignal:label_studio:1.9.2:-:*:*:*:*:*:*",
+          "vendor": "humansignal",
+          "product": "label_studio",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-48705",
+      "published": "2023-11-22T16:15:09.627",
+      "lastModified": "2026-06-17T06:34:48.647",
+      "description": "Nautobot is a Network Source of Truth and Network Automation Platform built as a web application All users of Nautobot versions earlier than 1.6.6 or 2.0.5 are potentially affected by a cross-site scripting vulnerability. Due to incorrect usage of Django's `mark_safe()` API when rendering certain types of user-authored content; including custom links, job buttons, and computed fields; it is possible that users with permission to create or edit these types of content could craft a malicious payload (such as JavaScript code) that would be executed when rendering pages containing this content. The maintainers have fixed the incorrect uses of `mark_safe()` (generally by replacing them with appropriate use of `format_html()` instead) to prevent such malicious data from being executed. Users on Nautobot 1.6.x LTM should upgrade to v1.6.6 and users on Nautobot 2.0.x should upgrade to v2.0.5. Appropriate object permissions can and should be applied to restrict which users are permitted to create or edit the aforementioned types of user-authored content. Other than that, there is no direct workaround available.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/3.2/ref/utils/#django.utils.html.format_html",
+        "https://docs.djangoproject.com/en/3.2/ref/utils/#django.utils.safestring.mark_safe",
+        "https://github.com/nautobot/nautobot/commit/362850f5a94689a4c75e3188bf6de826c3b012b2",
+        "https://github.com/nautobot/nautobot/commit/54abe23331b6c3d0d82bf1b028c679b1d200920d",
+        "https://github.com/nautobot/nautobot/pull/4832",
+        "https://github.com/nautobot/nautobot/pull/4833",
+        "https://github.com/nautobot/nautobot/security/advisories/GHSA-cf9f-wmhp-v4pr",
+        "https://docs.djangoproject.com/en/3.2/ref/utils/#django.utils.html.format_html",
+        "https://docs.djangoproject.com/en/3.2/ref/utils/#django.utils.safestring.mark_safe",
+        "https://github.com/nautobot/nautobot/commit/362850f5a94689a4c75e3188bf6de826c3b012b2",
+        "https://github.com/nautobot/nautobot/commit/54abe23331b6c3d0d82bf1b028c679b1d200920d",
+        "https://github.com/nautobot/nautobot/pull/4832",
+        "https://github.com/nautobot/nautobot/pull/4833",
+        "https://github.com/nautobot/nautobot/security/advisories/GHSA-cf9f-wmhp-v4pr"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:networktocode:nautobot:*:*:*:*:*:*:*:*",
+          "vendor": "networktocode",
+          "product": "nautobot",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.6.6"
+        },
+        {
+          "criteria": "cpe:2.3:a:networktocode:nautobot:*:*:*:*:*:*:*:*",
+          "vendor": "networktocode",
+          "product": "nautobot",
+          "versionStartIncluding": "2.0.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.0.5"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-49277",
+      "published": "2023-12-01T21:15:08.857",
+      "lastModified": "2026-06-17T06:35:44.803",
+      "description": "dpaste is an open source pastebin application written in Python using the Django framework. A security vulnerability has been identified in the expires parameter of the dpaste API, allowing for a POST Reflected XSS attack. This vulnerability can be exploited by an attacker to execute arbitrary JavaScript code in the context of a user's browser, potentially leading to unauthorized access, data theft, or other malicious activities. Users are strongly advised to upgrade to dpaste release v3.8 or later versions, as dpaste versions older than v3.8 are susceptible to the identified security vulnerability. No known workarounds have been identified, and applying the patch is the most effective way to remediate the vulnerability.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/DarrenOfficial/dpaste/commit/44a666a79b3b29ed4f340600bfcf55113bfb7086",
+        "https://github.com/DarrenOfficial/dpaste/security/advisories/GHSA-r8j9-5cj7-cv39",
+        "https://github.com/DarrenOfficial/dpaste/commit/44a666a79b3b29ed4f340600bfcf55113bfb7086",
+        "https://github.com/DarrenOfficial/dpaste/security/advisories/GHSA-r8j9-5cj7-cv39"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:darrennathanael:dpaste:*:*:*:*:*:*:*:*",
+          "vendor": "darrennathanael",
+          "product": "dpaste",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "3.8"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2023-47115",
+      "published": "2024-01-23T23:15:08.100",
+      "lastModified": "2026-06-17T06:32:10.937",
+      "description": "Label Studio is an a popular open source data labeling tool. Versions prior to 1.9.2 have a cross-site scripting (XSS) vulnerability that could be exploited when an authenticated user uploads a crafted image file for their avatar that gets rendered as a HTML file on the website. Executing arbitrary JavaScript could result in an attacker performing malicious actions on Label Studio users if they visit the crafted avatar image. For an example, an attacker can craft a JavaScript payload that adds a new Django Super Administrator user if a Django administrator visits the image.\n\nThe file `users/functions.py` lines 18-49 show that the only verification check is that the file is an image by extracting the dimensions from the file. Label Studio serves avatar images using Django's built-in `serve` view, which is not secure for production use according to Django's documentation. The issue with the Django `serve` view is that it determines the `Content-Type` of the response by the file extension in the URL path. Therefore, an attacker can upload an image that contains malicious HTML code and name the file with a `.html` extension to be rendered as a HTML page. The only file extension validation is performed on the client-side, which can be easily bypassed.\n\nVersion 1.9.2 fixes this issue. Other remediation strategies include validating the file extension on the server side, not in client-side code; removing the use of Django's `serve` view and implement a secure controller for viewing uploaded avatar images; saving file content in the database rather than on the filesystem to mitigate against other file related vulnerabilities; and avoiding trusting user controlled inputs.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79",
+        "CWE-79"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/4.2/ref/views/#serving-files-in-development",
+        "https://github.com/HumanSignal/label-studio/blob/1.8.2/label_studio/users/functions.py#L18-L49",
+        "https://github.com/HumanSignal/label-studio/blob/1.8.2/label_studio/users/urls.py#L25-L26",
+        "https://github.com/HumanSignal/label-studio/commit/a7a71e594f32ec4af8f3f800d5ccb8662e275da3",
+        "https://github.com/HumanSignal/label-studio/security/advisories/GHSA-q68h-xwq5-mm7x",
+        "https://docs.djangoproject.com/en/4.2/ref/views/#serving-files-in-development",
+        "https://github.com/HumanSignal/label-studio/blob/1.8.2/label_studio/users/functions.py#L18-L49",
+        "https://github.com/HumanSignal/label-studio/blob/1.8.2/label_studio/users/urls.py#L25-L26",
+        "https://github.com/HumanSignal/label-studio/commit/a7a71e594f32ec4af8f3f800d5ccb8662e275da3",
+        "https://github.com/HumanSignal/label-studio/security/advisories/GHSA-q68h-xwq5-mm7x"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:humansignal:label_studio:*:*:*:*:*:*:*:*",
+          "vendor": "humansignal",
+          "product": "label_studio",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.9.2"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-26164",
+      "published": "2024-03-12T17:15:55.643",
+      "lastModified": "2026-06-17T07:17:14.463",
+      "description": "Microsoft Django Backend for SQL Server Remote Code Execution Vulnerability",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-20"
+      ],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-26164",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-26164"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:microsoft:django_backend:*:*:*:*:*:sql_server:*:*",
+          "vendor": "microsoft",
+          "product": "django_backend",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.4.1"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-32979",
+      "published": "2024-05-01T11:15:47.407",
+      "lastModified": "2026-06-17T07:30:48.687",
+      "description": "Nautobot is a Network Source of Truth and Network Automation Platform built as a web application atop the Django Python framework with a PostgreSQL or MySQL database. It was discovered that due to improper handling and escaping of user-provided query parameters, a maliciously crafted Nautobot URL could potentially be used to execute a Reflected Cross-Site Scripting (Reflected XSS) attack against users. All filterable object-list views in Nautobot are vulnerable. This issue has been fixed in Nautobot versions 1.6.20 and 2.2.3. There are no known workarounds for this vulnerability.\n",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/nautobot/nautobot/commit/42440ebd9b381534ad89d62420ebea00d703d64e",
+        "https://github.com/nautobot/nautobot/pull/5646",
+        "https://github.com/nautobot/nautobot/pull/5647",
+        "https://github.com/nautobot/nautobot/security/advisories/GHSA-jxgr-gcj5-cqqg",
+        "https://github.com/nautobot/nautobot/commit/42440ebd9b381534ad89d62420ebea00d703d64e",
+        "https://github.com/nautobot/nautobot/pull/5646",
+        "https://github.com/nautobot/nautobot/pull/5647",
+        "https://github.com/nautobot/nautobot/security/advisories/GHSA-jxgr-gcj5-cqqg"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:networktocode:nautobot:*:*:*:*:*:*:*:*",
+          "vendor": "networktocode",
+          "product": "nautobot",
+          "versionStartIncluding": "1.5.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.6.20"
+        },
+        {
+          "criteria": "cpe:2.3:a:networktocode:nautobot:*:*:*:*:*:*:*:*",
+          "vendor": "networktocode",
+          "product": "nautobot",
+          "versionStartIncluding": "2.0.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.2.3"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-42005",
+      "published": "2024-08-07T15:15:56.220",
+      "lastModified": "2026-06-17T07:48:37.327",
+      "description": "An issue was discovered in Django 5.0 before 5.0.8 and 4.2 before 4.2.15. QuerySet.values() and values_list() methods on models with a JSONField are subject to SQL injection in column aliases via a crafted JSON object key as a passed *arg.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89",
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/forum/#%21forum/django-announce",
+        "https://www.djangoproject.com/weblog/2024/aug/06/security-releases/",
+        "https://security.netapp.com/advisory/ntap-20240905-0007/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.2.15"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.0.8"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-47082",
+      "published": "2024-09-25T18:15:05.417",
+      "lastModified": "2026-06-17T07:56:30.803",
+      "description": "Strawberry GraphQL is a library for creating GraphQL APIs. Prior to version 0.243.0, multipart file upload support as defined in the GraphQL multipart request specification was enabled by default in all Strawberry HTTP view integrations. This made all Strawberry HTTP view integrations vulnerable to cross-site request forgery (CSRF) attacks if users did not explicitly enable CSRF preventing security mechanism for their servers. Additionally, the Django HTTP view integration, in particular, had an exemption for Django's built-in CSRF protection (i.e., the `CsrfViewMiddleware` middleware) by default. In affect, all Strawberry integrations were vulnerable to CSRF attacks by default. Version `v0.243.0` is the first `strawberry-graphql` including a patch.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-352"
+      ],
+      "references": [
+        "https://github.com/strawberry-graphql/strawberry/commit/37265b230e511480a9ceace492f9f6a484be1387",
+        "https://github.com/strawberry-graphql/strawberry/security/advisories/GHSA-79gp-q4wv-33fr",
+        "https://strawberry.rocks/docs/breaking-changes/0.243.0"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:strawberryrocks:strawberry:*:*:*:*:*:*:*:*",
+          "vendor": "strawberryrocks",
+          "product": "strawberry",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "0.243.0"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2024-53908",
+      "published": "2024-12-06T12:15:18.583",
+      "lastModified": "2026-06-17T08:09:28.870",
+      "description": "An issue was discovered in Django 5.1 before 5.1.4, 5.0 before 5.0.10, and 4.2 before 4.2.17. Direct usage of the django.db.models.fields.json.HasKey lookup, when an Oracle database is used, is subject to SQL injection if untrusted data is used as an lhs value. (Applications that use the jsonfield.has_key lookup via __ are unaffected.)",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.openwall.com/lists/oss-security/2024/12/04/3"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.2.17"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.0.10"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.1",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.1.4"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-48383",
+      "published": "2025-05-27T15:15:35.143",
+      "lastModified": "2026-06-17T09:29:35.037",
+      "description": "Django-Select2 is a Django integration for Select2. Prior to version 8.4.1, instances of HeavySelect2Mixin subclasses like the ModelSelect2MultipleWidget and ModelSelect2Widget can leak secret access tokens across requests. This can allow users to access restricted query sets and restricted data. This issue has been patched in version 8.4.1.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-402",
+        "CWE-918"
+      ],
+      "references": [
+        "https://github.com/codingjoe/django-select2/commit/e5f41e6edba004d35f94915ff5e2559f44853412",
+        "https://github.com/codingjoe/django-select2/security/advisories/GHSA-wjrh-hj83-3wh7"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2025-57833",
+      "published": "2025-09-03T21:15:32.850",
+      "lastModified": "2026-06-17T09:43:30.480",
+      "description": "An issue was discovered in Django 4.2 before 4.2.24, 5.1 before 5.1.12, and 5.2 before 5.2.6. FilteredRelation is subject to SQL injection in column aliases, using a suitably crafted dictionary, with dictionary expansion, as the **kwargs passed QuerySet.annotate() or QuerySet.alias().",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://medium.com/@EyalSec/django-unauthenticated-0-click-rce-and-sql-injection-using-default-configuration-059964f3f898",
+        "https://www.djangoproject.com/weblog/2025/sep/03/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2025/09/03/3",
+        "https://lists.debian.org/debian-lts-announce/2025/09/msg00017.html"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.2.24"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.1",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.1.12"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.2.6"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-59681",
+      "published": "2025-10-01T19:15:36.487",
+      "lastModified": "2026-10-12T15:10:00.207",
+      "description": "An issue was discovered in Django 4.2 before 4.2.25, 5.1 before 5.1.13, and 5.2 before 5.2.7. QuerySet.annotate(), QuerySet.alias(), QuerySet.aggregate(), and QuerySet.extra() are subject to SQL injection in column aliases, when using a suitably crafted dictionary, with dictionary expansion, as the **kwargs passed to these methods (on MySQL and MariaDB).",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2025/oct/01/security-releases/",
+        "http://www.openwall.com/lists/oss-security/2025/10/01/3"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.2.25"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.1",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.1.13"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.2.7"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-64459",
+      "published": "2025-11-05T15:15:41.080",
+      "lastModified": "2026-06-17T09:54:24.473",
+      "description": "An issue was discovered in 5.1 before 5.1.14, 4.2 before 4.2.26, and 5.2 before 5.2.8.\nThe methods `QuerySet.filter()`, `QuerySet.exclude()`, and `QuerySet.get()`, and the class `Q()`, are subject to SQL injection when using a suitably crafted dictionary, with dictionary expansion, as the `_connector` argument.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank cyberstan for reporting this issue.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2025/nov/05/security-releases/",
+        "https://shivasurya.me/security/django/2025/11/07/django-sql-injection-CVE-2025-64459.html"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.2.26"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.1",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.1.14"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.2.8"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-54306",
+      "published": "2025-12-04T15:15:59.030",
+      "lastModified": "2026-11-04T22:10:00.210",
+      "description": "An issue was discovered in the Thermo Fisher Torrent Suite Django application 5.18.1. A remote code execution vulnerability exists in the network configuration functionality, stemming from insufficient input validation when processing network configuration parameters through administrative endpoints. The application allows administrators to modify the server's network configuration through the Django application. This configuration is processed by Bash scripts (TSsetnoproxy and TSsetproxy) that write user-controlled data directly to environment variables without proper sanitization. After updating environment variables, the scripts execute a source command on /etc/environment; if an attacker injects malicious data into environment variables, this command can enable arbitrary command execution. The vulnerability begins with the /admin/network endpoint, which passes user-supplied form data as arguments to subprocess.Popen calls. The user-supplied input is then used to update environment variables in TSsetnoproxy and TSsetproxy, and finally source $environment is executed.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-20"
+      ],
+      "references": [
+        "https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0026163-Torrent-Suite-5.18-UG.pdf",
+        "https://documents.thermofisher.com/TFS-Assets/CORP/Product-Guides/Ion_OneTouch_2_and_Torrent_Suite_Software.pdf",
+        "https://www.thermofisher.com/us/en/home/life-science/sequencing/next-generation-sequencing/ion-torrent-next-generation-sequencing-workflow/ion-torrent-next-generation-sequencing-data-analysis-workflow/ion-torrent-suite-software.html"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:thermofisher:torrent_suite_software:5.18.1:*:*:*:*:*:*:*",
+          "vendor": "thermofisher",
+          "product": "torrent_suite_software",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2025-54307",
+      "published": "2025-12-04T15:15:59.163",
+      "lastModified": "2026-11-04T22:10:00.210",
+      "description": "An issue was discovered in the Thermo Fisher Torrent Suite Django application 5.18.1. The /configure/plugins/plugin/upload/zip/ and /configure/newupdates/offline/bundle/upload/ endpoints allow low-privilege users to upload ZIP files to the server. The plupload_file_upload function handles these file uploads and constructs the destination file path by using either the name parameter or the uploaded filename, neither of which is properly sanitized. The file extension is extracted by splitting the filename, and a format string is used to construct the final file path, leaving the destination path vulnerable to path traversal. An authenticated attacker with network connectivity can write arbitrary files to the server, enabling remote code execution after overwriting an executable file. An example is the pdflatex executable, which is executed through subprocess.Popen in the write_report_pdf function after requests to a /report/latex/(\\d+).pdf endpoint.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-22"
+      ],
+      "references": [
+        "https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0026163-Torrent-Suite-5.18-UG.pdf",
+        "https://documents.thermofisher.com/TFS-Assets/CORP/Product-Guides/Ion_OneTouch_2_and_Torrent_Suite_Software.pdf",
+        "https://www.thermofisher.com/us/en/home/life-science/sequencing/next-generation-sequencing/ion-torrent-next-generation-sequencing-workflow/ion-torrent-next-generation-sequencing-data-analysis-workflow/ion-torrent-suite-software.html"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:thermofisher:torrent_suite_software:5.18.1:*:*:*:*:*:*:*",
+          "vendor": "thermofisher",
+          "product": "torrent_suite_software",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-1207",
+      "published": "2026-02-03T15:16:13.433",
+      "lastModified": "2026-07-15T02:18:13.400",
+      "description": "An issue was discovered in 6.0 before 6.0.2, 5.2 before 5.2.11, and 4.2 before 4.2.28.\nRaster lookups on ``RasterField`` (only implemented on PostGIS) allows remote attackers to inject SQL via the band index parameter.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank Tarek Nakkouch for reporting this issue.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89",
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/feb/03/security-releases/",
+        "https://access.redhat.com/errata/RHSA-2026:14835",
+        "https://access.redhat.com/errata/RHSA-2026:2694",
+        "https://access.redhat.com/errata/RHSA-2026:3958",
+        "https://access.redhat.com/errata/RHSA-2026:3959",
+        "https://access.redhat.com/errata/RHSA-2026:3960",
+        "https://access.redhat.com/errata/RHSA-2026:3962",
+        "https://access.redhat.com/errata/RHSA-2026:5970",
+        "https://access.redhat.com/errata/RHSA-2026:5971",
+        "https://access.redhat.com/errata/RHSA-2026:6291",
+        "https://access.redhat.com/security/cve/CVE-2026-1207",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2436338",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-1207.json"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.2.28"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.2.11"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "6.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "6.0.2"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-1287",
+      "published": "2026-02-03T15:16:13.703",
+      "lastModified": "2026-07-15T02:18:14.037",
+      "description": "An issue was discovered in 6.0 before 6.0.2, 5.2 before 5.2.11, and 4.2 before 4.2.28.\n`FilteredRelation` is subject to SQL injection in column aliases via control characters, using a suitably crafted dictionary, with dictionary expansion, as the `**kwargs` passed to `QuerySet` methods `annotate()`, `aggregate()`, `extra()`, `values()`, `values_list()`, and `alias()`.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank Solomon Kebede for reporting this issue.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89",
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/feb/03/security-releases/",
+        "https://access.redhat.com/errata/RHSA-2026:14835",
+        "https://access.redhat.com/errata/RHSA-2026:2694",
+        "https://access.redhat.com/errata/RHSA-2026:3958",
+        "https://access.redhat.com/errata/RHSA-2026:3959",
+        "https://access.redhat.com/errata/RHSA-2026:3960",
+        "https://access.redhat.com/errata/RHSA-2026:3962",
+        "https://access.redhat.com/errata/RHSA-2026:5970",
+        "https://access.redhat.com/errata/RHSA-2026:5971",
+        "https://access.redhat.com/errata/RHSA-2026:6291",
+        "https://access.redhat.com/security/cve/CVE-2026-1287",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2436339",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-1287.json"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.2.28"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.2.11"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "6.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "6.0.2"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-1312",
+      "published": "2026-02-03T15:16:13.833",
+      "lastModified": "2026-07-15T02:18:14.380",
+      "description": "An issue was discovered in 6.0 before 6.0.2, 5.2 before 5.2.11, and 4.2 before 4.2.28.\n`.QuerySet.order_by()` is subject to SQL injection in column aliases containing periods when the same alias is, using a suitably crafted dictionary, with dictionary expansion, used in `FilteredRelation`.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank Solomon Kebede for reporting this issue.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89",
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/feb/03/security-releases/",
+        "https://access.redhat.com/errata/RHSA-2026:14835",
+        "https://access.redhat.com/errata/RHSA-2026:2694",
+        "https://access.redhat.com/errata/RHSA-2026:3958",
+        "https://access.redhat.com/errata/RHSA-2026:3959",
+        "https://access.redhat.com/errata/RHSA-2026:3960",
+        "https://access.redhat.com/errata/RHSA-2026:3962",
+        "https://access.redhat.com/errata/RHSA-2026:5970",
+        "https://access.redhat.com/errata/RHSA-2026:5971",
+        "https://access.redhat.com/errata/RHSA-2026:6291",
+        "https://access.redhat.com/security/cve/CVE-2026-1312",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2436342",
+        "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-1312.json"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.2.28"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.2.11"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "6.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "6.0.2"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-2250",
+      "published": "2026-02-11T15:16:17.760",
+      "lastModified": "2026-06-17T10:30:37.927",
+      "description": "The /dbviewer/ web endpoint in METIS WIC devices is exposed without authentication. A remote attacker can access and export the internal telemetry SQLite database containing sensitive operational data. Additionally, the application is configured with debug mode enabled, causing malformed requests to return verbose Django tracebacks that disclose backend source code, local file paths, and system configuration.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-215",
+        "CWE-284"
+      ],
+      "references": [
+        "https://cydome.io/vulnerability-advisory-cve-2026-2250-unauthenticated-data-exfilteration-and-information-disclosure-in-metis-wic-wireless-intelligent-collector",
+        "https://www.metis.tech/"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-30244",
+      "published": "2026-03-06T22:16:01.900",
+      "lastModified": "2026-06-17T10:32:33.267",
+      "description": "Plane is an an open-source project management tool. Prior to version 1.2.2, unauthenticated attackers can enumerate workspace members and extract sensitive information including email addresses, user roles, and internal identifiers. The vulnerability stems from Django REST Framework permission classes being incorrectly configured to allow anonymous access to protected endpoints. This issue has been patched in version 1.2.2.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-200",
+        "CWE-284"
+      ],
+      "references": [
+        "https://github.com/makeplane/plane/releases/tag/v1.2.2",
+        "https://github.com/makeplane/plane/security/advisories/GHSA-87x4-j8vh-p5qf"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:plane:plane:*:*:*:*:*:*:*:*",
+          "vendor": "plane",
+          "product": "plane",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.2.2"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-33153",
+      "published": "2026-03-26T19:17:03.313",
+      "lastModified": "2026-06-17T10:37:02.327",
+      "description": "Tandoor Recipes is an application for managing recipes, planning meals, and building shopping lists. In versions prior to 2.6.0, the Recipe API endpoint exposes a hidden `?debug=true` query parameter that returns the complete raw SQL query being executed, including all table names, column names, JOIN relationships, WHERE conditions (revealing access control logic), and multi-tenant space IDs. This parameter works even when Django's `DEBUG=False` (production mode) and is accessible to any authenticated user regardless of their privilege level. This allows a low-privilege attacker to map the entire database schema and reverse-engineer the authorization model. Version 2.6.0 patches the issue.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://github.com/TandoorRecipes/recipes/releases/tag/2.6.0",
+        "https://github.com/TandoorRecipes/recipes/security/advisories/GHSA-f83r-v3h5-pchf"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:tandoor:recipes:*:*:*:*:*:*:*:*",
+          "vendor": "tandoor",
+          "product": "recipes",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "2.6.0"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-4277",
+      "published": "2026-04-07T15:17:46.500",
+      "lastModified": "2026-10-26T21:10:00.170",
+      "description": "An issue was discovered in 6.0 before 6.0.4, 5.2 before 5.2.13, and 4.2 before 4.2.30.\nAdd permissions on inline model instances were not validated on submission of\r\nforged `POST` data in `GenericInlineModelAdmin`.\nEarlier, unsupported Django series (such as 5.0.x, 4.1.x, and 3.2.x) were not evaluated and may also be affected.\nDjango would like to thank N05ec@LZU-DSLab for reporting this issue.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-862"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/apr/07/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "4.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "4.2.30"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "5.2",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.2.13"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "6.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "6.0.4"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-39362",
+      "published": "2026-04-08T20:16:25.077",
+      "lastModified": "2026-10-06T22:10:00.247",
+      "description": "InvenTree is an Open Source Inventory Management System. Prior to 1.2.7 and 1.3.0, when INVENTREE_DOWNLOAD_FROM_URL is enabled (opt-in), authenticated users can supply remote_image URLs that are fetched server-side via requests.get() with only Django's URLValidator check. There is no validation against private IP ranges or internal hostnames. Redirects are followed (allow_redirects=True), enabling bypass of any URL-format checks. This vulnerability is fixed in 1.2.7 and 1.3.0.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-918"
+      ],
+      "references": [
+        "https://github.com/inventree/InvenTree/security/advisories/GHSA-m9j7-jw3m-fr22"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:inventree_project:inventree:*:*:*:*:*:*:*:*",
+          "vendor": "inventree_project",
+          "product": "inventree",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "1.2.7"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-40316",
+      "published": "2026-04-15T23:16:10.220",
+      "lastModified": "2026-10-26T22:10:00.163",
+      "description": "OWASP BLT is a QA testing and vulnerability disclosure platform that encompasses websites, apps, git repositories, and more. Versions prior to 2.1.1 contain an RCE vulnerability in the .github/workflows/regenerate-migrations.yml workflow. The workflow uses the pull_request_target trigger to run with full GITHUB_TOKEN write permissions, copies attacker-controlled files from untrusted pull requests into the trusted runner workspace via git show, and then executes python manage.py makemigrations, which imports Django model modules including attacker-controlled website/models.py at runtime. Any module-level Python code in the attacker's models.py is executed during import, enabling arbitrary code execution in the privileged CI environment with access to GITHUB_TOKEN and repository secrets. The attack is triggerable by any external contributor who can open a pull request, provided a maintainer applies the regenerate-migrations label, potentially leading to secret exfiltration, repository compromise, and supply chain attacks. A patch for this issue is expected to be released in version 2.1.1.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-94",
+        "CWE-95"
+      ],
+      "references": [
+        "https://github.com/OWASP-BLT/BLT/security/advisories/GHSA-wxm3-64fx-cmx9"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:owasp:owasp_blt:*:*:*:*:*:*:*:*",
+          "vendor": "owasp",
+          "product": "owasp_blt",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": "2.1",
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-6577",
+      "published": "2026-04-19T20:16:28.837",
+      "lastModified": "2026-10-25T23:10:00.167",
+      "description": "A vulnerability was identified in liangliangyy DjangoBlog up to 2.1.0.0. The impacted element is an unknown function of the file owntracks/views.py of the component logtracks Endpoint. The manipulation leads to missing authentication. The attack can be initiated remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-287",
+        "CWE-306"
+      ],
+      "references": [
+        "https://github.com/3em0/cve_repo/blob/main/DjangoBlog/Vuln-2-Unauthenticated-GPS-Data-Injection.md",
+        "https://vuldb.com/submit/790282",
+        "https://vuldb.com/vuln/358212",
+        "https://vuldb.com/vuln/358212/cti"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2025-13030",
+      "published": "2026-04-30T06:16:14.860",
+      "lastModified": "2026-10-14T13:10:00.187",
+      "description": "All versions of the package django-mdeditor are vulnerable to Missing Authentication for Critical Function in the image upload endpoint. An attacker can upload malicious files and achieve arbitrary code execution since this endpoint lacks authentication protection and proper sanitisation of file names.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-306"
+      ],
+      "references": [
+        "https://github.com/pylixm/django-mdeditor/blob/e8dd73fb8571ddff2e7a20a4bfa88c376cc33b62/mdeditor/views.py%23L25",
+        "https://github.com/pylixm/django-mdeditor/commit/3e80f9edcabc5d2fc136b05a501964b8a5e97cfe",
+        "https://github.com/pylixm/django-mdeditor/issues/151",
+        "https://github.com/pylixm/django-mdeditor/pull/185",
+        "https://security.snyk.io/vuln/SNYK-PYTHON-DJANGOMDEDITOR-8630926"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:pylixm:django-mdeditor:*:*:*:*:*:*:*:*",
+          "vendor": "pylixm",
+          "product": "django-mdeditor",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": null
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-41654",
+      "published": "2026-05-07T15:16:07.907",
+      "lastModified": "2026-10-25T23:10:00.167",
+      "description": "Weblate is a web based localization tool. Prior to version 5.17.1, an authenticated user with project.add permission (default on hosted Weblate SaaS and for any user holding an active billing/trial plan) can import a crafted project backup ZIP whose components/<name>.json contains an attacker-chosen repo URL pointing at a private address (e.g. http://127.0.0.1:9999/) or using a non-allow-listed scheme (e.g. file://, git://). Weblate persists the component via Component.objects.bulk_create([component])[0], which bypasses Django's full_clean() and therefore never runs the validate_repo_url validator. The URL is subsequently written verbatim into .git/config by configure_repo(pull=False). This issue has been patched in version 5.17.1.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-20",
+        "CWE-918"
+      ],
+      "references": [
+        "https://github.com/WeblateOrg/weblate/commit/e1eff1f517c1ee315d69581910baaabb724e5ef0",
+        "https://github.com/WeblateOrg/weblate/commit/e4b67a76d95d5165ecb9937f7485fd79223b7f14",
+        "https://github.com/WeblateOrg/weblate/pull/19061",
+        "https://github.com/WeblateOrg/weblate/pull/19062",
+        "https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.17.1",
+        "https://github.com/WeblateOrg/weblate/security/advisories/GHSA-cwcx-382v-8m9g"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:weblate:weblate:*:*:*:*:*:*:*:*",
+          "vendor": "weblate",
+          "product": "weblate",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.17.1"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-42196",
+      "published": "2026-05-12T22:16:34.193",
+      "lastModified": "2026-10-26T14:10:00.130",
+      "description": "django-s3file is a lightweight file upload input for Django and Amazon S3. Prior to 7.0.2, S3FileMiddleware is vulnerable to relative path traversal attacks, where an attacker can use a modified request to escape pre-signed upload locations and have the Django application load files from random locations into request.FILES. Depending on how files are handled, this may lead to confidentiality and integrity issues. This vulnerability is fixed in 7.0.2.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-22",
+        "CWE-26"
+      ],
+      "references": [
+        "https://github.com/codingjoe/django-s3file/security/advisories/GHSA-67qg-7284-2277"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-44847",
+      "published": "2026-05-26T21:16:39.313",
+      "lastModified": "2026-07-24T11:10:00.170",
+      "description": "MaxKB is an open-source AI assistant for enterprise. Prior to 2.9.0, MaxKB's webhook trigger endpoint (/api/trigger/v1/webhook/{trigger_id}) is accessible without authentication. The WebhookAuth class unconditionally returns (None, {}), which Django REST Framework interprets as successful authentication. Combined with optional per-trigger token verification and no backend enforcement of token requirements, any unauthenticated attacker who knows a valid trigger ID can invoke webhook triggers to execute their bound tasks. This vulnerability is fixed in 2.9.0.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-287",
+        "CWE-306"
+      ],
+      "references": [
+        "https://github.com/1Panel-dev/MaxKB/issues/5213",
+        "https://github.com/1Panel-dev/MaxKB/security/advisories/GHSA-r3j3-j58q-rjpp"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-42197",
+      "published": "2026-05-27T20:16:36.260",
+      "lastModified": "2026-10-26T11:10:00.157",
+      "description": "RELATE is a web-based courseware package. Versions prior to commit 555f0efb1c5bd7531c07cd73724d7e566a81f620 have a stored cross-site scripting vulnerability that allows any enrolled student to execute arbitrary JavaScript in an administrator's browser session, potentially leading to full admin account takeover. The `get_user()` method in `ParticipationAdmin` renders user-controlled input using `mark_safe` combined with Python's % string formatting. This bypasses Django\\'s automatic HTML escaping entirely. The value returned by `get_full_name` is derived directly from the `first_name`  and `last_name` fields of the User model. These fields are freely editable by any authenticated user through the profile page (`/profile/`) with no sanitization applied. When an admin views the Participation list in the Django admin panel, the unsanitized value is rendered directly into the HTML response, causing the injected script to execute in the admin's browser. Commit 555f0efb1c5bd7531c07cd73724d7e566a81f620 fixes the issue.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/inducer/relate/blob/550b8c54eb4d5f3e5f6698dcba361bf34d715599/course/admin.py#L347-L368",
+        "https://github.com/inducer/relate/commit/555f0efb1c5bd7531c07cd73724d7e566a81f620",
+        "https://github.com/inducer/relate/security/advisories/GHSA-37xm-vhx8-g6w3"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-54263",
+      "published": "2026-07-01T22:16:49.917",
+      "lastModified": "2026-07-06T16:16:34.860",
+      "description": "Wagtail is an open source content management system built on Django. In versions prior to 7.0.8, 7.3.3 and 7.4.2, reflected cross-site scripting (XSS) vulnerability exists on the dynamic image URL generator view within the Wagtail admin interface. A user with a limited-permission editor account for the Wagtail admin could craft a URL that, when viewed by a user with higher privileges, could perform actions with that user's credentials. The vulnerability is present for all sites, even if they do not enable the dynamic image serve view. The vulnerability is not exploitable by an ordinary site visitor without access to the Wagtail admin. This issue has been fixed in versions 7.0.8, 7.3.3, and 7.4.2.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79"
+      ],
+      "references": [
+        "https://github.com/wagtail/wagtail/security/advisories/GHSA-23m2-mghx-vqmf"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:torchbox:wagtail:*:*:*:*:*:*:*:*",
+          "vendor": "torchbox",
+          "product": "wagtail",
+          "versionStartIncluding": "7.3",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "7.3.3"
+        },
+        {
+          "criteria": "cpe:2.3:a:torchbox:wagtail:*:*:*:*:*:*:*:*",
+          "vendor": "torchbox",
+          "product": "wagtail",
+          "versionStartIncluding": "7.4",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "7.4.2"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-13014",
+      "published": "2026-07-13T10:16:24.913",
+      "lastModified": "2026-10-24T22:10:00.210",
+      "description": "A vulnerability in Thales CERT \"Suspicious\" application =< 1.3.4 allows a remote and unauthenticated attacker to execute arbitrary code and arbitrarily overwrite writable application files—including Python modules, configuration files, cron inputs, and runtime artifacts—leading to a persistent denial of service, the potential compromise of application secrets or integrations, and root-level execution inside the Django application container.\nThis vulnerability has been names \"Matryoshka Mail\".\nThales PSIRT \nacknowledges and thanks\n\nLucien Doustaly (aka wlayzz) for discovering and reporting this issue.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-22",
+        "CWE-73",
+        "CWE-94"
+      ],
+      "references": [
+        "https://github.com/thalesgroup-cert/suspicious/security/advisories/GHSA-x85x-9mrm-wwvp"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-42168",
+      "published": "2026-07-17T20:17:16.410",
+      "lastModified": "2026-07-23T18:28:20.910",
+      "description": "django-pyas2 through 1.2.3 is vulnerable to OS command injection via the cmd_receive and cmd_send fields on the Partner model. These fields are passed directly to os.system() in pyas2/utils.py without sanitization, allowing an authenticated admin user to execute arbitrary commands on the server when an AS2 message is received or sent.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-78"
+      ],
+      "references": [
+        "https://github.com/abhishek-ram/django-pyas2",
+        "https://github.com/abhishek-ram/django-pyas2/releases/tag/v1.2.3",
+        "https://github.com/m4ty-m/vulnerability-research/tree/main/CVE-2026-42168"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-15307",
+      "published": "2026-08-04T17:16:46.127",
+      "lastModified": "2026-10-24T16:10:00.153",
+      "description": "An issue was discovered in Django 5.2 before 5.2.17 and 6.0 before 6.0.8.\nGeoDjango spatial lookups optimistically parse the right-hand-side value as a raster by passing it to the `django.contrib.gis.gdal.GDALRaster` constructor. Any value used in a spatial lookup against a `GeometryField` or `RasterField` reaches this constructor, including untrusted input, for example a spatial-field filter submitted through the Django admin changelist query string by a staff user with view permission. A `dict`, or a `str` holding its JSON representation, is opened in write mode regardless of the constructor's `write=False` default, allowing a file with an attacker-chosen name and contents to be written through a file-backed GDAL driver. Any other `str` is treated as a datasource, allowing an outbound network request through a GDAL virtual filesystem handler. Writing a file to a location later imported by the application can result in remote code execution.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for reporting this issue.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-73",
+        "CWE-918"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://github.com/django/django/commit/115ffd0463a765ab1cc93de18e94b5459b8a300e",
+        "https://github.com/django/django/commit/208f80cb682868b584ed0a78f23e4ba6304212aa",
+        "https://github.com/django/django/commit/39b3e2d0c743a338def6c473086ebc06865e86b6",
+        "https://github.com/django/django/commit/f1949c1f9758947ade984c895ff16bef46f56520",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/aug/04/security-releases/"
+      ],
+      "cpe_rules": [
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": null,
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "5.2.17"
+        },
+        {
+          "criteria": "cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*",
+          "vendor": "djangoproject",
+          "product": "django",
+          "versionStartIncluding": "6.0",
+          "versionStartExcluding": null,
+          "versionEndIncluding": null,
+          "versionEndExcluding": "6.0.8"
+        }
+      ]
+    },
+    {
+      "cve_id": "CVE-2026-12564",
+      "published": "2026-08-18T16:17:01.917",
+      "lastModified": "2026-11-04T22:17:57.103",
+      "description": "A flaw was found in the AAP Controller's HashiCorp Vault credential plugin. The kubernetes_auth() function in awx_plugins/credentials/hashivault.py reads the controller pod's Kubernetes service account token and sends it to an attacker-controlled URL when a HashiCorp Vault Secret Lookup credential with kubernetes_role authentication is tested. An authenticated attacker with credential-creation privileges can exfiltrate the service account token, gaining Kubernetes API access to the control plane namespaces with full pod CRUD and secret read permissions, including database credentials and the Django SECRET_KEY.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-918"
+      ],
+      "references": [
+        "https://access.redhat.com/errata/RHSA-2026:67279",
+        "https://access.redhat.com/errata/RHSA-2026:71113",
+        "https://access.redhat.com/errata/RHSA-2026:71114",
+        "https://access.redhat.com/errata/RHSA-2026:71115",
+        "https://access.redhat.com/errata/RHSA-2026:71179",
+        "https://access.redhat.com/security/cve/CVE-2026-12564",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2490556"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-55571",
+      "published": "2026-08-25T17:17:32.547",
+      "lastModified": "2026-09-09T21:07:31.353",
+      "description": "djust provides Phoenix LiveView-style reactive server-side rendering for Django with Rust-powered performance. Prior to 1.0.4, LiveViewConsumer.handle_mount sends a `{\"type\":\"navigate\",\"to\":...}` frame when login_required, permission_required, or a redirecting on_mount hook denies a LiveView mount, but returns without closing the WebSocket or clearing self.view_instance. A browser follows the redirect, but a raw WebSocket client can ignore it and retain the mounted socket. Because LiveViewConsumer.handle_event does not recheck authentication or authorization, the client can send `{\"type\":\"event\",...}` frames that invoke @event_handler methods without an authenticated session, including through handle_live_redirect_mount, enabling unauthorized sensitive reads or mutations. This issue is fixed in version 1.0.4.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-285",
+        "CWE-306"
+      ],
+      "references": [
+        "https://github.com/djust-org/djust/commit/1ae8aa9246b80477de7ddc4d90319a3b267bef04",
+        "https://github.com/djust-org/djust/pull/1780",
+        "https://github.com/djust-org/djust/releases/tag/v1.0.4",
+        "https://github.com/djust-org/djust/security/advisories/GHSA-xx4j-w367-7247",
+        "https://github.com/djust-org/djust/security/advisories/GHSA-xx4j-w367-7247"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-61590",
+      "published": "2026-09-16T14:17:06.670",
+      "lastModified": "2026-09-30T17:51:56.193",
+      "description": "djust provides Phoenix LiveView-style reactive server-side rendering for Django with Rust-powered performance. Prior to version 1.0.7, djust's observability endpoints expose live view/session state and a remote method-invocation surface (`eval_handler`). The localhost restriction was an opt-in middleware that the documented setup omits; the views themselves enforced only `DEBUG`. In the misconfigured-but-documented scenario (DEBUG on, middleware not installed) a non-localhost client could read live application state and invoke handlers remotely. This issue is fixed in djust 1.0.7. The localhost restriction is enforced in-view on every observability endpoint (no longer dependent on a separately-installed middleware), and `eval_handler` is restricted; gated requests receive a non-disclosing response. As a workaround, ensure `DEBUG=False` in production, and do not expose the observability endpoints to untrusted networks.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-306",
+        "CWE-668"
+      ],
+      "references": [
+        "https://github.com/djust-org/djust/releases/tag/v1.0.7",
+        "https://github.com/djust-org/djust/security/advisories/GHSA-8g2f-g3gq-5rjv"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-61593",
+      "published": "2026-09-16T16:17:13.943",
+      "lastModified": "2026-09-30T17:51:56.193",
+      "description": "djust provides Phoenix LiveView-style reactive server-side rendering for Django with Rust-powered performance. Prior to version 1.0.7, the SSE client→server POST endpoints are `@csrf_exempt` and the SSE GET stream endpoint had no Origin check, so a cross-origin page could drive a victim-cookie-authenticated SSE session: force the victim's browser to GET the stream URL (which creates and mounts a LiveView as the victim) and POST to the message endpoint with `credentials: include` to fire state-changing event handlers as the victim. The URL `session_id` is client-chosen (validated only for UUID *format*), so it is not a CSRF token, and a JSON body sent as `text/plain` is a CORS simple request with no preflight. The issue is fixed in 1.0.7. All three SSE endpoints validate the request `Origin` against `ALLOWED_HOSTS` (mirroring the WebSocket CSWSH defense) and reject cross-origin requests with 403; the POST endpoints additionally require `Content-Type: application/json` (415 otherwise), closing the `text/plain` simple-request bypass. As a workaround, disable the SSE transport, or front it with a proxy that enforces an Origin allowlist.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-352"
+      ],
+      "references": [
+        "https://github.com/djust-org/djust/releases/tag/v1.0.7",
+        "https://github.com/djust-org/djust/security/advisories/GHSA-pg97-jvmf-qfvc"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-61595",
+      "published": "2026-09-16T16:17:14.080",
+      "lastModified": "2026-09-30T17:51:56.193",
+      "description": "djust provides Phoenix LiveView-style reactive server-side rendering for Django with Rust-powered performance. Prior to version 1.0.7, `djust.tenants` isolation was enforced only on the HTTP path. The current tenant was stored in `threading.local()` and set exclusively by the HTTP-only `TenantMiddleware`, so on the live (WebSocket/SSE) path `get_current_tenant()` was always `None` during mount and every event handler — and the tenant-aware `QuerySet` manager failed OPEN (returned the unfiltered queryset, ignoring `STRICT_MODE`), disclosing every tenant's rows to whoever held the socket. `threading.local` was additionally shared across connections on the `sync_to_async` executor thread. This issue is fixed in djust 1.0.7. Tenant storage moved to a `contextvars.ContextVar` (per async task); the resolved tenant is bound around WS/SSE mount and every dispatch; both managers scope the base queryset once and fail CLOSED (`.none()` under the default `STRICT_MODE`); and system check S006 warns when `STRICT_MODE=False`. No known workarounds are available on the live path.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-636",
+        "CWE-862"
+      ],
+      "references": [
+        "https://github.com/djust-org/djust/releases/tag/v1.0.7",
+        "https://github.com/djust-org/djust/security/advisories/GHSA-3492-cvg7-9mr2"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-61592",
+      "published": "2026-09-16T22:17:02.900",
+      "lastModified": "2026-09-30T17:51:56.193",
+      "description": "djust provides Phoenix LiveView-style reactive server-side rendering for Django with Rust-powered performance. Prior to version 1.0.7, SSE sessions were keyed solely by a client-chosen `session_id` with no binding to the authenticated user — a control the WebSocket transport has but that was dropped on SSE. An attacker who learns (or a victim who leaks) a `session_id` could connect to the message endpoint and dispatch event handlers that execute with the victim's identity and state. This is fixed in djust 1.0.7. Each SSE session is bound to its owning principal at creation and cross-principal access is rejected; SSE session creation is additionally capped per principal. As a workaround, disable the SSE transport.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-384",
+        "CWE-639",
+        "CWE-862"
+      ],
+      "references": [
+        "https://github.com/djust-org/djust/releases/tag/v1.0.7",
+        "https://github.com/djust-org/djust/security/advisories/GHSA-f795-p5jw-j6g2"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-61594",
+      "published": "2026-09-16T22:17:03.047",
+      "lastModified": "2026-09-30T17:51:56.193",
+      "description": "djust provides Phoenix LiveView-style reactive server-side rendering for Django with Rust-powered performance. Prior to version 1.0.7, the live (WebSocket) transport authorizes a mount via `check_view_auth`, not Django's `View.dispatch()` chain. As a result, standard Django authorization — `LoginRequiredMixin`, `PermissionRequiredMixin`, `UserPassesTestMixin`, `@method_decorator(login_required, name=\"dispatch\")`, and custom `dispatch()` guards — and the djust admin extension's staff gate (applied only in the HTTP `as_view` wrapper) were enforced on the initial HTTP GET but silently bypassed over WebSocket, where all events and state flow. An anonymous or under-privileged client could open a WebSocket and mount such a view — including admin list/create/change/delete — and dispatch its handlers. This is fixed in djust 1.0.7. `check_view_auth` now honors the Django `AccessMixin` family on every transport; a new system check S004 fails loud at startup on auth patterns the runtime cannot safely replay (decorator/overridden-`dispatch` forms); and the admin base mixin declares `login_required = True` + an active-staff `check_permissions` gate. As a workaround, gate views using djust's `login_required` / `permission_required` / `check_permissions` attributes (honored on all transports) rather than HTTP-only mixins/decorators.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-306",
+        "CWE-862"
+      ],
+      "references": [
+        "https://github.com/djust-org/djust/releases/tag/v1.0.7",
+        "https://github.com/djust-org/djust/security/advisories/GHSA-xhhm-f6hp-2qwj"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-61596",
+      "published": "2026-09-16T23:16:53.860",
+      "lastModified": "2026-09-30T17:51:56.193",
+      "description": "djust provides Phoenix LiveView-style reactive server-side rendering for Django with Rust-powered performance. Prior to version 1.0.7, djust's per-object authorization (`get_object` + `has_object_permission`, ADR-017) was enforced on the WebSocket mount and event paths but not on three other render entry points: (a) the initial HTTP GET render, (b) SPA `url_change` navigation, and (c) `{% live_render %}` embedded child views. An authenticated user could therefore view (and on some paths act on) an object they are not authorized for by loading the page directly, navigating to it via SPA url-change, or composing it as an embedded child — a classic IDOR / broken object-level access control on object-scoped views. This is fixed in djust 1.0.7. All render entry points now route through a shared `enforce_object_permission` chokepoint: HTTP GET returns 403, `url_change` emits a `permission_denied` frame and skips the render, and `{% live_render %}` (eager + lazy) refuses the embed. Views without a custom `get_object` are unaffected (no-op). No reliable workaround short of upgrading. Do not expose object-scoped views through the HTTP-GET / url_change / live_render paths until patched.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-639",
+        "CWE-862"
+      ],
+      "references": [
+        "https://github.com/djust-org/djust/releases/tag/v1.0.7",
+        "https://github.com/djust-org/djust/security/advisories/GHSA-c7c5-5j6r-q957"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-93455",
+      "published": "2026-09-18T02:17:08.960",
+      "lastModified": "2026-09-22T20:53:07.383",
+      "description": "django-page-cms through 2.0.13 fails to properly validate page permissions in admin helper views, allowing any staff account to read arbitrary page content and stored media paths. Attackers with low-privilege staff credentials can enumerate content identifiers and access unpublished drafts, page listings, and file paths without proper authorization checks.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-862"
+      ],
+      "references": [
+        "https://github.com/batiste/django-page-cms",
+        "https://github.com/batiste/django-page-cms/blob/bc4cbe6c187d2d4573289c5695ce8dec0556994d/pages/admin/views.py#L174-L178",
+        "https://github.com/batiste/django-page-cms/blob/bc4cbe6c187d2d4573289c5695ce8dec0556994d/pages/admin/views.py#L226-L229",
+        "https://github.com/batiste/django-page-cms/blob/bc4cbe6c187d2d4573289c5695ce8dec0556994d/pages/admin/views.py#L35-L36",
+        "https://github.com/batiste/django-page-cms/issues/244",
+        "https://www.vulncheck.com/advisories/django-page-cms-through-2.0.13-unauthorized-content-access-via-staff-account"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-93456",
+      "published": "2026-09-18T02:17:09.113",
+      "lastModified": "2026-09-22T20:53:07.383",
+      "description": "django-page-cms through 2.0.13 exempts five admin mutation views from CSRF protection in pages/admin/views.py, allowing attackers to forge requests that modify page content. Signed-in editors visiting a malicious page can be tricked into storing unescaped content that renders to all visitors, enabling stored cross-site scripting attacks.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-352"
+      ],
+      "references": [
+        "https://github.com/batiste/django-page-cms",
+        "https://github.com/batiste/django-page-cms/blob/bc4cbe6c187d2d4573289c5695ce8dec0556994d/pages/admin/views.py#L51-L53",
+        "https://github.com/batiste/django-page-cms/blob/bc4cbe6c187d2d4573289c5695ce8dec0556994d/pages/placeholders.py#L238-L241",
+        "https://github.com/batiste/django-page-cms/issues/244",
+        "https://www.vulncheck.com/advisories/django-page-cms-through-2.0.13-csrf-via-admin-mutation-views"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-104073",
+      "published": "2026-10-06T19:17:40.143",
+      "lastModified": "2026-10-07T15:16:58.313",
+      "description": "NetBox versions 2.9.5 before 4.7.0 contain a server-side template injection vulnerability that allows a low-privileged user with the \"Can add custom links\" permission to steal session cookies and API tokens of other users by exposing the raw Django HttpRequest object to the Jinja2 template context. Attackers can craft a custom link template embedding request.COOKIES['sessionid'] or a user's API token into an img src URL, which bypasses the clean_html sanitizer and auto-exfiltrates the victim's credentials to an attacker-controlled host when a privileged user views the object, enabling full account takeover.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-79",
+        "CWE-668"
+      ],
+      "references": [
+        "https://github.com/netbox-community/netbox/issues/22607",
+        "https://github.com/netbox-community/netbox/pull/22616",
+        "https://github.com/netbox-community/netbox/releases#release-v4.7.0",
+        "https://www.vulncheck.com/advisories/netbox-session-hijacking-via-custom-links"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-100169",
+      "published": "2026-10-14T16:17:28.350",
+      "lastModified": "2026-10-16T19:56:15.773",
+      "description": "Improper Authentication in the social account linking path of the Prowler API in Prowler from 5.4.0 before 5.35.0 allows a remote unauthenticated attacker to obtain persistent access to the account of a user who has not yet registered, because ProwlerSocialAccountAdapter.pre_social_login() in api/src/backend/api/adapters.py links a Google or GitHub login to any existing local account that has the same email address as the one returned by the provider, without requiring that the address has been verified by the provider or on the existing account, and without any other check that both accounts belong to the same person. Self registration is open and the new account is usable at once, because UserViewSet.get_permissions() in api/src/backend/api/v1/views.py grants AllowAny to the create action, ACCOUNT_EMAIL_VERIFICATION is set to none in api/src/backend/config/settings/social_login.py, and the Django ModelBackend checks only the password and is_active, not the django-allauth EmailAddress record. An attacker who registers an email address before its owner keeps the password set at registration after the link is made, because sociallogin.connect() does not reset the password and does not disable the existing account, and the owner who later signs in with Google or GitHub is logged into the attacker's account. django-allauth makes the same email based link on its own, because SOCIALACCOUNT_EMAIL_AUTHENTICATION and SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT are both set to True in the same settings module. This gives the attacker the cloud provider credentials, scan findings and tenant memberships held in the account.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-287"
+      ],
+      "references": [
+        "https://github.com/prowler-cloud/prowler/commit/0f31f1a3c2daa05b4d77a78f451e3fbfb3fe3411",
+        "https://github.com/prowler-cloud/prowler/pull/12013",
+        "https://github.com/prowler-cloud/prowler/releases/tag/5.35.0",
+        "https://github.com/prowler-cloud/prowler/security/advisories/GHSA-h8m9-jgf8-vwvp",
+        "https://secur0.com/en/cna/cve-list/cve-2026-100169-prowler-account-pre-hijacking"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-122224",
+      "published": "2026-11-04T21:18:10.547",
+      "lastModified": "2026-11-09T17:17:21.490",
+      "description": "WebVirtCloud through commit bb920b0 contains a missing authorization vulnerability that allows low-privileged authenticated users to reach MigrateViewSet and CreateInstanceViewSet because no permission_classes are declared, so Django REST Framework defaults to AllowAny. Attackers can send requests to /api/v1/migrate/ or the compute instance create endpoint to migrate or undefine other users' virtual machines and create volumes and domains on any compute host.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-862"
+      ],
+      "references": [
+        "https://github.com/catborise/webvirtcloud/commit/1227674d8f5a5230e5c654267773aca4ebc5c717",
+        "https://github.com/retspen/webvirtcloud",
+        "https://github.com/retspen/webvirtcloud/blob/bb920b0a7ffdf00c09e994dc2e45f05bc9ec1bb3/instances/api/viewsets.py#L125-L162",
+        "https://github.com/retspen/webvirtcloud/blob/bb920b0a7ffdf00c09e994dc2e45f05bc9ec1bb3/instances/api/viewsets.py#L174-L183",
+        "https://github.com/retspen/webvirtcloud/issues/689",
+        "https://hackmd.io/@hieuPenguinnn/webvirtcloud-api-missing-authz-migrate-create",
+        "https://www.vulncheck.com/advisories/webvirtcloud-through-commit-bb920b0-missing-authorization-in-rest-api-migrate-and-create-endpoints"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-124318",
+      "published": "2026-11-07T15:17:16.270",
+      "lastModified": "2026-11-12T21:36:06.743",
+      "description": "Treeio through 2.0 contains an insecure deserialization vulnerability in UpdateRecord.get_format_strings and ModuleSetting.loads that allows staff users to execute code via unverified pickle data. Attackers can store a crafted base64 pickle payload in an UpdateRecord format_strings field through the Django admin, executing Python code as the web server user when news feeds render.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-502"
+      ],
+      "references": [
+        "https://github.com/treeio/treeio",
+        "https://github.com/treeio/treeio/blob/bae3115f4015aad2cbc5ab45572232ceec990495/treeio/core/models.py#L1101-L1109",
+        "https://github.com/treeio/treeio/blob/bae3115f4015aad2cbc5ab45572232ceec990495/treeio/core/models.py#L1265-L1273",
+        "https://github.com/treeio/treeio/issues/165",
+        "https://www.vulncheck.com/advisories/treeio-through-2.0-insecure-deserialization-rce-via-admin-editable-pickle-fields"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-130082",
+      "published": "2026-11-16T22:18:24.030",
+      "lastModified": "2026-12-08T16:18:49.300",
+      "description": "django-tenants 3.4.8 before 4.0.1 contains an SQL injection vulnerability in its PostgreSQL backend that allows attackers to inject SQL through unescaped tenant schema names. Attackers who can choose or influence a schema name can supply quote characters that are interpolated into SET search_path and CREATE, DROP or ALTER SCHEMA statements, letting them read other tenants' data or run SQL as the application's database user.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://github.com/django-tenants/django-tenants/blob/v4.0.0/django_tenants/postgresql_backend/base.py#L208-L213",
+        "https://github.com/django-tenants/django-tenants/blob/v4.0.0/django_tenants/postgresql_backend/base.py#L46",
+        "https://github.com/django-tenants/django-tenants/commit/46d89c0fccc820f88657e6ec152ba855072571ff",
+        "https://github.com/django-tenants/django-tenants/releases/tag/v4.0.1",
+        "https://github.com/django-tenants/django-tenants/security/advisories/GHSA-693j-7v9f-x7pw",
+        "https://www.vulncheck.com/advisories/django-tenants-3.4.8-before-4.0.1-sql-injection-via-unescaped-schema-name"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-59988",
+      "published": "2026-11-19T17:18:58.550",
+      "lastModified": "2026-11-20T22:17:51.047",
+      "description": "django-docutils provides reStructuredText support for Django. Prior to 0.30.0, public rendering paths including publish_doctree, publish_html_from_source, publish_html_from_doctree, publish_parts_from_doctree, the {% rst %} template tag, the rst template filter, DocutilsTemplates, and DocutilsView pass lower-trust reStructuredText to Docutils without disabling file_insertion_enabled, raw_enabled, ambient docutils.conf processing, or unsafe URI schemes and without consistently sanitizing doctrees. An attacker who can influence rendered reStructuredText can use include or csv-table directives to read local files or cause server-side URL requests, or use raw HTML and unsafe URI output to inject stored script-capable content. Applications that render only trusted static reStructuredText are not affected unless attackers can influence it. This issue is fixed in version 0.30.0.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-22",
+        "CWE-79",
+        "CWE-200",
+        "CWE-918"
+      ],
+      "references": [
+        "https://github.com/tony/django-docutils/blob/v0.30.0/CHANGES",
+        "https://github.com/tony/django-docutils/commit/274caaf14c2368fafeb45f178094a34ba538f067",
+        "https://github.com/tony/django-docutils/commit/57fd751a10ce2969e4ca2bde6a9094fa2e2ba0dd",
+        "https://github.com/tony/django-docutils/pull/457",
+        "https://github.com/tony/django-docutils/security/advisories/GHSA-86mf-q4h5-69gp",
+        "https://github.com/tony/django-docutils/security/advisories/GHSA-86mf-q4h5-69gp"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-132092",
+      "published": "2026-12-02T14:17:12.123",
+      "lastModified": "2026-12-03T14:18:50.847",
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe `range` and `in` lookups are subject to SQL injection in a query involving aliases or key transforms containing percent signs.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Cristian Panaro for reporting this issue.",
+      "severity": "CRITICAL",
+      "cwes": [
+        "CWE-89"
+      ],
+      "references": [
+        "https://docs.djangoproject.com/en/dev/releases/security/",
+        "https://github.com/django/django/commit/1eb6104c5805d55fca4cd6cf9c715521934d45fc",
+        "https://github.com/django/django/commit/5a8963c9fcb45dba9825e19c19c4190ca4772768",
+        "https://github.com/django/django/commit/da230e17c9d77a2801419b911772aefe2cbed4b3",
+        "https://github.com/django/django/commit/e0e7876984f1b0b63700e2743d6f2a3edf01e0c6",
+        "https://groups.google.com/g/django-announce",
+        "https://www.djangoproject.com/weblog/2026/dec/02/security-releases/"
+      ],
+      "cpe_rules": []
+    },
+    {
+      "cve_id": "CVE-2026-96796",
+      "published": "2026-12-10T19:22:06.770",
+      "lastModified": "2026-12-10T19:22:06.770",
+      "description": "Horilla is an HR and CRM software. From 1.2.1 until 1.6.1, a payroll-capable user can store raw Python in FilingStatus.python_code through the filing-status interface or create-filing-status endpoint and select that Filing Status for the relevant employee contract. During payslip generation for the Filing Status associated with the relevant employee contract, calculate_taxable_amount() in payroll/methods/tax_calc.py passes the stored code to exec() when use_py is enabled. Because the code executes in the Django process without an allowlist, AST validation, sandbox, or restricted builtins, the attacker can execute arbitrary code with application privileges, access files and the database, spawn processes, and make outbound network connections. This issue is fixed in version 1.6.1.",
+      "severity": "HIGH",
+      "cwes": [
+        "CWE-94"
+      ],
+      "references": [
+        "https://github.com/horilla/horilla-hr/commit/9e4679bda6bb33912982caa4115faeec16ea2bcf",
+        "https://github.com/horilla/horilla-hr/releases/tag/1.6.1",
+        "https://github.com/horilla/horilla-hr/security/advisories/GHSA-2h9f-hrmh-gx8r"
+      ],
+      "cpe_rules": []
+    }
+  ]
+}
