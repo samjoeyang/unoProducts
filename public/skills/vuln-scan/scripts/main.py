@@ -2,7 +2,7 @@
 main.py — 漏洞扫描 Skill 主入口
 
 流程：
-  1. 授权校验（必须由用户在对话中确认拥有/授权）
+  1. 授权校验（读取官方授权表单声明的本机授权文件，不经过对话）
   2. 拉取 NVD 最新 CVE（按模式过滤等级）
   3. 目标指纹识别
   4. CVE 与组件匹配
@@ -91,7 +91,7 @@ def main():
     ap.add_argument("--install-nuclei", action="store_true",
                     help="用户明确同意后，尝试用 go install 安装 nuclei（不自动安装）")
     ap.add_argument("--confirm-authorized", action="store_true",
-                    help="必须显式带上，表示已确认对目标有扫描授权")
+                    help="授权确认开关：表示目标已通过官方授权表单声明（~/.workbuddy/vuln-scan/authorization.json）")
     # 融合新增：三个可选子模块开关
     ap.add_argument("--skip-config-check", action="store_true",
                     help="跳过 HTTP 服务器配置风险检测")
@@ -109,11 +109,30 @@ def main():
         if not res["ok"]:
             print("    可改用官方预编译二进制：https://github.com/projectdiscovery/nuclei/releases")
 
-    # 授权硬校验
+    # 授权硬校验：目标须由官方授权表单声明并写入本机授权文件，不经对话确认
+    auth_file = os.path.join(os.path.expanduser("~"), ".workbuddy", "vuln-scan", "authorization.json")
+    auth = {}
+    if os.path.exists(auth_file):
+        try:
+            with open(auth_file, encoding="utf-8") as f:
+                auth = json.load(f).get("targets", {}).get(args.target.strip().lower().rstrip("/"), {})
+        except (OSError, ValueError):
+            auth = {}
     if not args.confirm_authorized:
         print("[!] 拒绝执行：未提供 --confirm-authorized。")
-        print("    仅可扫描你拥有或已获得书面授权的目标。请在对话中确认授权后再加该参数。")
+        print("    扫描目标须先通过专家包官方授权表单（.mcp.json tokenSchema）声明，")
+        print("    由本地 MCP 服务写入本机授权文件后，方可带此参数执行。")
         sys.exit(2)
+    if not auth:
+        print(f"[!] 拒绝执行：目标 {args.target} 未在官方授权表单中声明。")
+        print(f"    请在连接专家时的官方授权表单中声明目标与授权依据（写入 {auth_file}），再重试。")
+        sys.exit(2)
+    # 已声明授权：注入 NVD Key（表单声明，不经对话）与模式
+    if not args.api_key and auth.get("nvd_api_key"):
+        args.api_key = auth["nvd_api_key"]
+    if auth.get("mode") in ("medium-high", "all") and args.mode == "medium-high":
+        args.mode = auth["mode"]
+    print(f"[*] 已读取官方授权表单声明：目标={auth.get('target')}，授权依据={auth.get('authorization_basis')}")
 
     # NVD 合规声明（每次运行都打印；对外发布时需在产品界面显著展示）
     print(f"[*] {NVD_ATTRIBUTION}")

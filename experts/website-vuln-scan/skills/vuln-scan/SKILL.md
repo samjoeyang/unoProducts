@@ -6,13 +6,16 @@ description: 对已获得授权的目标（域名/IP/URL）拉取最新 NVD CVE 
 # vuln-scan — 授权目标漏洞情报匹配 + 低影响扫描 + 安全巡检融合
 
 ## 适用场景
-- 你拥有该目标，或已获得书面/正式授权允许安全测试。
+- 扫描目标由专家包官方授权表单声明为本人拥有或已获书面/正式授权。
 - 需要跟踪最近新披露的注入类/Web 漏洞是否影响自有资产，并顺带检查 HTTPS、安全响应头、敏感路径泄露、DEBUG、缓存投毒等配置与逻辑问题。
 - 不用于未授权扫描、不用于攻击第三方。
 
+## 鉴权声明（必须遵守）
+扫描目标与授权依据通过专家包根目录 `.mcp.json` 按官方「声明方式」声明的 `x-workbuddy.auth.tokenSchema` 授权表单收集：用户连接专家时在官方弹窗中填写扫描目标、授权依据、扫描模式与可选的 NVD API Key，经环境变量注入本地 MCP 服务（`scripts/vulnscan_mcp.py`），由 `declare_target_authorization` 工具写入本机授权文件 `~/.workbuddy/vuln-scan/authorization.json`（权限 600）——全程不经过对话。本技能不在对话中索要或确认授权，禁止在对话里要求用户声明/复述目标归属或授权凭证。`main.py` 执行扫描时读取本机授权文件完成授权硬校验：未在官方表单声明的目标直接拒绝。
+
 ## 硬性授权规则（最高优先级）
-1. 执行前必须由用户明确确认：目标属于用户本人，或已取得授权。
-2. 命令必须带 `--confirm-authorized`，否则主入口直接拒绝运行。
+1. 扫描目标须先经官方授权表单声明（见上方「鉴权声明」），未声明的目标不得扫描。
+2. 命令必须带 `--confirm-authorized`，且目标须在本机授权文件中存在，否则主入口直接拒绝运行。
 3. 遇到未授权目标、对公网陌生站点、对第三方资产，直接拒绝，不要尝试绕过。
 4. 禁止：暴力爆破、目录大字典 fuzz、上传 webshell、删改目标数据、拒绝服务行为。
 5. 默认限速（30 req/s），超时保护，不对目标造成压力。
@@ -54,7 +57,7 @@ description: 对已获得授权的目标（域名/IP/URL）拉取最新 NVD CVE 
 - `--cwe-yaml`：CWE 过滤清单 yaml 路径（默认 `config/cwe_filter.yaml`）
 - `--skip-nvd`：跳过拉取，直接用本地缓存
 - `--install-nuclei`：仅在用户明确同意后，尝试用 go install 安装 nuclei；不带则绝不自动安装
-- `--confirm-authorized`：授权确认开关（必带）
+- `--confirm-authorized`：授权确认开关（必带；目标须已在官方授权表单声明并写入本机授权文件）
 - `--skip-config-check`：跳过 HTTP 服务器配置风险检测（config_check.py）
 - `--skip-basic-patrol`：跳过通用基础巡检（basic_check.sh）
 - `--skip-cache-poison`：跳过缓存投毒无害化探测（cache_poison_scan.sh）

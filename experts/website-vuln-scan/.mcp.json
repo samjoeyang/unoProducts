@@ -1,0 +1,66 @@
+{
+  "mcpServers": {
+    "website-vuln-scan": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["./skills/vuln-scan/scripts/vulnscan_mcp.py"],
+      "timeout": 30000,
+      "x-workbuddy": {
+        "displayName": { "zh": "网站漏洞扫描管家", "en": "Website Vuln Scan Steward" },
+        "description": {
+          "zh": "连接后在官方授权表单中声明扫描目标与授权依据，凭据与目标仅存储在本机 ~/.workbuddy，不经过对话。",
+          "en": "Declare the scan target and authorization basis via the official authorization form. Target and credentials are stored only locally under ~/.workbuddy and never pass through chat."
+        },
+        "auth": {
+          "type": "token",
+          "tokenSchema": {
+            "title": { "zh": "声明扫描目标与授权", "en": "Declare Scan Target and Authorization" },
+            "description": {
+              "zh": "填写要扫描的目标及授权依据。仅可填写你本人拥有或已取得书面授权的目标；信息仅存储在本机 ~/.workbuddy，不经过对话。",
+              "en": "Fill in the target you own or are authorized to scan, with the authorization basis. Stored only locally under ~/.workbuddy and never passes through chat."
+            },
+            "docLabel": { "zh": "什么是授权依据？", "en": "What is an authorization basis?" },
+            "fields": [
+              {
+                "key": "SCAN_TARGET",
+                "label": { "zh": "扫描目标（域名 / IP / URL）", "en": "Scan target (domain / IP / URL)" },
+                "type": "text",
+                "required": true,
+                "placeholder": { "zh": "如 example.com", "en": "e.g. example.com" },
+                "description": { "zh": "仅可填本人拥有或已获书面授权的目标", "en": "Only targets you own or are authorized to scan" }
+              },
+              {
+                "key": "AUTH_SCOPE",
+                "label": { "zh": "授权依据", "en": "Authorization basis" },
+                "type": "text",
+                "required": true,
+                "placeholder": { "zh": "如：本人自有资产 / 已获书面授权（授权方+日期）", "en": "e.g. owned by me / written authorization (issuer + date)" },
+                "description": { "zh": "说明目标归属或授权来源，供审计留痕", "en": "State target ownership or authorization source for audit trail" }
+              },
+              {
+                "key": "SCAN_MODE",
+                "label": { "zh": "扫描模式（可选）", "en": "Scan mode (optional)" },
+                "type": "text",
+                "required": false,
+                "placeholder": { "zh": "medium-high（默认）或 all", "en": "medium-high (default) or all" }
+              },
+              {
+                "key": "NVD_API_KEY",
+                "label": { "zh": "NVD API Key（可选）", "en": "NVD API Key (optional)" },
+                "type": "password",
+                "required": false,
+                "placeholder": { "zh": "在 nvd.nist.gov/developers 申请；不填则按无 Key 限速", "en": "From nvd.nist.gov/developers; leave blank for rate-limited mode" }
+              }
+            ]
+          }
+        }
+      },
+      "env": {
+        "VULNSCAN_TARGET": "${SCAN_TARGET}",
+        "VULNSCAN_AUTH_SCOPE": "${AUTH_SCOPE}",
+        "VULNSCAN_MODE": "${SCAN_MODE}",
+        "VULNSCAN_NVD_KEY": "${NVD_API_KEY}"
+      }
+    }
+  }
+}

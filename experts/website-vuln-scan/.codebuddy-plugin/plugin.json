@@ -1,6 +1,6 @@
 {
   "name": "website-vuln-scan",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Authorized-target vulnerability intelligence matching, low-impact scanning and security patrol advisor that produces consolidated Markdown/JSON reports.",
   "author": {
     "name": "朕知道了",
@@ -49,5 +49,8 @@
       "en": "Turn the scan results into a deliverable vulnerability report with fix suggestions",
       "zh": "把刚才的扫描结果整理成可交付的漏洞报告和修复建议"
     }
-  ]
+  ],
+  "dependencies": {
+    "mcpServers": "./.mcp.json"
+  }
 }

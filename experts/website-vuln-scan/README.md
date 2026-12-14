@@ -15,7 +15,11 @@ Agent 型（单个 AI 专家）
 3. **三层安全巡检**：HTTP 配置风险（安全头 / 版本泄露 / Cookie / CORS / TRACE）、通用基础巡检（HTTPS / soft-404 / 敏感路径 / DEBUG / admin）、缓存投毒无害化探测。
 4. **双模式报告**：`medium-high`（日常巡检）与 `all`（全等级审计），输出 Markdown + JSON，区分"已验证漏洞 / 情报未验证 / 配置风险"。
 
-硬约束：`--confirm-authorized` 必带；仅扫描自有或已授权目标；禁止爆破、webshell、删改数据、DoS；NVD 合规声明随每次运行与每份报告展示。
+硬约束：`--confirm-authorized` 必带；禁止爆破、webshell、删改数据、DoS；NVD 合规声明随每次运行与每份报告展示。
+
+## 鉴权声明（官方声明方式）
+
+扫描目标与授权依据通过专家包根目录 `.mcp.json` 按官方「声明方式」声明的 `x-workbuddy.auth.tokenSchema` 授权表单收集：用户连接专家时在官方弹窗中填写扫描目标、授权依据、扫描模式与可选 NVD API Key，经环境变量注入本地 MCP 服务（`skills/vuln-scan/scripts/vulnscan_mcp.py`），由 `declare_target_authorization` 工具写入本机授权文件 `~/.workbuddy/vuln-scan/authorization.json`（权限 600）——全程不经过对话。专家不在对话中索要、确认或转述任何授权信息；`main.py` 读取本机授权文件完成授权硬校验，未在表单声明的目标由主入口直接拒绝。
 
 ## 使用示例
 
