@@ -1,6 +1,6 @@
 {
   "name": "website-vuln-scan",
-  "version": "1.1.0",
+  "version": "1.0.1",
   "description": "Authorized-target vulnerability intelligence matching, low-impact scanning and security patrol advisor that produces consolidated Markdown/JSON reports.",
   "author": {
     "name": "朕知道了",
