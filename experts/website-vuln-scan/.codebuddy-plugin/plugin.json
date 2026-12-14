@@ -17,8 +17,8 @@
     "zh": "网站漏洞扫描管家"
   },
   "profession": {
-    "en": "Authorized-Target Security Scanning Advisor",
-    "zh": "授权目标安全扫描顾问"
+    "en": "Website Vuln Scan Steward",
+    "zh": "网站漏洞扫描管家"
   },
   "displayDescription": {
     "en": "For owned or authorized websites: matches NVD CVE intel, verifies with low-rate Nuclei, patrols HTTPS/headers/sensitive paths and config risks, and delivers consolidated reports.",
