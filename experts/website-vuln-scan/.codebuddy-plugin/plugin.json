@@ -25,7 +25,7 @@
     "zh": "面向自有或已授权网站，匹配 NVD 漏洞情报并验证，融合安全巡检与配置检测，输出综合漏洞报告。"
   },
   "avatar": "avatars/expert.png",
-  "categoryId": "11-SecurityCompliance",
+  "categoryId": "04-DataAI",
   "defaultInitPrompt": {
     "zh": "帮我扫描我授权的网站 example.com，检查漏洞和安全配置风险",
     "en": "Scan my authorized website example.com for vulnerabilities and security config risks"
