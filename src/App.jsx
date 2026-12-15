@@ -104,6 +104,8 @@ export default function App() {
   }
 
   const totalEp = APIS.reduce((n, c) => n + c.items.length, 0)
+  const generalSkills = SKILLS.filter(s => s.group !== 'legal')
+  const legalSkills = SKILLS.filter(s => s.group === 'legal')
   const avatarUrl = me?.picture || me?.avatar_url || me?.avatar || ''
   const userLabel = me?.name || me?.email || '已登录'
 
@@ -190,8 +192,14 @@ export default function App() {
         <section id="skills">
           <div className="sec-head"><h2>Skills</h2><span className="count">（{SKILLS.length} 个）</span></div>
           <p className="sec-sub">点击卡片直接复制「安装提示词」，粘贴到 WorkBuddy 即可从本站 URL 安装该 Skill。新增 Skill 放入 <code>skills/</code> 目录即自动收录；网页应用内提供、未放入该目录的 Skill 用 <code>url</code> 字段显式指定安装地址。</p>
+          <div className="skill-group-title">通用工具（{generalSkills.length} 个）</div>
           <div className="grid">
-            {SKILLS.map((s, i) => <SkillCard key={i} s={s} />)}
+            {generalSkills.map((s, i) => <SkillCard key={i} s={s} />)}
+          </div>
+          <hr className="skill-divider" />
+          <div className="skill-group-title">法律与维权（{legalSkills.length} 个）</div>
+          <div className="grid">
+            {legalSkills.map((s, i) => <SkillCard key={i} s={s} />)}
           </div>
         </section>
 

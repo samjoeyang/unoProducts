@@ -158,7 +158,11 @@ export const SKILLS = [
   }
   // 示例：网页应用内提供、未放入 skills/ 目录的 skill
   // { ico:"puzzle", name:"示例 Skill", desc:"…", url:"https://example.com/skills/foo/SKILL.md", tags:["示例"] }
-];
+].map(s => ({
+  ...s,
+  group: (s.slug === 'litigation-fee-calculator' || s.slug.startsWith('ipswordmaster/')) ? 'legal' : 'general'
+}));
+// group 仅用于门户展示分组：法律维权 = 诉讼费用计算器 + ipswordmaster 下的 13 个知识产权技能，其余为通用工具。
 
 export const APIS = [
   { key:"common", label:"通用接口", items:[
