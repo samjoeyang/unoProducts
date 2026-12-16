@@ -1,30 +1,47 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <!-- 统一品牌图标：朕知道了（public/favicon*.ico） -->
+  <!-- 统一品牌图标（public/favicon*.ico，保持不变） -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/x-icon" href="/favicon64.ico" sizes="64x64" />
   <link rel="icon" type="image/x-icon" href="/favicon128.ico" sizes="128x128" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <title>朕知道了 门户 · 网页应用 / 桌面端应用 / Skill / API 接口</title>
-  <meta name="description" content="朕知道了 一站式入口：网页应用（司法资源工具、行程规划、会议签到、家庭网络诊断、Excel 处理、电子书阅读器、短链生成、KV 管理后台等）、桌面端应用（SwitchKit for macOS、跨平台私有即时通讯 unobox）、可一键安装的 Skill（微信附件整理、文档审校、酒店反偷拍与可疑设备探测、知识产权维权全链路、macOS 清理维护等）、以及支持 CORS 的后端接口。点 Skill 卡片即复制安装提示词，从本站 URL 直接安装。" />
-  <meta name="keywords" content="朕知道了,网页应用,桌面端应用,SwitchKit,unobox,Skill,技能安装,Agent,API 接口,接口文档,工具集" />
-  <meta name="author" content="朕知道了" />
+  <title>不丁科技 门户 · 网页应用 / 桌面端应用 / Skill / API 接口</title>
+  <meta name="description" content="不丁科技 一站式入口：网页应用（司法资源工具、行程规划、会议签到、家庭网络诊断、Excel 处理、电子书阅读器、短链生成、KV 管理后台等）、桌面端应用（SwitchKit for macOS、跨平台私有即时通讯 unobox）、可一键安装的 Skill（微信附件整理、文档审校、酒店反偷拍与可疑设备探测、知识产权维权全链路、macOS 清理维护等）、以及支持 CORS 的后端接口。点 Skill 卡片即复制安装提示词，从本站 URL 直接安装。" />
+  <meta name="keywords" content="不丁科技,网页应用,桌面端应用,SwitchKit,unobox,Skill,技能安装,Agent,API 接口,接口文档,工具集" />
+  <meta name="author" content="不丁科技" />
   <meta name="robots" content="index,follow" />
-  <meta name="theme-color" content="#3b5bdb" />
-  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#fbfaf8" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href="https://products.zhenzhidaole.com/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://products.zhenzhidaole.com/?lang=zh" />
+  <link rel="alternate" hreflang="en" href="https://products.zhenzhidaole.com/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://products.zhenzhidaole.com/" />
+
+  <!-- 主题预加载：先于样式应用保存/系统主题，避免深浅主题闪屏 -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('zzd-site-theme');
+        if (saved !== 'dark' && saved !== 'light') {
+          saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
 
 
   <!-- 分享卡片（微信/飞书/Slack 等取 og:*，X 取 twitter:*） -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="朕知道了 门户" />
+  <meta property="og:site_name" content="不丁科技 门户" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:title" content="朕知道了 门户 · 网页应用 / 桌面端应用 / Skill / API 接口" />
+  <meta property="og:title" content="不丁科技 门户 · 网页应用 / 桌面端应用 / Skill / API 接口" />
   <meta property="og:description" content="网页应用、桌面端应用、可一键安装的 Skill、支持 CORS 的后端接口，一个入口全找到。点 Skill 卡片复制安装提示词即可安装。" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="朕知道了 门户 · 网页应用 / 桌面端应用 / Skill / API 接口" />
+  <meta name="twitter:title" content="不丁科技 门户 · 网页应用 / 桌面端应用 / Skill / API 接口" />
   <meta name="twitter:description" content="网页应用、桌面端应用、可一键安装的 Skill、支持 CORS 的后端接口，一个入口全找到。" />
 
   <!-- schema.org 结构化数据：网站 + 发布者 -->
@@ -36,24 +53,24 @@
         "@type": "WebSite",
         "@id": "https://products.zhenzhidaole.com/#website",
         "url": "https://products.zhenzhidaole.com/",
-        "name": "朕知道了 应用与接口门户",
-        "alternateName": "朕知道了 门户",
-        "description": "朕知道了 一站式入口：网页应用、桌面端应用、可一键安装的 AI Skill 与支持 CORS 的后端 API 接口。点 Skill 卡片即复制安装提示词，从本站 URL 直接安装。",
+        "name": "不丁科技 应用与接口门户",
+        "alternateName": "不丁科技 门户",
+        "description": "不丁科技 一站式入口：网页应用、桌面端应用、可一键安装的 AI Skill 与支持 CORS 的后端 API 接口。点 Skill 卡片即复制安装提示词，从本站 URL 直接安装。",
         "inLanguage": "zh-CN",
         "publisher": { "@id": "https://products.zhenzhidaole.com/#organization" }
       },
       {
         "@type": "Organization",
         "@id": "https://products.zhenzhidaole.com/#organization",
-        "name": "朕知道了",
+        "name": "不丁科技 · UNO Tech",
         "url": "https://products.zhenzhidaole.com/",
-        "alternateName": "朕知道了 应用与接口门户",
+        "alternateName": "不丁科技 应用与接口门户",
         "description": "聚合网页应用、桌面端应用、AI Skill 与后端 API 接口的开放工具与接口集合。",
         "sameAs": ["https://zhenzhidaole.com"],
         "department": {
           "@type": "Organization",
-          "name": "朕知道了",
-          "description": "朕知道了 门户的运营与维护方"
+          "name": "不丁科技",
+          "description": "不丁科技 门户的运营与维护方"
         }
       }
     ]
@@ -81,12 +98,12 @@
 <body>
   <div id="root">
     <!-- 首屏占位：React 首次渲染会清空 #root 内既有内容，此处不会残留 -->
-    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f8fb;color:#6b7785;font:15px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
-      正在加载 朕知道了 门户…
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fbfaf8;color:#69707d;font:15px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+      正在加载 不丁科技 门户…
     </div>
     <noscript>
-      <div style="max-width:720px;margin:0 auto;padding:48px 20px;background:#f6f8fb;color:#1f2733;font:16px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
-        <h1 style="font-size:22px;margin:0 0 12px">朕知道了 门户</h1>
+      <div style="max-width:720px;margin:0 auto;padding:48px 20px;background:#fbfaf8;color:#1b2029;font:16px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
+        <h1 style="font-size:22px;margin:0 0 12px">不丁科技 门户</h1>
         <p style="margin:0 0 16px">这个页面需要 JavaScript 才能展示内容清单。请开启 JavaScript 后刷新。</p>
         <p style="margin:0;color:#6b7785">直接访问：Skill 安装地址为 <code>skills/&lt;slug&gt;/SKILL.md</code>；后端接口文档见 <code>../utils_api/API.md</code>。</p>
       </div>
