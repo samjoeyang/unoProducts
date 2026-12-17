@@ -43,6 +43,51 @@ function Placeholder({ t, stage, d }) {
   );
 }
 
+/* 浏览器探测不到系统层指标：由专家命令引导，用户手动录入 */
+function LinkPanel({ t, d }) {
+  const L = d.data.link || {};
+  const set = key => e => d.setLink({ [key]: e.target.value });
+  const check = key => e => d.setLink({ [key]: e.target.checked });
+  const field = (label, key) => (
+    <label key={key}>{t(label)}<input inputMode="decimal" value={L[key] ?? ''} onChange={set(key)} /></label>
+  );
+  return (
+    <details className="panel link-panel">
+      <summary>{t('link.title')}</summary>
+      <p className="source-note">{t('link.hint')}</p>
+      <span className="panel-label">{t('link.wifi')}</span>
+      <div className="field-row">
+        {field('link.rssi', 'rssi')}
+        {field('link.noise', 'noise')}
+        {field('link.channel', 'channel')}
+        {field('link.width', 'width')}
+      </div>
+      <span className="panel-label">{t('link.path')}</span>
+      <div className="field-row">
+        {field('link.gwAvg', 'gwAvg')}
+        {field('link.gwMax', 'gwMax')}
+        {field('link.pubAvg', 'pubAvg')}
+        {field('link.pubMax', 'pubMax')}
+        {field('link.directAvg', 'directAvg')}
+        {field('link.directMax', 'directMax')}
+        {field('link.gwLoadDelta', 'gwLoadDelta')}
+      </div>
+      <span className="panel-label">{t('link.dns')}</span>
+      <div className="field-row">
+        {field('link.dns223', 'dns223')}
+        {field('link.dns119', 'dns119')}
+        {field('link.dns114', 'dns114')}
+      </div>
+      <div className="field-row">
+        <label><input type="checkbox" checked={!!L.proxyOn} onChange={check('proxyOn')} /> {t('link.proxy')}</label>
+        <label><input type="checkbox" checked={!!L.tunOn} onChange={check('tunOn')} /> {t('link.tun')}</label>
+        <label><input type="checkbox" checked={!!L.fakeIpOn} onChange={check('fakeIpOn')} /> {t('link.fakeIp')}</label>
+      </div>
+      <p className="tiny">{t('link.saved')}</p>
+    </details>
+  );
+}
+
 /* ---------- 01 开场 ---------- */
 export function Cover({ t, d, goto }) {
   const start = () => {
@@ -103,6 +148,7 @@ export function Profile({ t, lang, d, reduced }) {
         <Row label={t('profile.ipv6')} value={d.data.ip ? (d.data.ip.ipv6 || t('profile.ipv6No')) : '--'}
           tone={d.data.ip?.ipv6 ? 'ok' : ''} />
       </Stagger>
+      <LinkPanel t={t} d={d} />
     </div>
   );
 }
@@ -388,6 +434,16 @@ export function Report({ t, d }) {
         <PillButton onClick={d.toggleMonitor}><Radio size={16} /> {d.monitor ? t('action.monitorOff') : t('action.monitorOn')}</PillButton>
         <PillButton onClick={d.clearCache}><Broom size={16} /> Cache</PillButton>
       </Stagger>
+      <div className="panel link-panel">
+        <span className="panel-label">{t('compare.title')}</span>
+        <div className="field-row">
+          <PillButton onClick={d.saveBaseline}><Download size={16} /> {t('action.saveBaseline')}</PillButton>
+          <PillButton onClick={d.compareBaseline}><Activity size={16} /> {t('action.compareBaseline')}</PillButton>
+          <PillButton onClick={d.clearBaseline}><RotateCcw size={16} /> {t('action.clearBaseline')}</PillButton>
+        </div>
+        {d.baseline && <p className="tiny">{t('compare.before')}{d.baseline.time}</p>}
+        {d.compare && <pre className="tiny compare-box">{d.compare}</pre>}
+      </div>
       <div className="report-foot">
         <a href="../">← {t('nav.close')}</a>
         <a href="../home-network-diagnosis/">V1</a>

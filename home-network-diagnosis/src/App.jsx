@@ -327,6 +327,18 @@ export default function App() {
   const [clashPorts, setClashPorts] = useState("9090, 9097");
   const [clashRunning, setClashRunning] = useState(false);
   const [chartVersion, setChartVersion] = useState(0);
+  /* 浏览器探测不到的系统层信息：由专家命令引导，用户手动录入 */
+  const [link, setLink] = useState({
+    rssi: "", noise: "", channel: "", width: "",
+    gwAvg: "", gwMax: "", pubAvg: "", pubMax: "", directAvg: "", directMax: "",
+    dns223: "", dns119: "", dns114: "",
+    proxyOn: false, tunOn: false, fakeIpOn: false, gwLoadDelta: ""
+  });
+  const setLinkVal = (key, value) => setLink(prev => ({ ...prev, [key]: value }));
+  const [baseline, setBaseline] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("hnd-baseline") || "null"); } catch (e) { return null; }
+  });
+  const [compareText, setCompareText] = useState("");
 
   const redraw = useCallback(() => setChartVersion(v => v + 1), []);
 
@@ -711,6 +723,17 @@ export default function App() {
     const S = stateRef.current;
     const sc = computeScore();
     if (!sc) { return; }
+    const L = link || {};
+    const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+    const pub = num(L.pubAvg), direct = num(L.directAvg);
+    const pubMax = num(L.pubMax), directMax = num(L.directMax);
+    const tunnelSlow = pub != null && direct != null &&
+      (pub > direct * 1.4 || (pubMax != null && directMax != null && pubMax - directMax > 30));
+    if (L.proxyOn || L.tunOn || L.fakeIpOn) sc.score -= 15;
+    if (tunnelSlow) sc.score -= 10;
+    if (num(L.rssi) != null && num(L.noise) != null && (num(L.rssi) < -70 || num(L.rssi) - num(L.noise) < 20)) sc.score -= 8;
+    if ((num(L.gwLoadDelta) ?? 0) >= 30) sc.score -= 5;
+    sc.score = Math.max(0, Math.round(sc.score));
     setScore(sc.score);
     let col = sc.score >= 80 ? "var(--ok)" : sc.score >= 55 ? "var(--warn)" : "var(--bad)";
     setRingColor(col);
@@ -778,6 +801,28 @@ export default function App() {
       if (verdict === "网络良好") verdict = "DNS 出口存疑";
       level = Math.min(level, 2);
     }
+    if (L.proxyOn || L.tunOn || L.fakeIpOn) {
+      items.push({ lv: 1, t: "代理 / VPN 全局接管", p: "系统代理、TUN 路由或 fake-ip 正把国内流量送进隧道。这是慢与不稳的首要嫌疑。建议国内流量直连，仅指定域名走代理，并关闭 fake-ip 或加国内白名单。" });
+      verdict = "代理 / VPN 全局接管"; level = 1;
+    }
+    if (tunnelSlow) {
+      items.push({ lv: 1, t: "默认路由绕行代理", p: "公网延迟默认路由 " + (pub == null ? "--" : pub.toFixed(1)) + " ms，直连 " + (direct == null ? "--" : direct.toFixed(1)) + " ms；绕行使延迟与抖动明显增加，并非运营商链路差。" });
+      verdict = "流量绕行代理"; level = 1;
+    }
+    if (num(L.rssi) != null && num(L.noise) != null && (num(L.rssi) < -70 || num(L.rssi) - num(L.noise) < 20)) {
+      items.push({ lv: 2, t: "Wi-Fi 链路偏弱", p: "RSSI " + num(L.rssi).toFixed(0) + " dBm / SNR " + (num(L.rssi) - num(L.noise)).toFixed(0) + " dB。优先靠近路由器或改用 5 GHz 空闲信道。" });
+      level = Math.min(level, 2);
+    }
+    const slowDns = [["阿里 223.5.5.5", L.dns223], ["腾讯 119.29.29.29", L.dns119], ["114DNS", L.dns114]]
+      .filter(([, v]) => (num(v) ?? 0) >= 100).map(([k]) => k);
+    if (slowDns.length) {
+      items.push({ lv: 2, t: "公共 DNS 延迟偏高或超时", p: slowDns.join("、") + "。建议主 223.5.5.5、备 114.114.114.114，119.29.29.29 可作备选；不要把 8.8.8.8 / 1.1.1.1 当国内推荐。" });
+      level = Math.min(level, 2);
+    }
+    if ((num(L.gwLoadDelta) ?? 0) >= 30) {
+      items.push({ lv: 2, t: "本地网关出口排队", p: "满载时网关延迟上升 +" + num(L.gwLoadDelta).toFixed(0) + " ms。建议路由器开启 QoS / SQM，或限制代理 / 下载流量。" });
+      level = Math.min(level, 2);
+    }
     if (items.length === 0) {
       items.push({ lv: 3, t: "各项指标正常", p: "延迟、抖动、丢包、网速均在健康范围。如仍感觉偶发卡顿，多为间歇性瞬时抖动，可开启下方「持续监控」捕捉发生时刻。" });
     }
@@ -792,7 +837,7 @@ export default function App() {
       "🔧 直连光猫复测：网线直连光猫再点「重新检测」，抖动消失→问题在路由器；仍在→在运营商。",
       "🔧 路由器开启 QoS / SQM（智能队列）：缓解 bufferbloat 与同步抖动最有效的本地手段。",
       "📞 若直连光猫仍抖：报修运营商，描述为「延迟抖动大、有尖峰、不丢包」更易受理。",
-      "🌐 DNS：路由器改为主 119.29.29.29、备 114.114.114.114（让全家生效）。"
+      "🌐 DNS：主 223.5.5.5、备 114.114.114.114（119.29.29.29 可作备选）；不要把 8.8.8.8 / 1.1.1.1 当国内推荐。"
     ];
     if (S.local && S.local.danger && S.local.danger.length)
       list.push("🔒 关闭本机危险服务：" + S.local.danger.join("、") + "（在防火墙/服务配置中禁用）。");
@@ -802,10 +847,16 @@ export default function App() {
       list.push("🕵️ 若需隐藏真实 IP：在浏览器禁用 WebRTC 或安装防泄漏扩展。");
     if (S.dnsleak && S.dnsleak.verdict.status === "leak")
       list.push("🕵️ DNS 疑似泄漏：在 VPN 客户端开启 DNS 防泄漏 / 强制隧道，核对系统与 IPv6 DNS；必要时改用可信 DoH。");
+    if (L.proxyOn || L.tunOn || L.fakeIpOn || tunnelSlow)
+      list.push("🧭 代理 / VPN：国内流量直连，仅指定域名走隧道；关闭 fake-ip 或加国内白名单。");
+    if (num(L.rssi) != null && num(L.noise) != null && (num(L.rssi) < -70 || num(L.rssi) - num(L.noise) < 20))
+      list.push("📶 Wi-Fi：靠近路由器、5 GHz 优先；周边拥挤时再试 ch64 / 40 MHz，2.4 GHz 可用 ch11。");
+    if ((num(L.gwLoadDelta) ?? 0) >= 30)
+      list.push("🚦 满载网关延迟偏高：路由器开启 QoS / SQM，或限制代理 / 下载流量。");
     setChecklistItems(list);
 
     log(`综合评分 ${sc.score}/100，判定：${verdict}`, level === 1 ? "bad" : level === 2 ? "warn" : "ok");
-  }, [computeScore, log]);
+  }, [computeScore, log, link]);
 
   /* ---------- 综合检测 ---------- */
   const fullCheck = useCallback(async () => {
@@ -879,6 +930,54 @@ export default function App() {
     }
   }, [log, monitorTick]);
 
+  /* ---------- 改造前 / 改造后基线 ---------- */
+  const takeSnapshot = useCallback(() => {
+    const S = stateRef.current, sc = computeScore(), L = link || {};
+    const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+    return {
+      time: new Date().toLocaleString("zh-CN"),
+      score: sc ? sc.score : null,
+      avg: sc ? sc.avgAll.toFixed(1) : null,
+      jit: sc ? sc.jitAll.toFixed(1) : null,
+      loss: sc ? sc.lossAll.toFixed(1) : null,
+      dl: S.dl != null ? S.dl.toFixed(1) : null,
+      ul: S.ul != null ? S.ul.toFixed(1) : null,
+      gwAvg: L.gwAvg || null, pubAvg: L.pubAvg || null, pubMax: L.pubMax || null,
+      directAvg: L.directAvg || null, dns223: L.dns223 || null,
+      dns119: L.dns119 || null, dns114: L.dns114 || null,
+      bbDelta: S.bb ? S.bb.delta.toFixed(1) : (L.gwLoadDelta || null),
+      rssi: L.rssi || null,
+      snr: (num(L.rssi) != null && num(L.noise) != null) ? (num(L.rssi) - num(L.noise)).toFixed(0) : null
+    };
+  }, [computeScore, link]);
+
+  const saveBaseline = useCallback(() => {
+    const snap = takeSnapshot();
+    setBaseline(snap);
+    try { localStorage.setItem("hnd-baseline", JSON.stringify(snap)); } catch (e) { }
+    log("已保存改造前基线");
+  }, [takeSnapshot, log]);
+
+  const compareBaseline = useCallback(() => {
+    if (!baseline) { log("请先保存改造前基线", "warn"); return; }
+    const after = takeSnapshot();
+    const rows = [
+      ["健康分", "score"], ["平均延迟 ms", "avg"], ["抖动 ms", "jit"], ["丢包 %", "loss"],
+      ["下行 Mbps", "dl"], ["上行 Mbps", "ul"], ["网关均值 ms", "gwAvg"],
+      ["公网默认均值 ms", "pubAvg"], ["公网默认峰值 ms", "pubMax"], ["公网直连均值 ms", "directAvg"],
+      ["阿里 DNS ms", "dns223"], ["腾讯 DNS ms", "dns119"], ["114DNS ms", "dns114"],
+      ["满载延迟增量 ms", "bbDelta"], ["RSSI dBm", "rssi"], ["SNR dB", "snr"]
+    ];
+    const lines = ["改造前：" + baseline.time, "改造后：" + after.time, "", "指标 | 改造前 | 改造后"];
+    rows.forEach(([label, key]) => lines.push(label + " | " + (baseline[key] ?? "--") + " | " + (after[key] ?? "--")));
+    setCompareText(lines.join("\n"));
+  }, [baseline, takeSnapshot]);
+
+  const clearBaseline = useCallback(() => {
+    setBaseline(null); setCompareText("");
+    try { localStorage.removeItem("hnd-baseline"); } catch (e) { }
+  }, []);
+
   /* ---------- 报告导出 ---------- */
   const exportReport = useCallback(() => {
     const S = stateRef.current;
@@ -898,6 +997,18 @@ export default function App() {
     if (S.dnsleak) txt += `\n-- DNS 泄漏检测 --\n结论：${S.dnsleak.verdict.label} / 检测源：${S.dnsleak.sources.join("+") || "无"} / 解析器出口：${S.dnsleak.resolvers.slice(0, 8).map(r => r.ip + (r.isp ? "(" + r.isp + ")" : "")).join("、") || "未取得"}\n`;
     if (S.local) txt += `\n-- 本地服务 --\n开放 ${S.local.open.join(",") || "无"}${S.local.danger.length ? (" / 危险 " + S.local.danger.join(",")) : ""}\n`;
     if (S.sec) txt += `\n-- 安全姿态 --\nHTTPS安全上下文 ${S.sec.secure} / 混合内容 ${S.sec.mixed} / DoH可达 ${S.sec.doh}\n`;
+    const L = link || {};
+    if (L.rssi || L.gwAvg || L.pubAvg || L.dns223 || L.proxyOn || L.tunOn || L.fakeIpOn) {
+      const n = v => { const x = parseFloat(v); return Number.isFinite(x) ? x : null; };
+      const snr = n(L.rssi) != null && n(L.noise) != null ? (n(L.rssi) - n(L.noise)).toFixed(0) : "--";
+      txt += `\n-- 链路与代理补充（手动录入）--\n`;
+      txt += `Wi-Fi RSSI ${L.rssi || "--"} / 噪声 ${L.noise || "--"} / SNR ${snr} / 信道 ${L.channel || "--"} / 频宽 ${L.width || "--"}\n`;
+      txt += `网关 avg/max ${L.gwAvg || "--"}/${L.gwMax || "--"} / 公网默认 ${L.pubAvg || "--"}/${L.pubMax || "--"} / 公网直连 ${L.directAvg || "--"}/${L.directMax || "--"} ms\n`;
+      txt += `DNS 223 ${L.dns223 || "--"} / 119 ${L.dns119 || "--"} / 114 ${L.dns114 || "--"} ms\n`;
+      txt += `全局代理 ${L.proxyOn ? "是" : "否"} / TUN ${L.tunOn ? "是" : "否"} / fake-ip ${L.fakeIpOn ? "是" : "否"}\n`;
+      if (L.gwLoadDelta) txt += `满载网关延迟增量 +${L.gwLoadDelta} ms\n`;
+    }
+    if (baseline) txt += "\n\n" + (compareText || "（可在报告区点击「与基线对比」生成前后对比表）");
     txt += "\n-- 修复建议（见网页诊断区）--\n";
     checklistItems.forEach(li => txt += "• " + li + "\n");
     const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
@@ -906,7 +1017,7 @@ export default function App() {
     a.download = "network-report-" + Date.now() + ".txt";
     a.click();
     log("已导出诊断报告");
-  }, [computeScore, checklistItems, log]);
+  }, [computeScore, checklistItems, log, link, baseline, compareText]);
 
   /* ---------- 复制本页链接 ---------- */
   const copyPageLink = useCallback(() => {
@@ -1029,6 +1140,43 @@ export default function App() {
         <div className="card">
           <h2><span className="dot"></span>DNS 解析</h2>
           <div id="dnsBox" dangerouslySetInnerHTML={{ __html: dnsHtml }}></div>
+        </div>
+
+        <div className="card">
+          <h2><span className="dot"></span>链路与代理补充（手动录入）</h2>
+          <div className="muted">浏览器读不到系统代理、路由表和 Wi-Fi 射频指标。按专家命令在本机查看后填入；留空不参与评分。不要把 8.8.8.8 / 1.1.1.1 当国内推荐 DNS。</div>
+          <div className="field"><span>RSSI / 噪声 (dBm)</span>
+            <input value={link.rssi} onChange={e => setLinkVal("rssi", e.target.value)} placeholder="-51" />
+            <input value={link.noise} onChange={e => setLinkVal("noise", e.target.value)} placeholder="-89" /></div>
+          <div className="field"><span>信道 / 频宽</span>
+            <input value={link.channel} onChange={e => setLinkVal("channel", e.target.value)} placeholder="153" />
+            <input value={link.width} onChange={e => setLinkVal("width", e.target.value)} placeholder="80MHz" /></div>
+          <div className="field"><span>网关 avg / max (ms)</span>
+            <input value={link.gwAvg} onChange={e => setLinkVal("gwAvg", e.target.value)} />
+            <input value={link.gwMax} onChange={e => setLinkVal("gwMax", e.target.value)} /></div>
+          <div className="field"><span>公网默认 avg / max (ms)</span>
+            <input value={link.pubAvg} onChange={e => setLinkVal("pubAvg", e.target.value)} />
+            <input value={link.pubMax} onChange={e => setLinkVal("pubMax", e.target.value)} /></div>
+          <div className="field"><span>公网直连 avg / max (ms)</span>
+            <input value={link.directAvg} onChange={e => setLinkVal("directAvg", e.target.value)} />
+            <input value={link.directMax} onChange={e => setLinkVal("directMax", e.target.value)} /></div>
+          <div className="field"><span>DNS 223 / 119 / 114 (ms)</span>
+            <input value={link.dns223} onChange={e => setLinkVal("dns223", e.target.value)} />
+            <input value={link.dns119} onChange={e => setLinkVal("dns119", e.target.value)} />
+            <input value={link.dns114} onChange={e => setLinkVal("dns114", e.target.value)} /></div>
+          <div className="field"><span>满载网关延迟增量 (ms)</span>
+            <input value={link.gwLoadDelta} onChange={e => setLinkVal("gwLoadDelta", e.target.value)} /></div>
+          <div className="field"><span>全局代理 / TUN / fake-ip</span>
+            <label><input type="checkbox" checked={link.proxyOn} onChange={e => setLinkVal("proxyOn", e.target.checked)} /> 代理</label>
+            <label><input type="checkbox" checked={link.tunOn} onChange={e => setLinkVal("tunOn", e.target.checked)} /> TUN</label>
+            <label><input type="checkbox" checked={link.fakeIpOn} onChange={e => setLinkVal("fakeIpOn", e.target.checked)} /> fake-ip</label></div>
+          <div style={{ marginTop: 10, display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <button onClick={saveBaseline}>存为改造前基线</button>
+            <button onClick={compareBaseline}>与基线对比</button>
+            <button onClick={clearBaseline}>清除基线</button>
+          </div>
+          {baseline && <div className="muted" style={{ marginTop: 8 }}>基线时间：{baseline.time}</div>}
+          {compareText && <pre className="muted" style={{ whiteSpace: "pre-wrap", maxHeight: 220, overflow: "auto" }}>{compareText}</pre>}
         </div>
 
         <div className="card">

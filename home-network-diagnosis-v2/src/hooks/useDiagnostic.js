@@ -3,7 +3,7 @@ import {
   ROUNDS, MON_ROUNDS, ENDPOINTS, TIMEOUT, createHist, runProbeRounds, stats,
   runIp, runDns, runSecurity, runWebRTC, runLocalScan, runSpeed, runBufferbloat,
   queryDnsLeak, geoIp, verdictDnsLeak, computeScore, buildFindings, buildChecklist,
-  formatReport, createSelfUrl, clashProbe
+  formatReport, createSelfUrl, clashProbe, emptyLink, numOrNull, formatCompare
 } from '../lib/net.js';
 
 /* 阶段超时保护：任何一步卡住都不能让整次检测永远停在「检测中」 */
@@ -32,7 +32,8 @@ const initialData = () => ({
   speed: { dl: null, ul: null },
   bb: null,
   findings: null,
-  checklist: []
+  checklist: [],
+  link: emptyLink()
 });
 
 export function useDiagnostic(t) {
@@ -159,6 +160,55 @@ export function useDiagnostic(t) {
 
   useEffect(() => () => clearInterval(monitorTimer.current), []);
 
+  /* ---------- 链路 / 代理补充信息（浏览器探测不到，由专家命令引导后录入） ---------- */
+  const setLink = useCallback((next) => {
+    patch({ link: { ...(dataRef.current.link || emptyLink()), ...next } });
+  }, [patch]);
+
+  /* ---------- 改造前 / 改造后基线 ---------- */
+  const [baseline, setBaseline] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('hnd2-baseline') || 'null'); } catch { return null; }
+  });
+  const [compare, setCompare] = useState('');
+
+  const snapshot = useCallback(() => {
+    const cur = dataRef.current;
+    const L = cur.link || emptyLink();
+    const sc = computeScore(cur);
+    const rssi = numOrNull(L.rssi), noise = numOrNull(L.noise);
+    return {
+      time: new Date().toLocaleString(),
+      score: sc ? sc.score : null,
+      avg: sc ? sc.avgAll.toFixed(1) : null,
+      jit: sc ? sc.jitAll.toFixed(1) : null,
+      loss: sc ? sc.lossAll.toFixed(1) : null,
+      dl: cur.speed?.dl?.toFixed(1) ?? null,
+      ul: cur.speed?.ul?.toFixed(1) ?? null,
+      gwAvg: L.gwAvg || null, pubAvg: L.pubAvg || null, pubMax: L.pubMax || null,
+      directAvg: L.directAvg || null, dns223: L.dns223 || null, dns119: L.dns119 || null,
+      dns114: L.dns114 || null, bbDelta: cur.bb ? cur.bb.delta.toFixed(1) : (L.gwLoadDelta || null),
+      rssi: L.rssi || null, noise: L.noise || null,
+      snr: (rssi != null && noise != null) ? (rssi - noise).toFixed(0) : null
+    };
+  }, []);
+
+  const saveBaseline = useCallback(() => {
+    const snap = snapshot();
+    setBaseline(snap);
+    try { localStorage.setItem('hnd2-baseline', JSON.stringify(snap)); } catch { /* ignore */ }
+    notify(t('compare.saved'));
+  }, [snapshot, notify, t]);
+
+  const clearBaseline = useCallback(() => {
+    setBaseline(null); setCompare('');
+    try { localStorage.removeItem('hnd2-baseline'); } catch { /* ignore */ }
+  }, []);
+
+  const compareBaseline = useCallback(() => {
+    if (!baseline) { notify(t('compare.none')); return; }
+    setCompare(formatCompare(baseline, snapshot(), t));
+  }, [baseline, snapshot, notify, t]);
+
   /* ---------- Clash 本机控制端口 ---------- */
   const [clash, setClash] = useState({ busy: false, html: [] });
   const runClash = useCallback(async (hostValue, portsValue) => {
@@ -189,7 +239,8 @@ export function useDiagnostic(t) {
 
   /* ---------- 导出 / 分享 / 复制 ---------- */
   const exportReport = useCallback(() => {
-    const txt = formatReport(dataRef.current, t);
+    let txt = formatReport(dataRef.current, t);
+    if (baseline) txt += '\n\n' + formatCompare(baseline, snapshot(), t);
     const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -198,7 +249,7 @@ export function useDiagnostic(t) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify(t('report.exported'));
-  }, [t, notify]);
+  }, [t, notify, baseline, snapshot]);
 
   const copyLink = useCallback(() => {
     const link = createSelfUrl()();
@@ -249,6 +300,7 @@ export function useDiagnostic(t) {
     data, status, stage, chartVersion, monitor, toast, clash,
     score: computeScore(data),
     runFull, monitorTick, toggleMonitor, runClash,
+    setLink, baseline, compare, saveBaseline, clearBaseline, compareBaseline,
     exportReport, copyLink, share, clearCache, notify
   };
 }

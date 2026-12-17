@@ -17,6 +17,28 @@ export const TIMEOUT = 2500;
 export const JITTER_THRESH = 25;
 export const HISTORY_MAX = 120;
 
+/* 浏览器无法读取系统代理 / 路由表 / Wi-Fi 射频指标。
+ * 这些字段由专家提供命令，用户回贴后手动录入；不伪造探测结果。 */
+export const emptyLink = () => ({
+  rssi: '', noise: '', channel: '', width: '',
+  gwAvg: '', gwMax: '', pubAvg: '', pubMax: '', directAvg: '', directMax: '',
+  dns223: '', dns119: '', dns114: '',
+  proxyOn: false, tunOn: false, fakeIpOn: false,
+  gwLoadDelta: ''
+});
+
+export const numOrNull = (v) => {
+  const n = parseFloat(v);
+  return Number.isFinite(n) ? n : null;
+};
+
+export function tunnelSlow(link) {
+  const pub = numOrNull(link?.pubAvg), direct = numOrNull(link?.directAvg);
+  const pubMax = numOrNull(link?.pubMax), directMax = numOrNull(link?.directMax);
+  if (pub == null || direct == null) return false;
+  return pub > direct * 1.4 || (pubMax != null && directMax != null && pubMax - directMax > 30);
+}
+
 /* ---------- 基础探测 ---------- */
 export async function probe(url, timeout = TIMEOUT) {
   const ctrl = new AbortController();
@@ -462,6 +484,12 @@ export function computeScore(data) {
   }
   if (data.sec && (!data.sec.secure || data.sec.mixed > 0)) score -= 3;
   if (data.dnsLeak?.verdict?.status === 'leak') score -= 3;
+  const L = data.link || emptyLink();
+  if (L.proxyOn || L.tunOn || L.fakeIpOn) score -= 15;
+  if (tunnelSlow(L)) score -= 10;
+  const rssi = numOrNull(L.rssi), noise = numOrNull(L.noise);
+  if (rssi != null && noise != null && (rssi < -70 || rssi - noise < 20)) score -= 8;
+  if ((numOrNull(L.gwLoadDelta) ?? 0) >= 30) score -= 5;
   return { score: Math.max(0, Math.round(score)), avgAll, jitAll, lossAll };
 }
 
@@ -474,6 +502,35 @@ export function buildFindings(data) {
   const { avgAll: avg, jitAll: jit, lossAll: loss } = sc;
   const dl = data.speed?.dl || 0;
   const ul = data.speed?.ul || 0;
+  const L = data.link || emptyLink();
+
+  if (L.proxyOn || L.tunOn || L.fakeIpOn) {
+    items.push({ level: 1, key: 'find.proxyHijack', params: {} });
+    level = 1;
+  }
+  if (tunnelSlow(L)) {
+    items.push({ level: 1, key: 'find.pathTunnel', params: {
+      pub: numOrNull(L.pubAvg)?.toFixed(1) ?? '--',
+      direct: numOrNull(L.directAvg)?.toFixed(1) ?? '--'
+    } });
+    level = 1;
+  }
+  const rssi = numOrNull(L.rssi), noise = numOrNull(L.noise);
+  if (rssi != null && noise != null && (rssi < -70 || rssi - noise < 20)) {
+    items.push({ level: 2, key: 'find.weakWifi', params: { rssi: rssi.toFixed(0), snr: (rssi - noise).toFixed(0) } });
+    level = Math.min(level, 2);
+  }
+  const slowDns = [['dnsAli', L.dns223], ['dnspod', L.dns119], ['dns114', L.dns114]]
+    .filter(([, v]) => (numOrNull(v) ?? 0) >= 100)
+    .map(([k]) => k);
+  if (slowDns.length) {
+    items.push({ level: 2, key: 'find.dnsSlow', params: { list: slowDns.join(' / ') } });
+    level = Math.min(level, 2);
+  }
+  if ((numOrNull(L.gwLoadDelta) ?? 0) >= 30) {
+    items.push({ level: 2, key: 'find.localQueue', params: { delta: numOrNull(L.gwLoadDelta).toFixed(0) } });
+    level = Math.min(level, 2);
+  }
 
   if (dl && ul && dl < ul) {
     items.push({ level: 1, key: 'find.speedAnomaly', params: { dl: dl.toFixed(1), ul: ul.toFixed(1) } });
@@ -544,6 +601,11 @@ export function buildChecklist(data) {
   if (data.sec && !data.sec.secure) list.push({ key: 'todo.https' });
   if (data.webRtc?.leak) list.push({ key: 'todo.webrtc' });
   if (data.dnsLeak?.verdict?.status === 'leak') list.push({ key: 'todo.dnsLeak' });
+  const L = data.link || emptyLink();
+  if (L.proxyOn || L.tunOn || L.fakeIpOn || tunnelSlow(L)) list.push({ key: 'todo.proxy' });
+  const rssi = numOrNull(L.rssi), noise = numOrNull(L.noise);
+  if (rssi != null && noise != null && (rssi < -70 || rssi - noise < 20)) list.push({ key: 'todo.channel' });
+  if ((numOrNull(L.gwLoadDelta) ?? 0) >= 30) list.push({ key: 'todo.gatewayQueue' });
   return list;
 }
 
@@ -594,8 +656,64 @@ export function formatReport(data, t) {
     lines.push('', '-- ' + t('report.security') + ' --',
       t('report.securityLine', { secure: data.sec.secure, mixed: data.sec.mixed, doh: data.sec.doh }));
   }
+  const L = data.link || emptyLink();
+  if (L.rssi || L.gwAvg || L.pubAvg || L.directAvg || L.dns223 || L.proxyOn || L.tunOn || L.fakeIpOn) {
+    lines.push('', '-- ' + t('report.link') + ' --');
+    lines.push(t('report.wifiLink', {
+      rssi: L.rssi || '--', noise: L.noise || '--', channel: L.channel || '--',
+      width: L.width || '--', snr: (numOrNull(L.rssi) != null && numOrNull(L.noise) != null)
+        ? (numOrNull(L.rssi) - numOrNull(L.noise)).toFixed(0) : '--'
+    }));
+    lines.push(t('report.pathLatency', {
+      gw: L.gwAvg || '--', pub: L.pubAvg || '--', direct: L.directAvg || '--',
+      gwMax: L.gwMax || '--', pubMax: L.pubMax || '--', directMax: L.directMax || '--'
+    }));
+    lines.push(t('report.dnsCompare', {
+      ali: L.dns223 || '--', dnspod: L.dns119 || '--', dns114: L.dns114 || '--'
+    }));
+    lines.push(t('report.proxyState', {
+      proxy: L.proxyOn ? t('common.yes') : t('common.no'),
+      tun: L.tunOn ? t('common.yes') : t('common.no'),
+      fake: L.fakeIpOn ? t('common.yes') : t('common.no')
+    }));
+    if (L.gwLoadDelta) lines.push(t('report.gwQueue', { delta: L.gwLoadDelta }));
+  }
   lines.push('', '-- ' + t('report.todos') + ' --');
   buildChecklist(data).forEach(item => lines.push('- ' + t(item.key, item.params)));
+  return lines.join('\n');
+}
+
+/* 改造前 / 改造后对比：同一套字段，输出可直接粘贴的文本表 */
+export function formatCompare(before, after, t) {
+  if (!before || !after) return '';
+  const rows = [
+    ['score', before.score, after.score],
+    ['avg', before.avg, after.avg],
+    ['jit', before.jit, after.jit],
+    ['loss', before.loss, after.loss],
+    ['download', before.dl, after.dl],
+    ['upload', before.ul, after.ul],
+    ['gwAvg', before.gwAvg, after.gwAvg],
+    ['pubAvg', before.pubAvg, after.pubAvg],
+    ['pubMax', before.pubMax, after.pubMax],
+    ['directAvg', before.directAvg, after.directAvg],
+    ['dns223', before.dns223, after.dns223],
+    ['dns119', before.dns119, after.dns119],
+    ['dns114', before.dns114, after.dns114],
+    ['bbDelta', before.bbDelta, after.bbDelta],
+    ['rssi', before.rssi, after.rssi],
+    ['snr', before.snr, after.snr]
+  ];
+  const lines = [
+    '==== ' + t('compare.title') + ' ====',
+    t('compare.before') + (before.time || '--'),
+    t('compare.after') + (after.time || '--'),
+    '',
+    [t('compare.metric'), t('compare.beforeShort'), t('compare.afterShort')].join(' | ')
+  ];
+  rows.forEach(([k, a, b]) => lines.push([
+    t('compare.' + k), a ?? '--', b ?? '--'
+  ].join(' | ')));
   return lines.join('\n');
 }
 
